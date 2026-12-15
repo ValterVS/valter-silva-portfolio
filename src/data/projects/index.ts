@@ -1,4 +1,3 @@
-import { archivedProjects } from "./archived";
 import { centralDeCurriculos } from "./central-de-curriculos";
 import { draftProjects } from "./drafts";
 import { eiaudit } from "./eiaudit";
@@ -19,8 +18,8 @@ export type * from "./types";
 export const projectCover = (project: Project) => project.cover ?? project.screenshots?.[0];
 
 /*
- * Um arquivo por projeto. Para adicionar um projeto: crie <slug>.ts, importe aqui e inclua na lista.
- * Para adicionar um projeto: crie <slug>.ts, importe aqui e defina visibility, home e order.
+ * Um arquivo por projeto. Para adicionar um projeto: crie <slug>.ts, importe aqui, inclua na lista
+ * e defina visibility, home e order.
  * Os componentes da home não precisam mudar. Sem order, vale a posição nesta lista.
  */
 export const allProjects: Project[] = [
@@ -38,8 +37,6 @@ export const allProjects: Project[] = [
   // Só página própria (projetos acadêmicos antigos)
   taBarato,
   centralDeCurriculos,
-  // Só na versão antiga (/v1)
-  ...archivedProjects,
   // Internos, não publicados
   ...draftProjects,
 ];

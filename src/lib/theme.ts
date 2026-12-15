@@ -10,10 +10,10 @@ export const themeColor: Record<Theme, string> = { light: "#ffffff", dark: "#0b1
 
 /*
  * Roda no <head>, antes da pintura: aplica o tema salvo (sem flash do tema errado) e marca
- * <html class="js"> para o menu do celular. A meta theme-color só é trocada quando ainda tem a
- * cor do tema claro, para não alterar a versão antiga (/v1), que define a própria cor.
+ * <html class="js"> para o menu do celular. A meta theme-color é renderizada com a cor do tema
+ * claro e trocada aqui quando o tema salvo é o escuro.
  */
-export const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var t="light";try{if(localStorage.getItem("${themeStorageKey}")==="dark")t="dark"}catch(e){}d.dataset.theme=t;if(t!=="dark")return;function s(){var m=document.querySelector('meta[name="theme-color"]');if(m&&m.content.toLowerCase()==="${themeColor.light}")m.content="${themeColor.dark}"}s();document.addEventListener("DOMContentLoaded",s)})();`;
+export const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var t="light";try{if(localStorage.getItem("${themeStorageKey}")==="dark")t="dark"}catch(e){}d.dataset.theme=t;if(t!=="dark")return;function s(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="${themeColor.dark}"}s();document.addEventListener("DOMContentLoaded",s)})();`;
 
 export function readTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -25,8 +25,7 @@ export function applyTheme(theme: Theme, { persist = true } = {}) {
   root.classList.add("theme-transition");
   root.dataset.theme = theme;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  const current = meta?.content.toLowerCase();
-  if (meta && (current === themeColor.light || current === themeColor.dark)) meta.content = themeColor[theme];
+  if (meta) meta.content = themeColor[theme];
   if (persist) {
     try {
       localStorage.setItem(themeStorageKey, theme);

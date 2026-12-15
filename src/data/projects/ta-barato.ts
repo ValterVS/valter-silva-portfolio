@@ -9,7 +9,6 @@ export const taBarato: Project = {
     pt: "Pesquisa de preços de produtos em mercados, com dados inseridos pelos próprios estabelecimentos. Cada busca mostra o mercado mais barato no topo.",
     en: "Product price search across supermarkets, with data entered by the stores themselves. Every search shows the cheapest store first.",
   },
-  categories: ["academic"],
   year: "2023",
   technologies: ["PHP", "MySQL / MariaDB", "JavaScript", "HTML", "CSS"],
   github: "https://github.com/ValterVS/tabarato",

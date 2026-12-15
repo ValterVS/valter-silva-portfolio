@@ -13,8 +13,6 @@ export const eitanol: Project = {
     pt: "Plataforma que compara preços de combustíveis por região para mostrar onde realmente compensa abastecer.",
     en: "A platform that compares fuel prices by region to show where it actually pays to fill up.",
   },
-  categories: ["backend", "fullstack"],
-  status: "in-progress",
   state: {
     stage: "implemented",
     pending: {
@@ -22,7 +20,6 @@ export const eitanol: Project = {
       en: ["No integration with real price sources yet: the project is at the foundation and domain modeling stage."],
     },
   },
-  featured: true,
   technologies: ["Java 25", "Spring Boot 4", "PostgreSQL", "PostGIS", "Docker Compose", "Next.js", "TypeScript", "Tailwind CSS", "JUnit"],
   plannedTechnologies: ["Spring Data JPA", "Flyway", "Testcontainers"],
   github: "https://github.com/ValterVS/Eitanol",

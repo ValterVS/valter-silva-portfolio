@@ -9,7 +9,6 @@ export const centralDeCurriculos: Project = {
     pt: "Projeto acadêmico da Unilins para aproximar empresas de alunos em fase final ou já formados, com cadastro e gestão de currículos.",
     en: "Academic project at Unilins connecting companies with students close to graduating or already graduated, through résumé registration and management.",
   },
-  categories: ["academic"],
   year: "2023",
   technologies: ["PHP", "MySQL / MariaDB", "JavaScript", "HTML", "CSS"],
   github: "https://github.com/ValterVS/Central-de-Curriculos",

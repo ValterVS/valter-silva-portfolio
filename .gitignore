@@ -12,3 +12,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Capturas e saídas locais de ferramentas
+/Claude outputs/

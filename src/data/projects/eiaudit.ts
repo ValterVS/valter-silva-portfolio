@@ -14,8 +14,6 @@ export const eiaudit: Project = {
     pt: "Analisa a qualidade técnica de páginas web e transforma verificações dispersas em um relatório claro, com exportação em PDF.",
     en: "Analyzes the technical quality of web pages and turns scattered checks into a clear report, with PDF export.",
   },
-  categories: ["fullstack", "ai"],
-  status: "in-progress",
   state: {
     stage: "validated-locally",
     validation: {

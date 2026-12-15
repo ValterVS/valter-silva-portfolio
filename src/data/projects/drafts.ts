@@ -22,7 +22,6 @@ export const draftProjects: Project[] = [
       pt: "Plataforma de inteligência financeira com indicadores, fundamentos, notícias e grafos.",
       en: "Financial intelligence platform with indicators, fundamentals, news and graphs.",
     },
-    categories: ["fullstack", "ai"],
     technologies: [],
   },
   {
@@ -37,7 +36,6 @@ export const draftProjects: Project[] = [
       pt: "Aplicação desktop para Windows que monitora ferramentas de IA, com widget e integrações locais.",
       en: "Windows desktop app that monitors AI tools, with a widget and local integrations.",
     },
-    categories: ["ai"],
     technologies: [],
   },
   {
@@ -51,7 +49,6 @@ export const draftProjects: Project[] = [
       pt: "Plataforma acadêmica de mineração de texto sobre a pandemia, desenvolvida em equipe.",
       en: "Academic text-mining platform about the pandemic, built by a team.",
     },
-    categories: ["academic"],
     technologies: ["Next.js", "Spring Boot", "FastAPI"],
     github: "https://github.com/gabrielcyber47/PLN_COVID_TEAM",
   },

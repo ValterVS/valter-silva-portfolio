@@ -16,8 +16,6 @@ export type Experience = {
   highlights: Localized<string[]>;
   // Mostra o link para a seção de trabalhos para clientes.
   seeClients?: boolean;
-  // Usadas só na versão antiga (/v1). Apenas tecnologias confirmadas.
-  tags: string[];
 };
 
 // Experiências profissionais, da mais recente para a mais antiga.
@@ -37,7 +35,6 @@ export const experience: Experience[] = [
     },
     highlights: { pt: [], en: [] },
     seeClients: true,
-    tags: [],
   },
   {
     company: { pt: "Solutis", en: "Solutis" },
@@ -69,7 +66,6 @@ export const experience: Experience[] = [
         "Handling support tickets and resolving incidents.",
       ],
     },
-    tags: ["IT Support", "Troubleshooting", "Incident Management"],
   },
   {
     company: { pt: "Linx", en: "Linx" },
@@ -88,6 +84,5 @@ export const experience: Experience[] = [
       en: "First experience at a software company, working with JavaScript, handling support tickets and helping with software requests.",
     },
     highlights: { pt: [], en: [] },
-    tags: ["JavaScript"],
   },
 ];

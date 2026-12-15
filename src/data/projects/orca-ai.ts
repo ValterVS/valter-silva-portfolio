@@ -13,8 +13,6 @@ export const orcaAi: Project = {
     pt: "SaaS multiempresa para orçamentos e propostas de empresas de obras e reformas, com backend em Spring Boot.",
     en: "Multi-tenant SaaS for estimates and proposals for construction and renovation companies, with a Spring Boot backend.",
   },
-  categories: ["backend", "fullstack"],
-  status: "in-progress",
   state: {
     stage: "implemented",
     pending: {
@@ -22,7 +20,6 @@ export const orcaAi: Project = {
       en: ["The estimate and proposal modules are not implemented yet."],
     },
   },
-  featured: true,
   technologies: [
     "Java 25",
     "Spring Boot 4",

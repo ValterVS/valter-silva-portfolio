@@ -13,8 +13,6 @@ export const eiradar: Project = {
     pt: "Inteligência comercial baseada em evidências. A fundação já tem conta, workspace e registro de evidências.",
     en: "Evidence-based market intelligence. The foundation already has accounts, workspaces and an evidence registry.",
   },
-  categories: ["backend", "fullstack"],
-  status: "in-progress",
   state: {
     stage: "implemented",
     pending: {

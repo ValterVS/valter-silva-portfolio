@@ -6,12 +6,8 @@ export const siteUrl = "https://www.valtersilva.dev.br";
 export const profile = {
   name: "Valter da Silva",
   brand: "Valter Silva",
-  initials: "VS",
   role: "Software Developer",
   email: "contato@valtersilva.dev.br",
-  // Telefone opcional. Preencha (ex.: "+55 14 99999-9999") e ative showPhone para exibir no contato.
-  phone: null as string | null,
-  showPhone: false,
   location: {
     pt: "Lins, São Paulo, Brasil",
     en: "Lins, São Paulo, Brazil",
@@ -38,12 +34,6 @@ export const profile = {
       "My focus is on Java, the JavaScript ecosystem and integrating artificial intelligence into applications.",
     ],
   } satisfies Localized<string[]>,
-
-  // Usado só na versão antiga (/v1).
-  focus: {
-    pt: "Backend com Java e Spring Boot",
-    en: "Backend with Java and Spring Boot",
-  } satisfies Localized,
 
   availability: {
     pt: "Disponível para oportunidades em backend, full-stack e IA aplicada, no Brasil e no exterior, além de projetos freelance.",

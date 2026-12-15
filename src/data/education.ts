@@ -13,12 +13,6 @@ export type Education = {
   note?: Localized;
 };
 
-export type Course = {
-  title: string;
-  instructor: string;
-  topics: string[];
-};
-
 export const education: Education[] = [
   {
     institution: "Unilins — Centro Universitário de Lins",
@@ -32,19 +26,5 @@ export const education: Education[] = [
       pt: "Trabalho de conclusão: Jurimetria IA, desenvolvido em dupla com Marcelo Cruz Caceraghi.",
       en: "Capstone project: Jurimetria IA, built as a pair with Marcelo Cruz Caceraghi.",
     },
-  },
-];
-
-// Usados só na versão antiga (/v1).
-export const courses: Course[] = [
-  {
-    title: "Full-Stack Web Development Bootcamp",
-    instructor: "Dr. Angela Yu",
-    topics: ["React", "Node.js", "Express.js", "PostgreSQL", "Web Development", "Software Engineering fundamentals"],
-  },
-  {
-    title: "Java: do iniciante ao profissional",
-    instructor: "Leonardo Moura",
-    topics: ["Java", "Spring Boot", "CRUD", "Database Applications", "Backend Development"],
   },
 ];

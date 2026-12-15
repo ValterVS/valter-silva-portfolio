@@ -41,12 +41,6 @@ test.describe("tema", () => {
     await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 17, 32)");
     await expect(themeMeta(page)).toHaveAttribute("content", "#0b1120");
   });
-
-  test("a versão antiga mantém a própria cor de tema", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("theme", "dark"));
-    await page.goto("/v1");
-    await expect(themeMeta(page)).toHaveAttribute("content", "#06080c");
-  });
 });
 
 test.describe("menu do celular", () => {

@@ -14,8 +14,6 @@ export const jurimetriaIa: Project = {
     pt: "Trabalho de conclusão de curso: acompanha processos judiciais, usa IA para ler as decisões e mostra estatísticas por tribunal, julgador e tipo de pedido.",
     en: "Capstone project: tracks court cases, uses AI to read the rulings and shows statistics by court, judge and type of claim.",
   },
-  categories: ["fullstack", "ai", "academic"],
-  status: "mvp",
   state: {
     stage: "published",
     validation: {
@@ -33,7 +31,6 @@ export const jurimetriaIa: Project = {
       ],
     },
   },
-  featured: true,
   year: "2026",
   authors: "Valter Silva, Marcelo Cruz Caceraghi",
   technologies: ["Node.js", "Express", "PostgreSQL", "React", "Vite", "Tailwind CSS", "Zod", "Anthropic API", "Recharts"],

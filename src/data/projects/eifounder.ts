@@ -14,8 +14,6 @@ export const eifounder: Project = {
     pt: "Workspace para tirar ideias de negócio do papel: planejamento, pesquisa e validação no mesmo lugar, em vez de documentos espalhados.",
     en: "A workspace to get business ideas off the ground: planning, research and validation in one place instead of scattered documents.",
   },
-  categories: ["fullstack", "ai"],
-  status: "in-progress",
   state: {
     stage: "validated-locally",
     validation: {

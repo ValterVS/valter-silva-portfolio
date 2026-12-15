@@ -13,8 +13,6 @@ export const eifala: Project = {
     pt: "Plataforma de atendimento para pequenas e médias empresas, com a base de autenticação e acesso por empresa já implementada.",
     en: "A customer service platform for small and medium businesses, with authentication and per-company access already in place.",
   },
-  categories: ["backend", "fullstack"],
-  status: "in-progress",
   state: {
     stage: "implemented",
     pending: {

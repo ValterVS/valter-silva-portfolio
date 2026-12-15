@@ -1,9 +1,5 @@
 import type { Localized } from "@/i18n/config";
 
-// Usadas na versão antiga do site (/v1) para filtrar a lista e rotular os cartões.
-export type ProjectCategory = "backend" | "fullstack" | "ai" | "games" | "academic";
-export type ProjectStatus = "in-progress" | "completed" | "mvp";
-
 /*
  * Estado atual, do menos ao mais validado. Não trate testes simulados como homologação real.
  * implemented        código implementado e testado, ainda sem validação ponta a ponta
@@ -77,9 +73,6 @@ export type Project = {
   authorship?: Authorship;
   title: string | Localized;
   description: Localized;
-  categories: ProjectCategory[];
-  // Rótulo antigo, usado só em /v1. No site atual vale state.
-  status?: ProjectStatus;
   state?: ProjectState;
   technologies: string[];
   plannedTechnologies?: string[];
@@ -93,8 +86,6 @@ export type Project = {
   cover?: ProjectScreenshot;
   // Galeria: só capturas reais, já revisadas (sem dados pessoais). Sem capturas, não há galeria.
   screenshots?: ProjectScreenshot[];
-  // Destaque na versão antiga (/v1).
-  featured?: boolean;
   // Linha de categoria e tecnologias principais da home (subconjunto de technologies).
   category?: Localized;
   keyTechnologies?: string[];

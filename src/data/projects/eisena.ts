@@ -13,8 +13,6 @@ export const eisena: Project = {
     pt: "Organizador de combinações de loteria, com quiz, calculadora de gastos e exportação em PDF.",
     en: "A lottery number organizer with a quiz, a spending calculator and PDF export.",
   },
-  categories: ["fullstack"],
-  status: "in-progress",
   state: {
     stage: "published",
     pending: {

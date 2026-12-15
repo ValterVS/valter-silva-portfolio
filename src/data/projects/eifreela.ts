@@ -14,8 +14,6 @@ export const eifreela: Project = {
     pt: "Reúne oportunidades freelance de várias plataformas e indica quais combinam com o perfil, para decidir onde vale a pena enviar uma proposta.",
     en: "Brings freelance opportunities from several platforms together and shows which ones fit a profile, to decide where a proposal is worth sending.",
   },
-  categories: ["backend", "fullstack", "ai"],
-  status: "in-progress",
   state: {
     stage: "validated-locally",
     validation: {

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { htmlLang, isLocale, localePath, locales, ogLocale } from "@/i18n/config";
@@ -11,10 +11,6 @@ import "../globals.css";
 // DM Sans em toda a interface (tokens font-text e font-display em design-tokens.css).
 // Sem o eixo opsz e sem itálico, para não multiplicar o peso da fonte.
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
-
-// Geist só é usada pela versão antiga em /v1, por isso sem preload.
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", preload: false });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", preload: false });
 
 type LayoutProps = {
   children: ReactNode;
@@ -28,7 +24,6 @@ export function generateStaticParams() {
 }
 
 // Tema claro por padrão; o script do <head> troca a cor quando o visitante escolheu o escuro.
-// A versão antiga em /v1 sobrescreve com a própria cor no layout dela.
 // color-scheme fica no CSS (design-tokens.css), que acompanha data-theme.
 export const viewport: Viewport = {
   themeColor: themeColor.light,
@@ -90,7 +85,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
 
   return (
     // data-theme pode mudar antes da hidratação (script abaixo): por isso suppressHydrationWarning.
-    <html lang={htmlLang[locale]} data-theme="light" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${dmSans.variable}`}>
+    <html lang={htmlLang[locale]} data-theme="light" suppressHydrationWarning className={dmSans.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
