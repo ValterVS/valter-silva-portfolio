@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "image": "node scripts/add-image.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.6",
