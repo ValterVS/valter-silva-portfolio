@@ -5,6 +5,7 @@ export const orcaAi: Project = {
   kind: "personal",
   visibility: "public",
   home: "list",
+  authorship: "solo",
   category: { pt: "Backend · SaaS multiempresa", en: "Backend · Multi-tenant SaaS" },
   keyTechnologies: ["Java 25", "Spring Boot 4", "PostgreSQL", "Next.js"],
   title: "Orça Aí",
@@ -14,6 +15,13 @@ export const orcaAi: Project = {
   },
   categories: ["backend", "fullstack"],
   status: "in-progress",
+  state: {
+    stage: "implemented",
+    pending: {
+      pt: ["Os módulos de orçamento e proposta ainda não foram implementados."],
+      en: ["The estimate and proposal modules are not implemented yet."],
+    },
+  },
   featured: true,
   technologies: [
     "Java 25",
@@ -94,10 +102,6 @@ export const orcaAi: Project = {
         "Spring Boot backend with authentication, team and customers, covered by integration tests.",
         "Next.js frontend and local environment with Docker Compose.",
       ],
-    },
-    limitations: {
-      pt: ["Os módulos de orçamento e proposta ainda não foram implementados."],
-      en: ["The estimate and proposal modules are not implemented yet."],
     },
   },
 };

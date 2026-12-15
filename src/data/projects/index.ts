@@ -17,7 +17,8 @@ export type * from "./types";
 
 /*
  * Um arquivo por projeto. Para adicionar um projeto: crie <slug>.ts, importe aqui e inclua na lista.
- * A ordem da lista é a ordem no site (vitrine e lista de outros projetos).
+ * Para adicionar um projeto: crie <slug>.ts, importe aqui e defina visibility, home e order.
+ * Os componentes da home não precisam mudar. Sem order, vale a posição nesta lista.
  */
 export const allProjects: Project[] = [
   // Vitrine
@@ -43,8 +44,15 @@ export const allProjects: Project[] = [
 // Tudo o que pode ser publicado. Rascunhos nunca saem daqui.
 export const projects: Project[] = allProjects.filter((project) => project.visibility === "public");
 
-export const featuredProjects = projects.filter((project) => project.home === "featured");
-export const listedProjects = projects.filter((project) => project.home === "list");
+// Ordem: campo order (menor primeiro); sem order, vale a posição em allProjects.
+const byOrder = (list: Project[]) =>
+  list
+    .map((project, index) => ({ project, rank: project.order ?? Number.MAX_SAFE_INTEGER, index }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map(({ project }) => project);
+
+export const featuredProjects = byOrder(projects.filter((project) => project.home === "featured"));
+export const listedProjects = byOrder(projects.filter((project) => project.home === "list"));
 
 // Projetos com página /projects/<slug> (e painel na home).
 export const projectsWithPages = projects.filter((project) => project.details);

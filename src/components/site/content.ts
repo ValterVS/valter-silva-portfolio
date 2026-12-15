@@ -1,10 +1,11 @@
 import { htmlLang, localePath, text, type Locale } from "@/i18n/config";
+import { getHomeDictionary } from "@/i18n/home";
 import { getDictionary } from "@/i18n/ui";
 import { clientWork } from "@/data/clients";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
-import { featuredProjects, listedProjects, type Project } from "@/data/projects";
+import { featuredProjects, listedProjects, type Project, type ProjectScreenshot } from "@/data/projects";
 import { coreSkills } from "@/data/skills";
 
 function formatMonth(value: string, locale: Locale) {
@@ -19,15 +20,21 @@ function formatMonth(value: string, locale: Locale) {
 
 // Visão de um projeto no idioma atual: usada na home, no painel e na página do projeto.
 export function buildProjectView(project: Project, locale: Locale) {
-  const dict = getDictionary(locale);
+  const labels = getHomeDictionary(locale).project;
   const details = project.details;
+  const screenshot = (shot: ProjectScreenshot) => ({ src: shot.src, alt: shot.alt[locale], width: shot.width, height: shot.height });
+  const cover = project.cover ?? project.screenshots?.[0];
   return {
     slug: project.slug,
     title: text(project.title, locale),
     description: project.description[locale],
     category: project.category?.[locale] ?? null,
-    status: project.status ? dict.projects.status[project.status] : null,
-    academic: project.kind === "academic" ? dict.projects.academic : null,
+    // Estado atual em uma linha curta (vitrine, lista e cabeçalho do painel).
+    stage: project.state ? labels.stage[project.state.stage] : null,
+    validation: project.state?.validation?.[locale] ?? [],
+    pending: project.state?.pending?.[locale] ?? [],
+    authorship: project.authorship ? labels.authorship[project.authorship] : null,
+    academic: project.kind === "academic" ? getDictionary(locale).projects.academic : null,
     year: project.year ?? null,
     authors: project.authors ?? null,
     keyTechnologies: project.keyTechnologies ?? project.technologies.slice(0, 4),
@@ -37,14 +44,15 @@ export function buildProjectView(project: Project, locale: Locale) {
     live: project.live ?? null,
     href: details ? localePath(locale, `/projects/${project.slug}`) : null,
     // Só capturas reais declaradas em src/data/projects.
-    gallery: (project.screenshots ?? []).map((shot) => ({ src: shot.src, alt: shot.alt[locale], width: shot.width, height: shot.height })),
+    cover: cover ? screenshot(cover) : null,
+    gallery: (project.screenshots ?? []).map(screenshot),
+    overview: details?.overview?.[locale] ?? null,
     problem: details?.problem?.[locale] ?? null,
     solution: details?.solution?.[locale] ?? null,
     decisions: details?.architecture?.[locale] ?? [],
     role: details?.role?.[locale] ?? [],
     features: details?.features?.[locale] ?? [],
     plannedFeatures: details?.plannedFeatures?.[locale] ?? [],
-    limitations: details?.limitations?.[locale] ?? [],
     challenges: details?.challenges?.[locale] ?? [],
     learnings: details?.learnings?.[locale] ?? [],
   };

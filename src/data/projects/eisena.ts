@@ -5,6 +5,7 @@ export const eisena: Project = {
   kind: "personal",
   visibility: "public",
   home: "list",
+  authorship: "solo",
   category: { pt: "Front-end · Produto", en: "Front end · Product" },
   keyTechnologies: ["Astro", "TypeScript"],
   title: "EiSena",
@@ -14,6 +15,13 @@ export const eisena: Project = {
   },
   categories: ["fullstack"],
   status: "in-progress",
+  state: {
+    stage: "published",
+    pending: {
+      pt: ["Lançamento oficial e revisão final dos textos ainda pendentes."],
+      en: ["Official launch and final copy review still pending."],
+    },
+  },
   technologies: ["Astro", "TypeScript", "Playwright"],
   github: "https://github.com/ValterVS/EiSena",
   live: "https://ei-sena.vercel.app",
@@ -36,14 +44,6 @@ export const eisena: Project = {
     architecture: {
       pt: ["Site em Astro e TypeScript, com testes de navegador em Playwright."],
       en: ["Astro and TypeScript site, with browser tests in Playwright."],
-    },
-    role: {
-      pt: ["Projeto individual."],
-      en: ["Solo project."],
-    },
-    limitations: {
-      pt: ["Lançamento oficial e revisão final dos textos ainda pendentes."],
-      en: ["Official launch and final copy review still pending."],
     },
   },
 };

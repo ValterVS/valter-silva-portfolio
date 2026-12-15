@@ -1,9 +1,9 @@
 import type { Page } from "@playwright/test";
 
-// Vitrine da home, na ordem exibida (home: "featured" em src/data/projects).
+// Vitrine da home, na ordem exibida (home: "featured" e order em src/data/projects).
 export const selectedProjects = [
-  { slug: "jurimetria-ia", title: "Jurimetria IA" },
   { slug: "eifreela", title: "EiFreela" },
+  { slug: "jurimetria-ia", title: "Jurimetria IA" },
   { slug: "eiaudit", title: "EiAudit" },
   { slug: "eifounder", title: "EiFounder" },
 ] as const;

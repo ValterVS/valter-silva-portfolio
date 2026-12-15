@@ -7,6 +7,7 @@ import type { Project } from "./types";
  * - EiTrade e AiPulse: repositórios privados ainda não revisados. A falta de acesso não indica
  *   menor maturidade; o conteúdo entra quando as evidências forem revisadas.
  * - PLN COVID-19: projeto acadêmico em equipe; a participação individual ainda precisa ser descrita.
+ * O que falta para publicar cada um está em docs/content.md.
  */
 export const draftProjects: Project[] = [
   {
@@ -14,6 +15,8 @@ export const draftProjects: Project[] = [
     kind: "personal",
     visibility: "draft",
     home: "featured",
+    order: 5,
+    authorship: "solo",
     title: "EiTrade",
     description: {
       pt: "Plataforma de inteligência financeira com indicadores, fundamentos, notícias e grafos.",
@@ -27,6 +30,8 @@ export const draftProjects: Project[] = [
     kind: "personal",
     visibility: "draft",
     home: "featured",
+    order: 6,
+    authorship: "solo",
     title: "AiPulse",
     description: {
       pt: "Aplicação desktop para Windows que monitora ferramentas de IA, com widget e integrações locais.",
@@ -39,6 +44,7 @@ export const draftProjects: Project[] = [
     slug: "pln-covid",
     kind: "team",
     visibility: "draft",
+    authorship: "team",
     home: "list",
     title: "PLN COVID-19",
     description: {

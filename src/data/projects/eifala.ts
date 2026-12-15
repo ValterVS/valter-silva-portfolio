@@ -5,6 +5,7 @@ export const eifala: Project = {
   kind: "personal",
   visibility: "public",
   home: "list",
+  authorship: "solo",
   category: { pt: "Full-stack · Atendimento", en: "Full stack · Customer service" },
   keyTechnologies: ["Java 21", "Spring Boot", "Next.js"],
   title: "Ei, fala!",
@@ -14,6 +15,13 @@ export const eifala: Project = {
   },
   categories: ["backend", "fullstack"],
   status: "in-progress",
+  state: {
+    stage: "implemented",
+    pending: {
+      pt: ["O atendimento com IA e a integração com WhatsApp ainda não foram implementados."],
+      en: ["AI-assisted service and the WhatsApp integration are not implemented yet."],
+    },
+  },
   technologies: ["Java 21", "Spring Boot", "PostgreSQL", "Next.js", "TypeScript"],
   github: "https://github.com/ValterVS/eifala",
   evidence: ["61 arquivos de teste", "13 registros de decisão (ADRs)"],
@@ -37,14 +45,6 @@ export const eifala: Project = {
     architecture: {
       pt: ["Decisões de arquitetura registradas em 13 ADRs."],
       en: ["Architecture decisions recorded in 13 ADRs."],
-    },
-    role: {
-      pt: ["Projeto individual."],
-      en: ["Solo project."],
-    },
-    limitations: {
-      pt: ["O atendimento com IA e a integração com WhatsApp ainda não foram implementados."],
-      en: ["AI-assisted service and the WhatsApp integration are not implemented yet."],
     },
   },
 };

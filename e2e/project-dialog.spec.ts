@@ -16,7 +16,7 @@ test("abre pela lista, atualiza a URL e foca o botão Fechar", async ({ page }) 
   await expect(page.getByRole("button", { name: "Fechar" })).toBeFocused();
   // Resumo do projeto: status e seções principais
   await expect(openDialog(page).locator("header p").first()).toContainText("Em desenvolvimento");
-  for (const section of ["Problema", "Solução", "Decisões técnicas", "Tecnologias"]) {
+  for (const section of ["Problema", "Solução", "Engenharia", "Tecnologias", "Estado atual"]) {
     await expect(openDialog(page).getByRole("heading", { level: 3, name: section })).toBeVisible();
   }
 });
@@ -116,10 +116,32 @@ test("sem capturas, o painel não mostra galeria nem imagem provisória", async 
   await openFromList(page, "eifreela");
   await expect(openDialog(page).getByRole("group", { name: "Capturas de tela" })).toHaveCount(0);
   await expect(openDialog(page).locator("img")).toHaveCount(0);
-  // Conteúdo do painel: funcionalidades, participação, decisões, tecnologias, status e limitações
-  for (const section of ["Funcionalidades implementadas", "Minha participação", "Decisões técnicas", "Tecnologias", "Status", "Limitações atuais"]) {
-    await expect(openDialog(page).getByRole("heading", { level: 3, name: section })).toBeVisible();
-  }
+});
+
+test("o painel segue a ordem de leitura e separa o que foi validado do que falta", async ({ page }) => {
+  await openFromList(page, "eifreela");
+  const dialog = openDialog(page);
+  const order = ["Visão geral", "Problema", "Solução", "Minha contribuição", "Funcionalidades", "Engenharia", "Tecnologias", "Estado atual"];
+  const headings = await dialog.getByRole("heading", { level: 3 }).allInnerTexts();
+  expect(headings.map((heading) => heading.trim().toLowerCase())).toEqual(order.map((heading) => heading.toLowerCase()));
+  const contribution = dialog.getByRole("region", { name: "Minha contribuição" });
+  await expect(contribution).toContainText("Projeto individual");
+  const state = dialog.getByRole("region", { name: "Estado atual" });
+  await expect(state).toContainText("Validado localmente");
+  await expect(state).toContainText("Validação");
+  await expect(state).toContainText("Ainda pendente");
+  await expect(state).toContainText("validadas apenas offline");
+  // Repositório com etapas ainda em PRs de rascunho: sem link até a main representar o projeto.
+  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveCount(0);
+});
+
+test("projeto em dupla e publicado mostra a autoria e o link da demonstração", async ({ page }) => {
+  await openFromList(page, "jurimetria-ia");
+  const dialog = openDialog(page);
+  await expect(dialog.getByRole("region", { name: "Minha contribuição" })).toContainText("Desenvolvido em dupla");
+  await expect(dialog.getByRole("region", { name: "Estado atual" })).toContainText("Publicado");
+  await expect(dialog.getByRole("link", { name: /Ver projeto/ })).toHaveAttribute("href", "https://jurimetria-ia.onrender.com");
+  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/ValterVS/jurimetria-ia");
 });
 
 test("no desktop o painel fica centralizado, com cerca de 1000px", async ({ page, isMobile }) => {

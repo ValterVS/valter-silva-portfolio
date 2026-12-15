@@ -5,15 +5,34 @@ export const jurimetriaIa: Project = {
   kind: "academic",
   visibility: "public",
   home: "featured",
+  order: 2,
+  authorship: "pair",
   category: { pt: "IA aplicada · Full-stack", en: "Applied AI · Full stack" },
   keyTechnologies: ["Node.js", "React", "PostgreSQL", "Anthropic API"],
   title: "Jurimetria IA",
   description: {
-    pt: "TCC: sistema de acompanhamento de processos que usa IA para resumir decisões judiciais e alimentar um painel de jurimetria.",
-    en: "Capstone project: a case tracking system that uses AI to summarize court rulings and feed a jurimetrics dashboard.",
+    pt: "Trabalho de conclusão de curso: acompanha processos judiciais, usa IA para ler as decisões e mostra estatísticas por tribunal, julgador e tipo de pedido.",
+    en: "Capstone project: tracks court cases, uses AI to read the rulings and shows statistics by court, judge and type of claim.",
   },
   categories: ["fullstack", "ai", "academic"],
   status: "mvp",
+  state: {
+    stage: "published",
+    validation: {
+      pt: ["Demonstração publicada no Render", "Testes automatizados com node:test, sem chamar a API real"],
+      en: ["Demo published on Render", "Automated tests with node:test that never call the real API"],
+    },
+    pending: {
+      pt: [
+        "A demonstração usa um plano gratuito e pode levar alguns segundos para responder no primeiro acesso.",
+        "As estatísticas dependem do volume de decisões cadastradas na base.",
+      ],
+      en: [
+        "The demo runs on a free plan and may take a few seconds to respond on the first visit.",
+        "The statistics depend on how many rulings have been registered.",
+      ],
+    },
+  },
   featured: true,
   year: "2026",
   authors: "Valter Silva, Marcelo Cruz Caceraghi",
@@ -21,6 +40,10 @@ export const jurimetriaIa: Project = {
   github: "https://github.com/ValterVS/jurimetria-ia",
   live: "https://jurimetria-ia.onrender.com",
   details: {
+    overview: {
+      pt: "O Jurimetria IA organiza processos judiciais e usa inteligência artificial para ler o texto das decisões. A partir disso, mostra quanto cada tipo de pedido costuma ser aceito por tribunal, comarca ou julgador, para apoiar a estratégia de escritórios e departamentos jurídicos.",
+      en: "Jurimetria IA organizes court cases and uses artificial intelligence to read the text of the rulings. From that, it shows how often each type of claim is granted by court, district or judge, to support the strategy of law firms and legal departments.",
+    },
     problem: {
       pt: "Escritórios e departamentos jurídicos precisam acompanhar processos e entender resultados históricos por tribunal, comarca, vara, julgador e tipo de pedido — informação que está no texto das decisões.",
       en: "Law firms and legal departments need to track cases and understand historical outcomes by court, district, judge and type of claim — information that lives inside the text of the rulings.",
@@ -72,10 +95,6 @@ export const jurimetriaIa: Project = {
     role: {
       pt: ["Trabalho de conclusão de curso desenvolvido em dupla com Marcelo Cruz Caceraghi."],
       en: ["Capstone project built as a pair with Marcelo Cruz Caceraghi."],
-    },
-    limitations: {
-      pt: ["As estatísticas dependem do volume de decisões cadastradas na base."],
-      en: ["The statistics depend on how many rulings have been registered."],
     },
   },
 };

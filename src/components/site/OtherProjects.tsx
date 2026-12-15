@@ -7,7 +7,7 @@ export function OtherProjects({ projects, ui }: { projects: ProjectView[]; ui: H
   return (
     <ul className="border-t border-border">
       {projects.map((project) => {
-        const status = [project.academic, project.status].filter(Boolean).join(" · ");
+        const status = [project.academic, project.stage].filter(Boolean).join(" · ");
         return (
           <li key={project.slug} className="border-b border-border">
             <article

@@ -5,6 +5,7 @@ export const eitanol: Project = {
   kind: "personal",
   visibility: "public",
   home: "list",
+  authorship: "solo",
   category: { pt: "Backend · Dados geográficos", en: "Backend · Geospatial data" },
   keyTechnologies: ["Java 25", "Spring Boot 4", "PostgreSQL", "PostGIS"],
   title: "EiTanol",
@@ -14,6 +15,13 @@ export const eitanol: Project = {
   },
   categories: ["backend", "fullstack"],
   status: "in-progress",
+  state: {
+    stage: "implemented",
+    pending: {
+      pt: ["Ainda sem integração com fontes reais de preço: o projeto está na fundação e na modelagem do domínio."],
+      en: ["No integration with real price sources yet: the project is at the foundation and domain modeling stage."],
+    },
+  },
   featured: true,
   technologies: ["Java 25", "Spring Boot 4", "PostgreSQL", "PostGIS", "Docker Compose", "Next.js", "TypeScript", "Tailwind CSS", "JUnit"],
   plannedTechnologies: ["Spring Data JPA", "Flyway", "Testcontainers"],
@@ -76,10 +84,6 @@ export const eitanol: Project = {
         "Domain modeling for stations and prices, with unit tests.",
         "Foundation with Spring Boot, Next.js and PostgreSQL + PostGIS via Docker Compose.",
       ],
-    },
-    limitations: {
-      pt: ["Ainda sem integração com fontes reais de preço: o projeto está na fundação e na modelagem do domínio."],
-      en: ["No integration with real price sources yet: the project is at the foundation and domain modeling stage."],
     },
   },
 };

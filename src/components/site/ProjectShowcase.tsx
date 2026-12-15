@@ -15,8 +15,8 @@ export function ProjectShowcase({ projects, ui }: { projects: ProjectView[]; ui:
   return (
     <ul className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:gap-y-14">
       {projects.map((project) => {
-        const cover = project.gallery[0];
-        const status = [project.academic, project.status].filter(Boolean).join(" · ");
+        const cover = project.cover;
+        const status = [project.academic, project.stage].filter(Boolean).join(" · ");
         return (
           <li key={project.slug}>
             <article aria-labelledby={`project-${project.slug}`} className={cx("group relative flex h-full flex-col", !cover && "border-t-2 border-heading pt-5")}>

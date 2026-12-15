@@ -40,22 +40,41 @@ export function ProjectDetail({ project, labels, variant, titleId }: ProjectDeta
   const page = variant === "page";
   const Title = page ? "h1" : "h2";
   const Heading = page ? "h2" : "h3";
-  const meta = [project.category, project.status, project.academic, project.year].filter(Boolean).join(" · ");
-  const status = [project.status, project.academic].filter(Boolean).join(" · ");
+  const meta = [project.category, project.stage, project.academic, project.year].filter(Boolean).join(" · ");
 
-  // Coluna principal: o produto e o que foi feito.
+  // Coluna principal, na ordem de leitura: visão geral, problema e solução, contribuição,
+  // funcionalidades e engenharia. Próximos passos, desafios e aprendizados só na página completa.
+  const contribution = [project.authorship, ...project.role].filter((item): item is string => Boolean(item));
   const main: Row[] = [
+    { key: "overview", title: labels.overview, content: <p className="text-pretty">{project.overview}</p>, show: Boolean(project.overview) },
     { key: "problem", title: labels.problem, content: <p className="text-pretty">{project.problem}</p>, show: Boolean(project.problem) },
     { key: "solution", title: labels.solution, content: <p className="text-pretty">{project.solution}</p>, show: Boolean(project.solution) },
+    { key: "role", title: labels.role, content: <List items={contribution} />, show: contribution.length > 0 },
     { key: "features", title: labels.features, content: <List items={project.features} />, show: project.features.length > 0 },
-    { key: "role", title: labels.role, content: <List items={project.role} />, show: project.role.length > 0 },
     { key: "decisions", title: labels.decisions, content: <List items={project.decisions} />, show: project.decisions.length > 0 },
     { key: "planned", title: labels.planned, content: <List items={project.plannedFeatures} />, show: page && project.plannedFeatures.length > 0 },
     { key: "challenges", title: labels.challenges, content: <List items={project.challenges} />, show: page && project.challenges.length > 0 },
     { key: "learnings", title: labels.learnings, content: <List items={project.learnings} />, show: page && project.learnings.length > 0 },
   ];
 
-  // Coluna lateral: ficha curta.
+  // Coluna lateral: tecnologias, estado atual (o que foi validado e o que falta) e autoria.
+  const state = (
+    <div className="space-y-4">
+      {project.stage && <p className="font-medium text-heading">{project.stage}</p>}
+      {project.validation.length > 0 && (
+        <div>
+          <p className="mb-1.5 text-small text-foreground-muted">{labels.validation}</p>
+          <List items={project.validation} />
+        </div>
+      )}
+      {project.pending.length > 0 && (
+        <div>
+          <p className="mb-1.5 text-small text-foreground-muted">{labels.pending}</p>
+          <List items={project.pending} />
+        </div>
+      )}
+    </div>
+  );
   const side: Row[] = [
     { key: "stack", title: labels.stack, content: <p>{project.technologies.join(" · ")}</p>, show: project.technologies.length > 0 },
     {
@@ -64,8 +83,12 @@ export function ProjectDetail({ project, labels, variant, titleId }: ProjectDeta
       content: <p className="text-foreground-muted">{project.plannedTechnologies.join(" · ")}</p>,
       show: project.plannedTechnologies.length > 0,
     },
-    { key: "status", title: labels.status, content: <p className="font-medium text-heading">{status}</p>, show: Boolean(status) },
-    { key: "limitations", title: labels.limitations, content: <List items={project.limitations} />, show: project.limitations.length > 0 },
+    {
+      key: "status",
+      title: labels.status,
+      content: state,
+      show: Boolean(project.stage) || project.validation.length > 0 || project.pending.length > 0,
+    },
     { key: "authors", title: labels.authors, content: <p>{project.authors}</p>, show: Boolean(project.authors) },
   ];
 
