@@ -48,6 +48,7 @@ const pt = {
   clients: {
     title: "Trabalhos para clientes",
     description: "Além dos produtos próprios, desenvolvo soluções sob medida para negócios.",
+    link: "Ver trabalho publicado",
   },
   about: {
     title: "Sobre",
@@ -148,6 +149,7 @@ const en: HomeDictionary = {
   clients: {
     title: "Client work",
     description: "Alongside my own products, I build tailored solutions for businesses.",
+    link: "View published work",
   },
   about: {
     title: "About",

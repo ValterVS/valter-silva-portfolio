@@ -11,6 +11,12 @@ import type { ProjectView } from "./content";
  * ProjectDialog intercepta o clique em [data-project] e abre o painel na própria home.
  * O link cobre o item inteiro (after:absolute), por isso "Ver detalhes" é só visual.
  */
+// Moldura fixa 16:10 para alinhar as duas colunas. Capturas próximas dessa proporção preenchem a
+// moldura (corte mínimo, ancorado no topo); as demais (celular, janelas nativas, telas muito largas)
+// aparecem inteiras, centralizadas, sem corte nem distorção.
+const frame = 16 / 10;
+const fillsFrame = (image: { width: number; height: number }) => Math.abs(image.width / image.height / frame - 1) <= 0.12;
+
 export function ProjectShowcase({ projects, ui }: { projects: ProjectView[]; ui: HomeDictionary }) {
   return (
     <ul className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:gap-y-14">
@@ -28,7 +34,10 @@ export function ProjectShowcase({ projects, ui }: { projects: ProjectView[]; ui:
                     width={cover.width}
                     height={cover.height}
                     sizes="(min-width: 768px) 34rem, 100vw"
-                    className="aspect-[16/10] w-full object-cover object-top"
+                    className={cx(
+                      "aspect-[16/10] w-full",
+                      fillsFrame(cover) ? "object-cover object-top" : "object-contain p-4 sm:p-6",
+                    )}
                   />
                 </div>
               )}

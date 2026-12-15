@@ -63,6 +63,8 @@ export type ProjectScreenshot = {
   height: number;
   // O que a tela mostra, nos dois idiomas (texto alternativo da imagem)
   alt: Localized;
+  // Legenda opcional, exibida abaixo da imagem na galeria.
+  caption?: Localized;
 };
 
 export type Project = {

@@ -5,7 +5,7 @@ import { clientWork } from "@/data/clients";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
-import { featuredProjects, listedProjects, type Project, type ProjectScreenshot } from "@/data/projects";
+import { featuredProjects, listedProjects, projectCover, type Project, type ProjectScreenshot } from "@/data/projects";
 import { coreSkills } from "@/data/skills";
 
 function formatMonth(value: string, locale: Locale) {
@@ -22,8 +22,14 @@ function formatMonth(value: string, locale: Locale) {
 export function buildProjectView(project: Project, locale: Locale) {
   const labels = getHomeDictionary(locale).project;
   const details = project.details;
-  const screenshot = (shot: ProjectScreenshot) => ({ src: shot.src, alt: shot.alt[locale], width: shot.width, height: shot.height });
-  const cover = project.cover ?? project.screenshots?.[0];
+  const screenshot = (shot: ProjectScreenshot) => ({
+    src: shot.src,
+    alt: shot.alt[locale],
+    caption: shot.caption?.[locale] ?? null,
+    width: shot.width,
+    height: shot.height,
+  });
+  const cover = projectCover(project);
   return {
     slug: project.slug,
     title: text(project.title, locale),
@@ -116,7 +122,14 @@ export function buildHomeContent(locale: Locale) {
         note: school.status[locale],
       },
     ],
-    clients: clientWork.map((work) => ({ id: work.id, title: work.title[locale], description: work.description[locale] })),
+    clients: clientWork.map((work) => ({
+      id: work.id,
+      title: work.title[locale],
+      description: work.description[locale],
+      technologies: work.technologies ?? [],
+      link: work.link ? { href: work.link, label: getHomeDictionary(locale).clients.link } : null,
+      image: work.image ? { src: work.image.src, alt: work.image.alt[locale], width: work.image.width, height: work.image.height } : null,
+    })),
     skills: coreSkills[locale],
   };
 }

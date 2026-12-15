@@ -1,4 +1,5 @@
 import type { Localized } from "@/i18n/config";
+import type { ProjectScreenshot } from "@/data/projects";
 
 /*
  * Trabalhos realizados para clientes, separados dos projetos próprios (src/data/projects).
@@ -12,7 +13,11 @@ export type ClientWork = {
   // Preencha só com autorização do cliente.
   client?: string;
   technologies?: string[];
+  // Link público do trabalho, só com autorização.
   link?: string;
+  // Captura autorizada pelo cliente, em public/clients/<id>/ (veja docs/assets.md).
+  // Sem imagem, o item continua só com texto.
+  image?: ProjectScreenshot;
 };
 
 export const clientWork: ClientWork[] = [

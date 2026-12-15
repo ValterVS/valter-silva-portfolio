@@ -15,6 +15,9 @@ import type { Project } from "./types";
 
 export type * from "./types";
 
+// Capa do projeto: a capa declarada ou, sem ela, a primeira captura da galeria.
+export const projectCover = (project: Project) => project.cover ?? project.screenshots?.[0];
+
 /*
  * Um arquivo por projeto. Para adicionar um projeto: crie <slug>.ts, importe aqui e inclua na lista.
  * Para adicionar um projeto: crie <slug>.ts, importe aqui e defina visibility, home e order.

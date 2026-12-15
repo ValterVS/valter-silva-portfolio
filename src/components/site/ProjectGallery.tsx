@@ -7,7 +7,7 @@ import { cx } from "@/lib/styles";
 
 type GalleryLabels = { gallery: string; showImage: string; enlarge: string };
 
-type GalleryImage = { src: string; alt: string; width: number; height: number };
+type GalleryImage = { src: string; alt: string; caption?: string | null; width: number; height: number };
 
 // Retrato (captura de celular) quando é claramente mais alta que larga.
 const isPortrait = (image: GalleryImage) => image.height > image.width * 1.1;
@@ -52,7 +52,8 @@ export function ProjectGallery({ images, labels }: { images: GalleryImage[]; lab
             className={portrait ? "h-auto max-h-[min(70vh,40rem)] w-auto" : "h-auto w-full"}
           />
         </div>
-        <figcaption className="mt-2 flex justify-end">
+        <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-4">
+          {current.caption ? <span className="text-small text-pretty text-foreground-muted">{current.caption}</span> : <span />}
           <a
             href={current.src}
             target="_blank"
