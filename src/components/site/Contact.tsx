@@ -5,7 +5,6 @@ import { container } from "./ui";
 type ContactProps = {
   ui: HomeDictionary;
   email: string;
-  availability: string;
   links: { github: string; linkedin: string };
   resumeUrl: string | null;
 };
@@ -13,7 +12,7 @@ type ContactProps = {
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 // Faixa inversa (azul-marinho no tema claro; azul mais claro que o fundo, com filete, no escuro).
-export function Contact({ ui, email, availability, links, resumeUrl }: ContactProps) {
+export function Contact({ ui, email, links, resumeUrl }: ContactProps) {
   const rows = [
     { label: "LinkedIn", href: links.linkedin, text: display(links.linkedin) },
     { label: "GitHub", href: links.github, text: display(links.github) },
@@ -26,7 +25,7 @@ export function Contact({ ui, email, availability, links, resumeUrl }: ContactPr
           <h2 id="contact-title" className="text-title font-semibold text-inverse-heading">
             {ui.contact.title}
           </h2>
-          <p className="mt-3 max-w-[32rem] text-lead text-pretty">{availability}</p>
+          <p className="mt-3 max-w-[32rem] text-lead text-pretty">{ui.contact.lead}</p>
           <p className="mt-8 text-caption text-inverse-muted">{ui.contact.email}</p>
           <a
             href={`mailto:${email}`}

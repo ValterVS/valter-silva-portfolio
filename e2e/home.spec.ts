@@ -14,7 +14,7 @@ const locales = [
     lang: "en",
     role: "Software Developer",
     nav: ["Projects", "Experience", "Clients", "About", "Contact"],
-    clients: ["ERP for a local store", "Shopify e-commerce", "Landing pages"],
+    clients: ["ERP for a local business", "Shopify e-commerce", "Landing pages"],
   },
 ];
 

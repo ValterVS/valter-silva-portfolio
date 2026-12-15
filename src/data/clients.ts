@@ -23,26 +23,26 @@ export type ClientWork = {
 export const clientWork: ClientWork[] = [
   {
     id: "erp",
-    title: { pt: "ERP para comércio local", en: "ERP for a local store" },
+    title: { pt: "ERP para comércio local", en: "ERP for a local business" },
     description: {
-      pt: "Desenvolvimento de um sistema de gestão para atender às necessidades de um mercado.",
-      en: "A management system built to meet the needs of a local market.",
+      pt: "Mini ERP desenvolvido sob medida para a operação de um mercado.",
+      en: "A small ERP built to order for the day-to-day operation of a grocery store.",
     },
   },
   {
     id: "shopify",
     title: { pt: "E-commerce Shopify", en: "Shopify e-commerce" },
     description: {
-      pt: "Configuração e ajustes de lojas virtuais.",
-      en: "Setting up and adjusting online stores.",
+      pt: "Configuração e ajustes de lojas virtuais na plataforma Shopify.",
+      en: "Setup and adjustments of online stores on Shopify.",
     },
   },
   {
     id: "landing-pages",
     title: { pt: "Landing pages", en: "Landing pages" },
     description: {
-      pt: "Desenvolvimento de páginas de apresentação e divulgação para negócios.",
-      en: "Presentation and promotional pages for businesses.",
+      pt: "Páginas de apresentação e divulgação desenvolvidas para negócios.",
+      en: "Presentation and promotional pages built for businesses.",
     },
   },
 ];

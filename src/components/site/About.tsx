@@ -3,12 +3,11 @@ import type { HomeContent } from "./content";
 import { eyebrow } from "./ui";
 
 export function About({ content, ui }: { content: HomeContent; ui: HomeDictionary }) {
-  const school = content.education[0];
+  // Formação e experiência já aparecem na seção Experiência; aqui ficam só idiomas e localização.
   const facts = [
-    { label: ui.about.education, value: school ? `${school.course} · ${school.institution}, ${school.conclusion ?? ""}`.replace(/, $/, "") : null },
     { label: ui.about.languages, value: ui.about.languagesValue },
     { label: ui.about.location, value: ui.about.locationValue },
-  ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
+  ];
 
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
@@ -31,8 +30,16 @@ export function About({ content, ui }: { content: HomeContent; ui: HomeDictionar
         <h3 className={eyebrow}>{ui.about.skills}</h3>
         <ul className="mt-3 border-t border-border">
           {content.skills.map((skill) => (
-            <li key={skill} className="border-b border-border py-3 font-medium text-heading">
-              {skill}
+            <li key={skill.name} className="border-b border-border py-3">
+              <p className="font-medium text-heading">{skill.name}</p>
+              <p className="mt-0.5 text-small text-foreground-muted">
+                {[
+                  skill.professional.length > 0 && `${ui.about.professional}: ${skill.professional.join(", ")}`,
+                  skill.projects.length > 0 && `${ui.about.projects}: ${skill.projects.join(", ")}`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
             </li>
           ))}
         </ul>

@@ -1,5 +1,7 @@
+import { ArrowRight } from "lucide-react";
 import type { HomeDictionary } from "@/i18n/home";
 import type { HomeContent } from "./content";
+import { arrowLink } from "./ui";
 
 const row = "grid gap-x-8 gap-y-1.5 border-b border-border py-7 first:pt-0 sm:grid-cols-[12rem_minmax(0,1fr)]";
 
@@ -38,6 +40,12 @@ export function ExperienceList({ content, ui }: { content: HomeContent; ui: Home
                   </li>
                 ))}
               </ul>
+            )}
+            {job.seeClients && (
+              <a href="#clients" className={`${arrowLink} mt-3`}>
+                {ui.experience.seeClients}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
             )}
           </div>
         </li>

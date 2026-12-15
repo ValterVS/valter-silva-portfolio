@@ -11,7 +11,7 @@ export const eitanol: Project = {
   title: "EiTanol",
   description: {
     pt: "Plataforma que compara preços de combustíveis por região para mostrar onde realmente compensa abastecer.",
-    en: "Platform that compares fuel prices by region to show where it actually pays to fill up.",
+    en: "A platform that compares fuel prices by region to show where it actually pays to fill up.",
   },
   categories: ["backend", "fullstack"],
   status: "in-progress",

@@ -30,12 +30,12 @@ export const profile = {
   // Apresentação da home, em dois parágrafos. O primeiro também é a descrição do JSON-LD.
   intro: {
     pt: [
-      "Graduado em Engenharia de Software, desenvolvo aplicações web, APIs, sistemas de gestão e soluções com inteligência artificial.",
-      "Atuo como freelancer, trabalhando principalmente com Java e o ecossistema JavaScript, desenvolvendo soluções para clientes e produtos próprios.",
+      "Sou formado em Engenharia de Software pela Unilins e atuo como desenvolvedor freelancer, entregando sistemas e páginas web para clientes enquanto construo produtos próprios.",
+      "Trabalho principalmente com Java e o ecossistema JavaScript, em aplicações web, APIs, sistemas de gestão e integração de inteligência artificial.",
     ],
     en: [
-      "With a degree in Software Engineering, I build web applications, APIs, management systems and AI-powered solutions.",
-      "I work as a freelancer, mainly with Java and the JavaScript ecosystem, building solutions for clients and my own products.",
+      "I hold a degree in Software Engineering from Unilins and work as a freelance developer, delivering systems and websites for clients while building my own products.",
+      "I work mainly with Java and the JavaScript ecosystem, on web applications, APIs, management systems and AI integration.",
     ],
   } satisfies Localized<string[]>,
 
@@ -46,18 +46,21 @@ export const profile = {
   } satisfies Localized,
 
   availability: {
-    pt: "Disponível para oportunidades profissionais e projetos freelance.",
-    en: "Available for job opportunities and freelance projects.",
+    pt: "Disponível para vagas em backend e full-stack, no Brasil ou remotas, e para projetos freelance.",
+    en: "Open to backend and full-stack roles, in Brazil or remote, and to freelance projects.",
   } satisfies Localized,
 
+  // Maneira de trabalhar. Não repete apresentação, formação nem experiências.
   about: {
     pt: [
-      "Sou formado em Engenharia de Software pela Unilins e gosto de entender como a tecnologia pode resolver problemas reais.",
-      "Tenho interesse especial em desenvolvimento backend, aplicações web e inteligência artificial aplicada a software. Busco desenvolver soluções bem estruturadas, funcionais e fáceis de manter, aprendendo continuamente ao longo de cada projeto.",
+      "Antes de escrever código, procuro entender o problema: quem vai usar, o que precisa funcionar desde o início e o que pode esperar. Foi essa parte da engenharia de software que mais mudou a forma como eu desenvolvo.",
+      "Gosto de construir sistemas e produtos completos, do banco de dados à interface, e de deixá-los organizados para quem for mantê-los depois. Testes, documentação e decisões registradas fazem parte do trabalho, não de uma etapa final.",
+      "Cada projeto é também uma oportunidade de aprender, e os produtos próprios são onde coloco em prática o que estudo.",
     ],
     en: [
-      "I have a degree in Software Engineering from Unilins, and I like understanding how technology can solve real problems.",
-      "I'm especially interested in backend development, web applications and AI applied to software. I aim to build solutions that are well structured, functional and easy to maintain, learning continuously along the way.",
+      "Before writing code, I try to understand the problem: who will use it, what has to work from day one and what can wait. That part of software engineering changed the way I build software more than anything else.",
+      "I like building complete systems and products, from the database to the interface, and leaving them organized for whoever maintains them next. Tests, documentation and recorded decisions are part of the work, not a final step.",
+      "Every project is also a chance to learn, and my own products are where I put what I study into practice.",
     ],
   } satisfies Localized<string[]>,
 };

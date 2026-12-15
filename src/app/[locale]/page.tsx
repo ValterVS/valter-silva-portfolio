@@ -49,7 +49,7 @@ export default async function HomePage({ params }: PageProps) {
         <Section id="about" title={ui.about.title}>
           <About content={content} ui={ui} />
         </Section>
-        <Contact ui={ui} email={content.email} availability={content.availability} links={content.links} resumeUrl={resumeUrl} />
+        <Contact ui={ui} email={content.email} links={content.links} resumeUrl={resumeUrl} />
       </SiteShell>
       <ProjectDialog projects={content.dialogProjects} labels={ui.project} />
     </>

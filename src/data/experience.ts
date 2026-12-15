@@ -14,6 +14,8 @@ export type Experience = {
   period: Localized;
   summary: Localized;
   highlights: Localized<string[]>;
+  // Mostra o link para a seção de trabalhos para clientes.
+  seeClients?: boolean;
   // Usadas só na versão antiga (/v1). Apenas tecnologias confirmadas.
   tags: string[];
 };
@@ -27,11 +29,14 @@ export const experience: Experience[] = [
     short: { org: { pt: "Freelancer", en: "Freelancer" }, role: { pt: "Desenvolvimento de Software", en: "Software development" } },
     kind: "development",
     period: { pt: "Atual", en: "Current" },
+    // Sem data de início, clientes, resultados ou tecnologias específicas: não confirmados.
+    // O detalhe dos trabalhos fica na seção "Trabalhos para clientes" (src/data/clients.ts).
     summary: {
-      pt: "Desenvolvimento de soluções digitais para clientes, incluindo sistemas de gestão, landing pages e configuração de lojas Shopify.",
-      en: "Building digital solutions for clients, including management systems, landing pages and Shopify store setup.",
+      pt: "Desenvolvimento sob demanda para clientes, com trabalhos remunerados já entregues: um mini ERP para um mercado local, configuração e ajustes de lojas Shopify e landing pages, entre outros.",
+      en: "On-demand development for paying clients, with work already delivered: a small ERP for a local grocery store, Shopify store setup and adjustments, and landing pages, among others.",
     },
     highlights: { pt: [], en: [] },
+    seeClients: true,
     tags: [],
   },
   {
@@ -47,15 +52,22 @@ export const experience: Experience[] = [
       en: "January 2026 — June 2026",
     },
     summary: {
-      pt: "Atendimento presencial e remoto a 84 unidades da Sabesp, distribuídas em um raio aproximado de 200 km da sede de atuação.",
-      en: "On-site and remote support for 84 Sabesp sites spread across a radius of roughly 200 km from the operating base.",
+      pt: "Suporte técnico de nível 2 às unidades da Sabesp atendidas pela Solutis, em campo e a distância, com autonomia para diagnosticar e resolver problemas no próprio local.",
+      en: "Level 2 technical support for the Sabesp sites served by Solutis, on site and remotely, working independently to diagnose and solve problems on the spot.",
     },
     highlights: {
       pt: [
-        "Diagnóstico, manutenção e ajustes em computadores e sistemas.",
-        "Resolução de incidentes técnicos.",
+        "Atendimento presencial e remoto a 84 unidades, com deslocamentos em um raio aproximado de 200 km da sede.",
+        "Diagnóstico e resolução de problemas em computadores e sistemas.",
+        "Manutenção, configuração e ajustes de equipamentos e software.",
+        "Atendimento de chamados e resolução de incidentes.",
       ],
-      en: ["Diagnosis, maintenance and adjustments of computers and systems.", "Technical incident resolution."],
+      en: [
+        "On-site and remote support for 84 sites, traveling within a radius of roughly 200 km from the base.",
+        "Diagnosing and solving problems in computers and systems.",
+        "Maintaining, configuring and adjusting equipment and software.",
+        "Handling support tickets and resolving incidents.",
+      ],
     },
     tags: ["IT Support", "Troubleshooting", "Incident Management"],
   },
@@ -72,8 +84,8 @@ export const experience: Experience[] = [
       en: "September 2025 — November 2025",
     },
     summary: {
-      pt: "Experiência inicial em desenvolvimento de software, utilizando JavaScript, atendimento de chamados e apoio às demandas de software.",
-      en: "Early software development experience using JavaScript, handling support tickets and helping with software requests.",
+      pt: "Primeira experiência em uma empresa de software, trabalhando com JavaScript, no atendimento de chamados e no apoio às demandas de software.",
+      en: "First experience at a software company, working with JavaScript, handling support tickets and helping with software requests.",
     },
     highlights: { pt: [], en: [] },
     tags: ["JavaScript"],

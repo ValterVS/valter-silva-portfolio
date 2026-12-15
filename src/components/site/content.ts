@@ -95,6 +95,7 @@ export function buildHomeContent(locale: Locale) {
       ...range(job.start, job.end, locale),
       summary: job.summary[locale],
       highlights: job.highlights[locale],
+      seeClients: Boolean(job.seeClients),
     })),
     education: education.map((item) => ({
       course: item.course[locale],
@@ -130,7 +131,7 @@ export function buildHomeContent(locale: Locale) {
       link: work.link ? { href: work.link, label: getHomeDictionary(locale).clients.link } : null,
       image: work.image ? { src: work.image.src, alt: work.image.alt[locale], width: work.image.width, height: work.image.height } : null,
     })),
-    skills: coreSkills[locale],
+    skills: coreSkills.map((skill) => ({ name: skill.name[locale], professional: skill.professional ?? [], projects: skill.projects })),
   };
 }
 
