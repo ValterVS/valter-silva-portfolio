@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { clientWork } from "../src/data/clients";
 import { projects } from "../src/data/projects";
 import { openDialog } from "./helpers";
 
@@ -74,8 +75,12 @@ test.describe("links e arquivos", () => {
       const hrefs = await page.locator('a[href^="/"]').evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
       hrefs.forEach((href) => targets.add(href.split("#")[0] || "/"));
     }
-    // Capturas declaradas em src/data/projects.ts precisam existir em public/.
-    projects.forEach((project) => project.screenshots?.forEach((shot) => targets.add(shot.src)));
+    // Capas, capturas e imagens de clientes declaradas em src/data precisam existir em public/.
+    projects.forEach((project) => {
+      if (project.cover) targets.add(project.cover.src);
+      project.screenshots?.forEach((shot) => targets.add(shot.src));
+    });
+    clientWork.forEach((work) => work.image && targets.add(work.image.src));
 
     for (const target of targets) {
       const response = await request.get(target);
