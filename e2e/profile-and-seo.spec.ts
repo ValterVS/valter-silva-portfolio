@@ -1,0 +1,68 @@
+import { expect, test } from "@playwright/test";
+import { existsSync } from "node:fs";
+import { profile } from "../src/data/profile";
+
+const resumeExists = (locale: "pt" | "en") => existsSync(`public${profile.resume[locale]}`);
+
+for (const { locale, path, title, description } of [
+  { locale: "pt" as const, path: "/", title: "Valter Silva | Desenvolvedor de Software", description: /Engenharia de Software.*Java/ },
+  { locale: "en" as const, path: "/en", title: "Valter Silva | Software Developer", description: /Software Engineering.*Java/ },
+]) {
+  test(`metadados profissionais em ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /valtersilva\.dev\.br/);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+
+    const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
+    const person = jsonLd["@graph"].find((node: { "@type": string }) => node["@type"] === "Person");
+    expect(person.jobTitle).toBe("Software Developer");
+    expect(person.alumniOf[0].name).toContain("Unilins");
+    expect(person.sameAs).toEqual([profile.links.github, profile.links.linkedin]);
+  });
+
+  test(`contato e currículo acessíveis em ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const contact = page.locator("#contact");
+    await expect(contact.getByRole("link", { name: profile.email })).toHaveAttribute("href", `mailto:${profile.email}`);
+    await expect(contact.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", profile.links.linkedin);
+    await expect(contact.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", profile.links.github);
+    // Botões de currículo só quando o PDF do idioma existe.
+    await expect(page.locator(`a[href="${profile.resume[locale]}"]`)).toHaveCount(resumeExists(locale) ? 3 : 0);
+  });
+}
+
+test("cada seção cumpre uma função, sem repetir a apresentação", async ({ page }) => {
+  await page.goto("/");
+  const intro = (await page.locator("#content p").nth(0).textContent()) ?? "";
+  // Contato e Sobre não repetem a apresentação nem a frase de disponibilidade.
+  await expect(page.locator("#contact")).not.toContainText(profile.availability.pt);
+  await expect(page.locator("#about")).not.toContainText(intro.slice(0, 40));
+  await expect(page.locator("#about dl")).not.toContainText("Formação");
+  // A experiência freelancer leva aos trabalhos para clientes, que ficam detalhados só lá.
+  await page.locator("#experience").getByRole("link", { name: "Ver trabalhos para clientes" }).click();
+  await expect(page).toHaveURL(/#clients$/);
+  await expect(page.locator("#clients h3")).toHaveText(["ERP para comércio local", "E-commerce Shopify", "Landing pages"]);
+});
+
+test("competências mostram onde foram aplicadas, sem níveis", async ({ page }) => {
+  await page.goto("/");
+  const skills = page.locator("#about li");
+  await expect(skills).toHaveCount(7);
+  await expect(skills.filter({ hasText: "JavaScript e Node.js" })).toContainText("No trabalho: Linx");
+  await expect(skills.filter({ hasText: "Java e Spring Boot" })).toContainText("Em projetos: EiFreela");
+  await expect(skills.filter({ hasText: "Java e Spring Boot" })).not.toContainText("No trabalho");
+  await expect(page.locator("#about")).not.toContainText(/%|avançado|especialista|expert/i);
+});
+
+test("sem clichês nem senioridade acima da real", async ({ page }) => {
+  for (const path of ["/", "/en"]) {
+    await page.goto(path);
+    const text = (await page.locator("main").textContent()) ?? "";
+    for (const phrase of [/apaixonado/i, /transformando ideias/i, /inovador/i, /escaláve/i, /passionate/i, /senior|sênior|pleno/i, /\bB1\b|\bB2\b|\bC1\b/]) {
+      expect(text, `${path}: ${phrase}`).not.toMatch(phrase);
+    }
+  }
+});
