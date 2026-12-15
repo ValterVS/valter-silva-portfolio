@@ -15,6 +15,8 @@ for (const { locale, path, title, description } of [
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /valtersilva\.dev\.br/);
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
     await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /index, follow/);
 
     const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
     const person = jsonLd["@graph"].find((node: { "@type": string }) => node["@type"] === "Person");
@@ -69,3 +71,23 @@ test("sem clichês nem senioridade acima da real", async ({ page }) => {
     }
   }
 });
+
+test("robots libera o site e aponta o sitemap do domínio com www", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Allow: /");
+  expect(robots).toContain("Sitemap: https://www.valtersilva.dev.br/sitemap.xml");
+});
+
+for (const { path, canonical, title } of [
+  { path: "/projects/eifreela", canonical: "https://www.valtersilva.dev.br/projects/eifreela", title: "EiFreela | Valter da Silva" },
+  { path: "/en/projects/jurimetria-ia", canonical: "https://www.valtersilva.dev.br/en/projects/jurimetria-ia", title: "Jurimetria IA | Valter da Silva" },
+]) {
+  test(`metadados próprios em ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  });
+}
