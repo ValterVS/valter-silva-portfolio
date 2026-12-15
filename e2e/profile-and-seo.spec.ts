@@ -45,15 +45,18 @@ test("cada seção cumpre uma função, sem repetir a apresentação", async ({ 
   await page.locator("#experience").getByRole("link", { name: "Ver trabalhos para clientes" }).click();
   await expect(page).toHaveURL(/#clients$/);
   await expect(page.locator("#clients h3")).toHaveText(["ERP para comércio local", "E-commerce Shopify", "Landing pages"]);
+  // A proteção dos clientes não precisa ser anunciada na interface.
+  await expect(page.locator("#clients")).not.toContainText(/preservad|confidencia/i);
 });
 
 test("competências mostram onde foram aplicadas, sem níveis", async ({ page }) => {
   await page.goto("/");
   const skills = page.locator("#about li");
   await expect(skills).toHaveCount(7);
-  await expect(skills.filter({ hasText: "JavaScript e Node.js" })).toContainText("No trabalho: Linx");
-  await expect(skills.filter({ hasText: "Java e Spring Boot" })).toContainText("Em projetos: EiFreela");
-  await expect(skills.filter({ hasText: "Java e Spring Boot" })).not.toContainText("No trabalho");
+  // Uso profissional só onde foi confirmado (Linx), marcado e antes dos projetos.
+  await expect(skills.filter({ hasText: "JavaScript e Node.js" })).toContainText("Linx (profissional) e Jurimetria IA");
+  await expect(skills.filter({ hasText: "Java e Spring Boot" })).toContainText("EiFreela");
+  await expect(skills.filter({ hasText: "Java e Spring Boot" })).not.toContainText("profissional");
   await expect(page.locator("#about")).not.toContainText(/%|avançado|especialista|expert/i);
 });
 

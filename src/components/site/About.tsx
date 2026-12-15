@@ -28,18 +28,12 @@ export function About({ content, ui }: { content: HomeContent; ui: HomeDictionar
       </div>
       <div>
         <h3 className={eyebrow}>{ui.about.skills}</h3>
-        <ul className="mt-3 border-t border-border">
+        <p className="mt-1 text-small text-foreground-muted">{ui.about.skillsNote}</p>
+        <ul className="mt-5 grid gap-4">
           {content.skills.map((skill) => (
-            <li key={skill.name} className="border-b border-border py-3">
+            <li key={skill.name} className="border-l-2 border-border pl-4">
               <p className="font-medium text-heading">{skill.name}</p>
-              <p className="mt-0.5 text-small text-foreground-muted">
-                {[
-                  skill.professional.length > 0 && `${ui.about.professional}: ${skill.professional.join(", ")}`,
-                  skill.projects.length > 0 && `${ui.about.projects}: ${skill.projects.join(", ")}`,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
+              <p className="mt-0.5 text-small text-foreground-muted">{skill.usedIn}</p>
             </li>
           ))}
         </ul>

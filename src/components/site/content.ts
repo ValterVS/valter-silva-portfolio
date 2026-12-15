@@ -131,7 +131,14 @@ export function buildHomeContent(locale: Locale) {
       link: work.link ? { href: work.link, label: getHomeDictionary(locale).clients.link } : null,
       image: work.image ? { src: work.image.src, alt: work.image.alt[locale], width: work.image.width, height: work.image.height } : null,
     })),
-    skills: coreSkills.map((skill) => ({ name: skill.name[locale], professional: skill.professional ?? [], projects: skill.projects })),
+    // Onde cada competência foi aplicada, em uma frase curta: uso profissional primeiro, marcado, e depois os projetos.
+    skills: coreSkills.map((skill) => ({
+      name: skill.name[locale],
+      usedIn: new Intl.ListFormat(htmlLang[locale], { type: "conjunction" }).format([
+        ...(skill.professional ?? []).map((org) => `${org} (${getHomeDictionary(locale).about.professional})`),
+        ...skill.projects,
+      ]),
+    })),
   };
 }
 

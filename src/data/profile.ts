@@ -30,12 +30,12 @@ export const profile = {
   // Apresentação da home, em dois parágrafos. O primeiro também é a descrição do JSON-LD.
   intro: {
     pt: [
-      "Sou formado em Engenharia de Software pela Unilins e atuo como desenvolvedor freelancer, entregando sistemas e páginas web para clientes enquanto construo produtos próprios.",
-      "Trabalho principalmente com Java e o ecossistema JavaScript, em aplicações web, APIs, sistemas de gestão e integração de inteligência artificial.",
+      "Sou formado em Engenharia de Software pela Unilins e atuo como desenvolvedor freelancer, criando aplicações web, sistemas de gestão e produtos digitais.",
+      "Meu foco está em Java, no ecossistema JavaScript e na integração de inteligência artificial em aplicações.",
     ],
     en: [
-      "I hold a degree in Software Engineering from Unilins and work as a freelance developer, delivering systems and websites for clients while building my own products.",
-      "I work mainly with Java and the JavaScript ecosystem, on web applications, APIs, management systems and AI integration.",
+      "I hold a degree in Software Engineering from Unilins and work as a freelance developer, building web applications, management systems and digital products.",
+      "My focus is on Java, the JavaScript ecosystem and integrating artificial intelligence into applications.",
     ],
   } satisfies Localized<string[]>,
 
@@ -46,8 +46,8 @@ export const profile = {
   } satisfies Localized,
 
   availability: {
-    pt: "Disponível para vagas em backend e full-stack, no Brasil ou remotas, e para projetos freelance.",
-    en: "Open to backend and full-stack roles, in Brazil or remote, and to freelance projects.",
+    pt: "Disponível para oportunidades em backend, full-stack e IA aplicada, no Brasil e no exterior, além de projetos freelance.",
+    en: "Open to backend, full-stack and applied AI opportunities, in Brazil and abroad, as well as freelance projects.",
   } satisfies Localized,
 
   // Maneira de trabalhar. Não repete apresentação, formação nem experiências.

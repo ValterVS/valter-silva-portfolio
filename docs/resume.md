@@ -12,10 +12,10 @@ Para manter o currículo coerente com o portfólio, use as mesmas informações 
 | Título | Desenvolvedor de Software | Software Developer |
 | Localização | Lins, São Paulo, Brasil | Lins, São Paulo, Brazil |
 | Contato | E-mail, LinkedIn e GitHub de `src/data/profile.ts`, com o portfólio | idem |
-| Objetivo | Vagas em backend e full-stack, no Brasil ou remotas, e projetos freelance | Backend and full-stack roles, in Brazil or remote, and freelance projects |
+| Objetivo | Oportunidades em backend, full-stack e IA aplicada, no Brasil e no exterior, além de projetos freelance | Backend, full-stack and applied AI opportunities, in Brazil and abroad, as well as freelance projects |
 
-**Resumo**: o texto de `profile.intro` (formação, atuação freelancer, Java e ecossistema JavaScript,
-aplicações web, APIs, sistemas de gestão e integração de IA).
+**Resumo**: o texto de `profile.intro` (formação, atuação freelancer em aplicações web, sistemas de gestão
+e produtos digitais, com foco em Java, ecossistema JavaScript e integração de IA).
 
 **Experiência** (`src/data/experience.ts`), da mais recente para a mais antiga:
 
