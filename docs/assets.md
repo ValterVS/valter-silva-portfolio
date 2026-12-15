@@ -54,3 +54,19 @@ Obrigatória para todas as capturas, especialmente as do Jurimetria IA (dados de
 - [ ] Nenhuma chave de API, token, URL interna ou credencial visível.
 - [ ] Coautor do projeto (Jurimetria IA) de acordo com a publicação das telas.
 - [ ] Dados de demonstração preferíveis a dados mascarados: borrões podem ser revertidos.
+
+### Capturas necessárias (Etapa 04B)
+
+Só telas reais, com dados fictícios ou de teste. A primeira de cada lista é a capa da vitrine
+(paisagem, de preferência 1600 × 1000 ou maior). Prefira 3 a 5 capturas por projeto.
+
+| Projeto | Capturas |
+|---|---|
+| EiFreela | 1. Fila de oportunidades com a pontuação de compatibilidade · 2. CRM em quadro Kanban · 3. Detalhe de uma oportunidade com os critérios da pontuação · 4. Rascunho de proposta gerado pela IA, antes da revisão · 5. Tela em largura de celular, se a interface for responsiva |
+| Jurimetria IA | 1. Painel de jurimetria com gráficos · 2. Cadastro de um processo com partes e pedidos · 3. Resultado da análise de uma decisão (com anonimização visível) · 4. Estado "Pendente/Erro" com nova tentativa · 5. Upload de PDF ou DOCX |
+| EiAudit | 1. Relatório de uma auditoria na aplicação web · 2. Página do PDF exportado (A4) · 3. Histórico de auditorias da conta · 4. Diagnóstico por IA identificado como simulado |
+| EiFounder | 1. Visão geral de um negócio no workspace · 2. Planejamento editável · 3. Pesquisa e validação com resultados registrados · 4. Exportação do pacote (tela ou manifesto) · 5. Interface em inglês |
+| EiTrade | Definir depois da revisão do repositório: painel principal, indicadores e fundamentos, notícias, grafo |
+| AiPulse | Definir depois da revisão: janela principal no Windows, widget, configuração das integrações |
+
+Para os outros projetos (lista compacta) bastam 1 ou 2 capturas da tela principal, sem capa na home.
