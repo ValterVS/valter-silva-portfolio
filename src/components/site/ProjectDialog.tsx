@@ -11,7 +11,7 @@ import { textLink } from "./ui";
 type Labels = HomeDictionary["project"];
 
 // O projeto aberto fica na URL (?project=slug): o link pode ser compartilhado e o "voltar" do navegador fecha o painel.
-// Sem JS, os links da lista levam à página completa /projects/<slug>, com o mesmo conteúdo (ProjectDetail).
+// Sem JS, os links da home levam à página completa /projects/<slug>, com o mesmo conteúdo (ProjectDetail).
 const changeEvent = "projectchange";
 
 function subscribe(callback: () => void) {
@@ -47,7 +47,7 @@ function closeProject() {
 function ProjectPanel({ project, labels }: { project: ProjectView; labels: Labels }) {
   return (
     <>
-      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-border bg-background px-gutter py-2">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-border bg-background px-5 py-2.5 sm:px-8">
         {project.href ? (
           <a href={project.href} className={`${textLink} inline-flex min-h-11 items-center gap-1.5 text-small`}>
             {labels.page}
@@ -61,13 +61,13 @@ function ProjectPanel({ project, labels }: { project: ProjectView; labels: Label
           type="button"
           data-dialog-close
           onClick={closeProject}
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-control border border-border-strong px-3 text-small transition-colors hover:border-foreground"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-control border border-border-strong px-4 text-small font-semibold text-heading transition-colors hover:border-heading"
         >
           <X size={16} aria-hidden="true" />
           {labels.close}
         </button>
       </div>
-      <div className="px-gutter pt-8 pb-12">
+      <div className="px-5 pt-7 pb-12 sm:px-8">
         <ProjectDetail project={project} labels={labels} variant="dialog" titleId="project-title" />
       </div>
     </>
@@ -143,8 +143,10 @@ export function ProjectDialog({ projects, labels }: { projects: ProjectView[]; l
       }}
       onClick={(event) => event.target === event.currentTarget && closeProject()}
       className={cx(
-        "m-0 ml-auto h-dvh max-h-dvh w-full max-w-[min(48rem,100vw)] overflow-y-auto overscroll-contain border-l border-border bg-background p-0 text-foreground",
-        "open:animate-[drawer-in_0.25s_ease-out] backdrop:bg-foreground/40",
+        // Celular: tela cheia. A partir de 640px: centralizado, até 1000px de largura, com rolagem interna.
+        "m-auto h-dvh max-h-dvh w-full max-w-full overflow-y-auto overscroll-contain bg-background p-0 text-foreground",
+        "sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:w-[min(62.5rem,calc(100vw-3rem))] sm:rounded-media sm:border sm:border-border",
+        "open:animate-[dialog-in_0.18s_ease-out] backdrop:bg-overlay",
       )}
     >
       {open && <ProjectPanel key={open.slug} project={open} labels={labels} />}

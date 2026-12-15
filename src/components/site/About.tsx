@@ -1,48 +1,42 @@
 import type { HomeDictionary } from "@/i18n/home";
 import type { HomeContent } from "./content";
+import { eyebrow } from "./ui";
 
 export function About({ content, ui }: { content: HomeContent; ui: HomeDictionary }) {
+  const school = content.education[0];
+  const facts = [
+    { label: ui.about.education, value: school ? `${school.course} · ${school.institution}, ${school.conclusion ?? ""}`.replace(/, $/, "") : null },
+    { label: ui.about.languages, value: ui.about.languagesValue },
+    { label: ui.about.location, value: ui.about.locationValue },
+  ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
+
   return (
-    <>
-      <div className="max-w-measure space-y-5 text-pretty">
-        {content.about.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
+      <div>
+        <div className="max-w-[40rem] space-y-4 text-lead text-pretty">
+          {content.about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <dl className="mt-8 grid gap-2.5 text-small">
+          {facts.map((fact) => (
+            <div key={fact.label} className="grid gap-x-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
+              <dt className="text-foreground-muted">{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      <dl className="mt-block grid gap-x-10 gap-y-6 text-small sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold">{ui.about.education}</dt>
-          {content.education.map((item) => (
-            <dd key={item.course} className="mt-1">
-              {item.course}
-              <span className="block text-foreground-muted">{item.institution}</span>
-              <span className="block text-foreground-muted">
-                {item.status} · {ui.about.location}
-              </span>
-            </dd>
+      <div>
+        <h3 className={eyebrow}>{ui.about.skills}</h3>
+        <ul className="mt-3 border-t border-border">
+          {content.skills.map((skill) => (
+            <li key={skill} className="border-b border-border py-3 font-medium text-heading">
+              {skill}
+            </li>
           ))}
-        </div>
-        <div>
-          <dt className="font-semibold">{ui.about.courses}</dt>
-          {content.courses.map((course) => (
-            <dd key={course.title} className="mt-1">
-              {course.title}
-              <span className="block text-foreground-muted">{course.instructor}</span>
-            </dd>
-          ))}
-        </div>
-      </dl>
-
-      <h3 className="mt-block text-small font-semibold">{ui.about.skills}</h3>
-      <dl className="mt-3 border-t border-border">
-        {content.skills.map((skill) => (
-          <div key={skill.group} className="grid gap-x-8 gap-y-1 border-b border-border py-3 sm:grid-cols-[12rem_minmax(0,1fr)]">
-            <dt className="text-small text-foreground-muted">{skill.group}</dt>
-            <dd>{skill.items.join(", ")}</dd>
-          </div>
-        ))}
-      </dl>
-    </>
+        </ul>
+      </div>
+    </div>
   );
 }

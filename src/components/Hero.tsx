@@ -57,7 +57,7 @@ export function Hero({ locale, dict, resumeUrl, featured }: HeroProps) {
           </p>
 
           <p className={`${enter} mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg`} style={delay(3)}>
-            {profile.headline[locale]}
+            {profile.intro[locale][0]}
           </p>
 
           <div className={`${enter} mt-8 flex flex-wrap gap-3`} style={delay(4)}>

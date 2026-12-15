@@ -3,9 +3,9 @@ import type { Locale } from "./config";
 // Textos fixos da interface. O conteúdo (experiências, projetos etc.) fica em src/data.
 const pt = {
   meta: {
-    title: "Valter da Silva | Software Developer",
+    title: "Valter Silva | Desenvolvedor de Software",
     description:
-      "Valter da Silva, Software Developer e Backend Developer com Java e Spring Boot. Estudante de Engenharia de Software: projetos, experiência e contato.",
+      "Valter Silva, desenvolvedor de software graduado em Engenharia de Software. Aplicações web, APIs, sistemas de gestão e soluções com IA, com Java e o ecossistema JavaScript.",
   },
   nav: {
     home: "Início",
@@ -150,9 +150,9 @@ export type Dictionary = typeof pt;
 
 const en: Dictionary = {
   meta: {
-    title: "Valter da Silva | Software Developer",
+    title: "Valter Silva | Software Developer",
     description:
-      "Valter da Silva, Software Developer and Backend Developer working with Java and Spring Boot. Software Engineering student: projects, experience and contact.",
+      "Valter Silva, software developer with a degree in Software Engineering. Web applications, APIs, management systems and AI-powered solutions, with Java and the JavaScript ecosystem.",
   },
   nav: {
     home: "Home",

@@ -20,9 +20,9 @@ export function siteJsonLd(locale: Locale) {
       addressCountry: "BR",
     },
     affiliation: education.map((item) => ({ "@type": "CollegeOrUniversity", name: item.institution })),
-    knowsAbout: ["Java", "Spring Boot", "REST APIs", "Backend Development", "PostgreSQL", "React", "Software Engineering"],
+    knowsAbout: ["Java", "Spring Boot", "JavaScript", "Node.js", "React", "Next.js", "PostgreSQL", "REST APIs", "Software Engineering"],
     sameAs: [profile.links.github, profile.links.linkedin],
-    description: profile.headline[locale],
+    description: profile.intro[locale].join(" "),
   };
   const website = {
     "@type": "WebSite",

@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { About } from "@/components/site/About";
+import { ClientWork } from "@/components/site/ClientWork";
 import { Contact } from "@/components/site/Contact";
 import { ExperienceList } from "@/components/site/ExperienceList";
 import { Intro } from "@/components/site/Intro";
+import { OtherProjects } from "@/components/site/OtherProjects";
 import { ProjectDialog } from "@/components/site/ProjectDialog";
-import { ProjectList } from "@/components/site/ProjectList";
+import { ProjectShowcase } from "@/components/site/ProjectShowcase";
 import { Section } from "@/components/site/Section";
 import { SiteShell } from "@/components/site/SiteShell";
 import { buildHomeContent } from "@/components/site/content";
@@ -15,7 +17,7 @@ import { getResumeUrl } from "@/lib/resume";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
-// Home editorial. Tudo é renderizado no servidor; só o seletor de idioma e o painel de projeto rodam no cliente.
+// Home. Tudo é renderizado no servidor; só o menu do celular, o tema e o painel de projeto rodam no cliente.
 // Metadata, canonical e hreflang vêm do layout de [locale].
 export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
@@ -31,21 +33,25 @@ export default async function HomePage({ params }: PageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteJsonLd(locale))} />
       <SiteShell locale={locale} ui={ui} resumeUrl={resumeUrl} paths={homePaths}>
-        <Intro ui={ui} headline={content.headline} github={content.links.github} />
-        <Section id="projects" title={ui.projects.title}>
-          <ProjectList projects={content.projects} ui={ui} />
+        <Intro ui={ui} content={content} resumeUrl={resumeUrl} />
+        <Section id="projects" title={ui.projects.title} description={ui.projects.description}>
+          <ProjectShowcase projects={content.featured} ui={ui} />
         </Section>
         <Section id="experience" title={ui.experience.title}>
-          <ExperienceList jobs={content.experience} ui={ui} />
+          <ExperienceList content={content} ui={ui} />
+        </Section>
+        <Section id="clients" title={ui.clients.title} description={ui.clients.description} band>
+          <ClientWork items={content.clients} />
+        </Section>
+        <Section id="other-projects" title={ui.others.title} description={ui.others.description}>
+          <OtherProjects projects={content.others} ui={ui} />
         </Section>
         <Section id="about" title={ui.about.title}>
           <About content={content} ui={ui} />
         </Section>
-        <Section id="contact" title={ui.contact.title}>
-          <Contact ui={ui} email={content.email} links={content.links} resumeUrl={resumeUrl} />
-        </Section>
+        <Contact ui={ui} email={content.email} availability={content.availability} links={content.links} resumeUrl={resumeUrl} />
       </SiteShell>
-      <ProjectDialog projects={content.projects} labels={ui.project} />
+      <ProjectDialog projects={content.dialogProjects} labels={ui.project} />
     </>
   );
 }

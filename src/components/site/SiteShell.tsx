@@ -13,13 +13,13 @@ type ShellProps = {
   children: ReactNode;
 };
 
-// Estrutura comum das páginas: coluna centralizada, cabeçalho, conteúdo principal e rodapé.
+// Estrutura comum das páginas: cabeçalho fixo, conteúdo e rodapé. Cada seção define a própria largura.
 export function SiteShell({ locale, ui, resumeUrl, paths, anchorBase, children }: ShellProps) {
   return (
-    <div className="mx-auto max-w-content px-gutter">
+    <>
       <SiteHeader locale={locale} ui={ui} resumeUrl={resumeUrl} paths={paths} anchorBase={anchorBase} />
       <main id="content">{children}</main>
       <SiteFooter ui={ui} />
-    </div>
+    </>
   );
 }

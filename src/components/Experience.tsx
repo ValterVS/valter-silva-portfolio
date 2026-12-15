@@ -18,7 +18,7 @@ export function Experience({ locale, dict }: { locale: Locale; dict: Dictionary 
         {experience.map((job, index) => {
           const Icon = job.kind === "development" ? Code2 : Headset;
           return (
-            <li key={`${job.company}-${job.role}`} className="relative pl-12 sm:pl-16">
+            <li key={`${job.company.en}-${job.role.en}`} className="relative pl-12 sm:pl-16">
               <span className="absolute top-5 left-0 grid size-8 place-items-center rounded-full border border-accent/40 bg-bg text-accent sm:size-10">
                 <Icon size={16} aria-hidden="true" />
               </span>
@@ -27,9 +27,9 @@ export function Experience({ locale, dict }: { locale: Locale; dict: Dictionary 
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <p className="font-mono text-xs text-accent">{job.period[locale]}</p>
-                      <h3 className="mt-2 text-lg font-semibold text-fg sm:text-xl">{job.role}</h3>
+                      <h3 className="mt-2 text-lg font-semibold text-fg sm:text-xl">{job.role[locale]}</h3>
                       <p className="mt-1 text-[15px] text-muted">
-                        {job.company}
+                        {job.company[locale]}
                         {job.client && (
                           <>
                             <span className="mx-2 text-faint" aria-hidden="true">

@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter, Newsreader } from "next/font/google";
+import { DM_Sans, Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { htmlLang, isLocale, localePath, locales, ogLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/ui";
 import { profile, siteUrl } from "@/data/profile";
+import { themeColor, themeScript } from "@/lib/theme";
 import "../globals.css";
 
-// Fontes da home editorial (tokens font-text e font-display em design-tokens.css).
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-// Sem o eixo opsz e sem itálico: cada um quase triplicava o peso da fonte (medido: 129 KiB + 144 KiB).
-const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
+// DM Sans em toda a interface (tokens font-text e font-display em design-tokens.css).
+// Sem o eixo opsz e sem itálico, para não multiplicar o peso da fonte.
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 
 // Geist só é usada pela versão antiga em /v1, por isso sem preload.
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", preload: false });
@@ -27,10 +27,11 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-// Tema claro. A versão antiga em /v1 sobrescreve com o tema escuro no próprio layout.
+// Tema claro por padrão; o script do <head> troca a cor quando o visitante escolheu o escuro.
+// A versão antiga em /v1 sobrescreve com a própria cor no layout dela.
+// color-scheme fica no CSS (design-tokens.css), que acompanha data-theme.
 export const viewport: Viewport = {
-  themeColor: "#f6f5f0",
-  colorScheme: "light",
+  themeColor: themeColor.light,
 };
 
 export async function generateMetadata({ params }: Omit<LayoutProps, "children">): Promise<Metadata> {
@@ -48,14 +49,15 @@ export async function generateMetadata({ params }: Omit<LayoutProps, "children">
     creator: profile.name,
     keywords: [
       profile.name,
+      "Desenvolvedor de Software",
       "Software Developer",
-      "Software Engineer",
-      "Backend Developer",
       "Java",
       "Spring Boot",
-      "PostgreSQL",
+      "JavaScript",
+      "Node.js",
       "React",
       "Next.js",
+      "PostgreSQL",
     ],
     alternates: {
       canonical: localePath(locale),
@@ -87,7 +89,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   const dict = getDictionary(locale);
 
   return (
-    <html lang={htmlLang[locale]} className={`${sans.variable} ${mono.variable} ${inter.variable} ${newsreader.variable}`}>
+    // data-theme pode mudar antes da hidratação (script abaixo): por isso suppressHydrationWarning.
+    <html lang={htmlLang[locale]} data-theme="light" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${dmSans.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a
           href="#content"

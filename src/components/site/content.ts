@@ -1,13 +1,11 @@
 import { htmlLang, localePath, text, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/ui";
-import { courses, education } from "@/data/education";
+import { clientWork } from "@/data/clients";
+import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
-import { getProject, type Project } from "@/data/projects";
-import { essentialSkills } from "@/data/skills";
-
-// Projetos da home, nesta ordem.
-export const selectedProjectSlugs = ["orca-ai", "jurimetria-ia", "eitanol"] as const;
+import { featuredProjects, listedProjects, type Project } from "@/data/projects";
+import { coreSkills } from "@/data/skills";
 
 function formatMonth(value: string, locale: Locale) {
   const [year, month] = value.split("-").map(Number);
@@ -19,7 +17,7 @@ function formatMonth(value: string, locale: Locale) {
   return `${part("month")} ${part("year")}`;
 }
 
-// Visão de um projeto no idioma atual: usada na lista da home, no painel e na página do projeto.
+// Visão de um projeto no idioma atual: usada na home, no painel e na página do projeto.
 export function buildProjectView(project: Project, locale: Locale) {
   const dict = getDictionary(locale);
   const details = project.details;
@@ -29,7 +27,7 @@ export function buildProjectView(project: Project, locale: Locale) {
     description: project.description[locale],
     category: project.category?.[locale] ?? null,
     status: project.status ? dict.projects.status[project.status] : null,
-    academic: project.categories.includes("academic") ? dict.projects.academic : null,
+    academic: project.kind === "academic" ? dict.projects.academic : null,
     year: project.year ?? null,
     authors: project.authors ?? null,
     keyTechnologies: project.keyTechnologies ?? project.technologies.slice(0, 4),
@@ -38,51 +36,80 @@ export function buildProjectView(project: Project, locale: Locale) {
     github: project.github ?? null,
     live: project.live ?? null,
     href: details ? localePath(locale, `/projects/${project.slug}`) : null,
-    // Só capturas reais declaradas em src/data/projects.ts.
-    gallery: (project.screenshots ?? []).map((shot) => ({ src: shot.src, alt: shot.alt[locale] })),
+    // Só capturas reais declaradas em src/data/projects.
+    gallery: (project.screenshots ?? []).map((shot) => ({ src: shot.src, alt: shot.alt[locale], width: shot.width, height: shot.height })),
     problem: details?.problem?.[locale] ?? null,
     solution: details?.solution?.[locale] ?? null,
     decisions: details?.architecture?.[locale] ?? [],
     role: details?.role?.[locale] ?? [],
     features: details?.features?.[locale] ?? [],
+    plannedFeatures: details?.plannedFeatures?.[locale] ?? [],
+    limitations: details?.limitations?.[locale] ?? [],
     challenges: details?.challenges?.[locale] ?? [],
     learnings: details?.learnings?.[locale] ?? [],
   };
 }
 
-function buildProjects(locale: Locale) {
-  return selectedProjectSlugs.flatMap((slug) => {
-    const project = getProject(slug);
-    return project ? [buildProjectView(project, locale)] : [];
-  });
-}
-
 export type ProjectView = ReturnType<typeof buildProjectView>;
 
+const range = (start: string | undefined, end: string | undefined, locale: Locale) => ({
+  start: start ? { iso: start, label: formatMonth(start, locale) } : null,
+  end: end ? { iso: end, label: formatMonth(end, locale) } : null,
+});
+
 export function buildHomeContent(locale: Locale) {
+  const featured = featuredProjects.map((project) => buildProjectView(project, locale));
+  const others = listedProjects.map((project) => buildProjectView(project, locale));
+  const school = education[0];
+
   return {
-    name: profile.name,
+    name: profile.brand,
     email: profile.email,
     links: profile.links,
-    headline: profile.headline[locale],
+    intro: profile.intro[locale],
+    availability: profile.availability[locale],
     about: profile.about[locale],
-    projects: buildProjects(locale),
+    featured,
+    others,
+    // Tudo o que abre no painel da home.
+    dialogProjects: [...featured, ...others].filter((project) => project.href),
     experience: experience.map((job) => ({
-      company: job.company,
-      role: job.role,
+      company: job.company[locale],
+      role: job.role[locale],
       client: job.client ?? null,
-      start: { iso: job.start, label: formatMonth(job.start, locale) },
-      end: job.end ? { iso: job.end, label: formatMonth(job.end, locale) } : null,
+      current: !job.end,
+      ...range(job.start, job.end, locale),
       summary: job.summary[locale],
       highlights: job.highlights[locale],
     })),
     education: education.map((item) => ({
       course: item.course[locale],
-      institution: item.institution,
+      institution: item.shortName,
+      location: item.location[locale],
       status: item.status[locale],
+      conclusion: item.conclusion ?? null,
+      note: item.note?.[locale] ?? null,
     })),
-    courses: courses.map((course) => ({ title: course.title, instructor: course.instructor })),
-    skills: essentialSkills.map((skill) => ({ group: skill.group[locale], items: skill.items[locale] })),
+    // Síntese da apresentação: atuação atual, experiências e formação.
+    path: [
+      ...experience.map((job) => ({
+        org: job.short.org[locale],
+        role: job.short.role[locale],
+        current: !job.end,
+        ...range(job.start, job.end, locale),
+        note: null as string | null,
+      })),
+      {
+        org: school.shortName,
+        role: school.courseShort[locale],
+        current: false,
+        start: null,
+        end: null,
+        note: school.status[locale],
+      },
+    ],
+    clients: clientWork.map((work) => ({ id: work.id, title: work.title[locale], description: work.description[locale] })),
+    skills: coreSkills[locale],
   };
 }
 

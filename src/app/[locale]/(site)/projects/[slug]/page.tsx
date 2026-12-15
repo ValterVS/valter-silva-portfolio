@@ -8,7 +8,7 @@ import { buildProjectView } from "@/components/site/content";
 import { htmlLang, isLocale, localePath, locales, ogLocale, text, type Locale } from "@/i18n/config";
 import { getHomeDictionary } from "@/i18n/home";
 import { profile, siteUrl } from "@/data/profile";
-import { getProject, projects, type Project } from "@/data/projects";
+import { getProject, projectsWithPages, type Project } from "@/data/projects";
 import { jsonLdScript } from "@/lib/jsonld";
 import { getResumeUrl } from "@/lib/resume";
 
@@ -17,7 +17,7 @@ type PageProps = { params: Promise<{ locale: string; slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.filter((project) => project.details).map((project) => ({ slug: project.slug }));
+  return projectsWithPages.map((project) => ({ slug: project.slug }));
 }
 
 async function load(params: PageProps["params"]) {
@@ -73,7 +73,7 @@ function projectJsonLd(project: Project, locale: Locale) {
   };
 }
 
-// Página completa do projeto: mesmo conteúdo do painel da home (ProjectDetail), mais funcionalidades,
+// Página completa do projeto: mesmo conteúdo do painel da home (ProjectDetail), mais próximos passos,
 // desafios e aprendizados. É o destino dos links sem JS, do ctrl/cmd-clique e dos buscadores.
 export default async function ProjectPage({ params }: PageProps) {
   const { locale, project } = await load(params);
@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: PageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(projectJsonLd(project, locale))} />
       <SiteShell locale={locale} ui={ui} resumeUrl={getResumeUrl(locale)} paths={paths} anchorBase={home}>
-        <article className="pt-6 pb-section sm:pt-10">
+        <article className="mx-auto max-w-content px-gutter pt-6 pb-section sm:pt-10">
           <Link
             href={`${home}#projects`}
             className="-ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 text-small text-foreground-muted transition-colors hover:text-primary"

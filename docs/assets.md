@@ -12,29 +12,36 @@ o site não mostra links nem imagens provisórias.
 
 - A existência do arquivo é verificada no build (`src/lib/resume.ts`). Depois de adicionar um PDF,
   rode `npm run build` de novo.
-- Cada idioma mostra apenas o próprio arquivo, no cabeçalho ("Baixar currículo (PDF)") e no
-  contato. Sem o PDF daquele idioma, o link não aparece.
+- Cada idioma mostra apenas o próprio arquivo, no cabeçalho ("Currículo"), na apresentação e no
+  contato. Sem o PDF daquele idioma, nenhum desses links aparece.
 - Os links fazem download direto do arquivo local.
 
 ## Capturas de tela dos projetos
 
-Pastas já criadas: `public/projects/orca-ai/`, `public/projects/jurimetria-ia/`, `public/projects/eitanol/`.
+Uma pasta por projeto em `public/projects/<slug>/` (já criadas: `orca-ai`, `jurimetria-ia`, `eitanol`).
+Sem capturas, o projeto aparece só com texto: a vitrine e o painel nunca mostram imagens provisórias.
 
 1. Use apenas telas reais da aplicação em funcionamento.
-2. Formato WebP (ou PNG), proporção 16:9, pelo menos 1600 px de largura, de preferência abaixo de 400 KB.
+2. Formato WebP (ou PNG), de preferência abaixo de 400 KB. Telas de desktop com pelo menos 1600 px de
+   largura; telas de celular na proporção original (a galeria centraliza capturas verticais).
 3. Nomeie em ordem: `01-<tela>.webp`, `02-<tela>.webp`…
-4. Declare cada captura em `src/data/projects.ts`, com texto alternativo nos dois idiomas:
+4. Declare cada captura no arquivo do projeto (`src/data/projects/<slug>.ts`), com as dimensões reais
+   do arquivo e texto alternativo nos dois idiomas:
 
    ```ts
    screenshots: [
      {
        src: "/projects/orca-ai/01-clientes.webp",
+       width: 1600,
+       height: 1000,
        alt: { pt: "Lista de clientes com busca paginada", en: "Customer list with paginated search" },
      },
    ],
    ```
 
-5. A primeira captura também vira a imagem de compartilhamento (Open Graph) da página do projeto.
+   As dimensões definem a composição da galeria (larga ou vertical) e evitam deslocamento de layout.
+5. A primeira captura também vira a capa do projeto na vitrine da home e a imagem de
+   compartilhamento (Open Graph) da página do projeto.
 6. Rode `npm run test:e2e`: a suíte confere se cada captura declarada existe.
 
 ### Revisão de privacidade antes de publicar

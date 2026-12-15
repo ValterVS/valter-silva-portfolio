@@ -1,40 +1,56 @@
 import type { HomeDictionary } from "@/i18n/home";
 import type { HomeContent } from "./content";
 
-// Mais recente primeiro. Mostra só o que está documentado em src/data/experience.ts.
-export function ExperienceList({ jobs, ui }: { jobs: HomeContent["experience"]; ui: HomeDictionary }) {
+const row = "grid gap-x-8 gap-y-1.5 border-b border-border py-7 first:pt-0 sm:grid-cols-[12rem_minmax(0,1fr)]";
+
+// Mais recente primeiro, com a formação no fim. Mostra só o que está documentado em src/data.
+export function ExperienceList({ content, ui }: { content: HomeContent; ui: HomeDictionary }) {
   return (
-    <ol>
-      {jobs.map((job) => (
-        <li
-          key={`${job.company}-${job.start.iso}`}
-          className="grid gap-x-8 gap-y-1.5 border-b border-border py-7 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)]"
-        >
-          <p className="text-small text-foreground-muted tabular-nums sm:pt-1.5">
-            <time dateTime={job.start.iso}>{job.start.label}</time>
-            {job.end && (
+    <ol className="max-w-[60rem]">
+      {content.experience.map((job) => (
+        <li key={`${job.company}-${job.role}`} className={row}>
+          <p className="text-small text-foreground-muted tabular-nums sm:pt-1">
+            {job.start ? (
               <>
+                <time dateTime={job.start.iso}>{job.start.label}</time>
                 {" – "}
-                <time dateTime={job.end.iso}>{job.end.label}</time>
+                {job.end ? <time dateTime={job.end.iso}>{job.end.label}</time> : ui.intro.current}
               </>
+            ) : (
+              job.current && ui.intro.current
             )}
           </p>
           <div>
-            <h3 className="font-display text-subtitle font-medium">{job.role}</h3>
-            <p className="mt-1 text-foreground-muted">
+            <h3 className="text-heading font-semibold">{job.role}</h3>
+            <p className="mt-0.5 text-small font-medium text-primary">
               {job.company}
               {job.client && ` · ${ui.experience.client}: ${job.client}`}
             </p>
-            <ul className="mt-3 max-w-measure space-y-1.5">
-              {job.highlights.map((item) => (
-                <li key={item} className="grid grid-cols-[1rem_minmax(0,1fr)] text-pretty">
-                  <span aria-hidden="true" className="text-foreground-muted">
-                    –
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-3 max-w-measure text-pretty">{job.summary}</p>
+            {job.highlights.length > 0 && (
+              <ul className="mt-2 max-w-measure space-y-1">
+                {job.highlights.map((item) => (
+                  <li key={item} className="grid grid-cols-[1rem_minmax(0,1fr)] text-pretty">
+                    <span aria-hidden="true" className="text-foreground-muted">
+                      –
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+      {content.education.map((item) => (
+        <li key={item.course} className={`${row} last:border-b-0 last:pb-0`}>
+          <p className="text-small text-foreground-muted sm:pt-1">{item.status}</p>
+          <div>
+            <h3 className="text-heading font-semibold">{item.course}</h3>
+            <p className="mt-0.5 text-small font-medium text-primary">
+              {ui.experience.education} · {item.institution}, {item.location}
+            </p>
+            {item.note && <p className="mt-3 max-w-measure text-pretty">{item.note}</p>}
           </div>
         </li>
       ))}

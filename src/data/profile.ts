@@ -27,30 +27,37 @@ export const profile = {
     en: "/resume/resume-valter-silva-en.pdf",
   } satisfies Localized,
 
-  // Apresentação da home (abaixo do "Olá, eu sou o Valter."). Também usada na descrição do JSON-LD.
-  headline: {
-    pt: "Trabalho com desenvolvimento backend, principalmente Java e Spring Boot. Também desenvolvo aplicações web com React e exploro integrações de inteligência artificial em projetos.",
-    en: "I work on backend development, mainly with Java and Spring Boot. I also build web applications with React and explore AI integrations in my projects.",
-  } satisfies Localized,
+  // Apresentação da home, em dois parágrafos. O primeiro também é a descrição do JSON-LD.
+  intro: {
+    pt: [
+      "Graduado em Engenharia de Software, desenvolvo aplicações web, APIs, sistemas de gestão e soluções com inteligência artificial.",
+      "Atuo como freelancer, trabalhando principalmente com Java e o ecossistema JavaScript, desenvolvendo soluções para clientes e produtos próprios.",
+    ],
+    en: [
+      "With a degree in Software Engineering, I build web applications, APIs, management systems and AI-powered solutions.",
+      "I work as a freelancer, mainly with Java and the JavaScript ecosystem, building solutions for clients and my own products.",
+    ],
+  } satisfies Localized<string[]>,
 
-  statement: {
-    pt: "Gosto de entender o problema a fundo e transformar requisitos em software simples e confiável.",
-    en: "I like to understand problems in depth and turn requirements into simple, reliable software.",
-  } satisfies Localized,
-
+  // Usado só na versão antiga (/v1).
   focus: {
     pt: "Backend com Java e Spring Boot",
     en: "Backend with Java and Spring Boot",
   } satisfies Localized,
 
+  availability: {
+    pt: "Disponível para oportunidades profissionais e projetos freelance.",
+    en: "Available for job opportunities and freelance projects.",
+  } satisfies Localized,
+
   about: {
     pt: [
-      "Estou na reta final de Engenharia de Software na Unilins. O que mais me prende na área é investigar: entender por que um sistema se comporta de determinado jeito, seguir o código e os logs até encontrar a causa e só então mudar alguma coisa.",
-      "No suporte L2 da Solutis, isso era rotina: incidentes, causa raiz, estabilidade. No desenvolvimento, é o que me faz gostar de backend: regras de negócio, modelagem de dados e APIs que precisam continuar funcionando depois do deploy.",
+      "Sou formado em Engenharia de Software pela Unilins e gosto de entender como a tecnologia pode resolver problemas reais.",
+      "Tenho interesse especial em desenvolvimento backend, aplicações web e inteligência artificial aplicada a software. Busco desenvolver soluções bem estruturadas, funcionais e fáceis de manter, aprendendo continuamente ao longo de cada projeto.",
     ],
     en: [
-      "I'm in the final stretch of a Software Engineering degree at Unilins. What keeps me hooked is investigating: figuring out why a system behaves the way it does, following the code and the logs until the cause turns up, and only then changing something.",
-      "In L2 support at Solutis that was the daily routine — incidents, root causes, stability. In development, it's what draws me to backend work: business rules, data modeling and APIs that have to keep working after the deploy.",
+      "I have a degree in Software Engineering from Unilins, and I like understanding how technology can solve real problems.",
+      "I'm especially interested in backend development, web applications and AI applied to software. I aim to build solutions that are well structured, functional and easy to maintain, learning continuously along the way.",
     ],
   } satisfies Localized<string[]>,
 };

@@ -1,5 +1,5 @@
 @import "tailwindcss";
-/* Design system do redesign editorial (ainda não aplicado às seções atuais) */
+/* Design system do portfólio: cores, tipografia e espaçamento semânticos, nos temas claro e escuro */
 @import "./design-tokens.css";
 
 @theme inline {
@@ -30,9 +30,9 @@
 
 @layer base {
   html {
-    color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 1.5rem;
+    /* Altura do cabeçalho fixo, para as âncoras não ficarem escondidas atrás dele */
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -46,6 +46,22 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+  }
+
+  /* Troca de tema discreta (desligada por prefers-reduced-motion, abaixo) */
+  html.theme-transition,
+  html.theme-transition * {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--heading);
   }
 
   ::selection {
@@ -72,6 +88,11 @@
     color: var(--color-fg);
     font-family: var(--font-sans);
     line-height: 1.5;
+  }
+
+  /* A versão antiga não usa a cor de título do tema atual */
+  .legacy-theme :is(h1, h2, h3, h4) {
+    color: inherit;
   }
 
   .legacy-theme ::selection {
@@ -185,6 +206,14 @@
   }
 }
 
+/* Entrada do painel de projeto: só opacidade e um deslocamento curto */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -206,4 +235,15 @@
 /* Página parada enquanto o painel de projeto está aberto */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* Menu do celular sem JS: o painel fica sempre visível e o botão some (HeaderMenu) */
+@media (max-width: 63.99rem) {
+  html:not(.js) [data-menu-panel] {
+    display: block;
+  }
+
+  html:not(.js) [data-menu-button] {
+    display: none;
+  }
 }

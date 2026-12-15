@@ -1,26 +1,45 @@
 import type { Localized } from "@/i18n/config";
 
 export type Experience = {
-  company: string;
-  role: string;
+  // Empresa ou forma de atuação (no caso do trabalho autônomo)
+  company: Localized;
+  role: Localized;
+  // Versão curta para a síntese da apresentação (ao lado do nome, na home).
+  short: { org: Localized; role: Localized };
   kind: "development" | "support";
   client?: string;
-  // Formato AAAA-MM; end vazio significa emprego atual
-  start: string;
+  // Formato AAAA-MM. Sem start confirmado, a data não aparece; sem end, é a atuação atual.
+  start?: string;
   end?: string;
   period: Localized;
   summary: Localized;
   highlights: Localized<string[]>;
+  // Usadas só na versão antiga (/v1). Apenas tecnologias confirmadas.
   tags: string[];
 };
 
 // Experiências profissionais, da mais recente para a mais antiga.
+// Não inclua cargos, tecnologias ou responsabilidades que não estejam confirmados.
 export const experience: Experience[] = [
   {
-    company: "Solutis Tecnologias",
-    role: "Customer Support Analyst II",
+    company: { pt: "Autônomo", en: "Self-employed" },
+    role: { pt: "Desenvolvedor freelancer", en: "Freelance developer" },
+    short: { org: { pt: "Freelancer", en: "Freelancer" }, role: { pt: "Desenvolvimento de Software", en: "Software development" } },
+    kind: "development",
+    period: { pt: "Atual", en: "Current" },
+    summary: {
+      pt: "Desenvolvimento de soluções digitais para clientes, incluindo sistemas de gestão, landing pages e configuração de lojas Shopify.",
+      en: "Building digital solutions for clients, including management systems, landing pages and Shopify store setup.",
+    },
+    highlights: { pt: [], en: [] },
+    tags: [],
+  },
+  {
+    company: { pt: "Solutis", en: "Solutis" },
+    role: { pt: "Analista de Suporte Técnico N2", en: "Technical Support Analyst (Level 2)" },
+    short: { org: { pt: "Solutis · Sabesp", en: "Solutis · Sabesp" }, role: { pt: "Suporte Técnico N2", en: "Level 2 technical support" } },
     kind: "support",
-    client: "SABESP",
+    client: "Sabesp",
     start: "2026-01",
     end: "2026-06",
     period: {
@@ -28,26 +47,23 @@ export const experience: Experience[] = [
       en: "January 2026 — June 2026",
     },
     summary: {
-      pt: "Suporte técnico especializado de segundo nível (L2) para a SABESP, com foco em resolução de incidentes, infraestrutura de TI e estabilidade dos sistemas.",
-      en: "Specialized second-level (L2) technical support for SABESP, focused on incident resolution, IT infrastructure and system stability.",
+      pt: "Atendimento presencial e remoto a 84 unidades da Sabesp, distribuídas em um raio aproximado de 200 km da sede de atuação.",
+      en: "On-site and remote support for 84 Sabesp sites spread across a radius of roughly 200 km from the operating base.",
     },
     highlights: {
       pt: [
-        "Resolução de incidentes técnicos como suporte de segundo nível (L2), de ponta a ponta e dentro dos SLAs.",
-        "Investigação de causa raiz dos problemas reportados.",
-        "Suporte a ativos e à infraestrutura de rede, com foco na estabilidade dos sistemas.",
+        "Diagnóstico, manutenção e ajustes em computadores e sistemas.",
+        "Resolução de incidentes técnicos.",
       ],
-      en: [
-        "Resolved technical incidents as second-level (L2) support, end to end and within SLAs.",
-        "Investigated the root cause of reported issues.",
-        "Supported IT assets and network infrastructure, focused on system stability.",
-      ],
+      en: ["Diagnosis, maintenance and adjustments of computers and systems.", "Technical incident resolution."],
     },
-    tags: ["IT Support", "Infrastructure", "Troubleshooting", "Incident Management", "Root Cause Analysis"],
+    tags: ["IT Support", "Troubleshooting", "Incident Management"],
   },
   {
-    company: "Linx",
-    role: "Junior Software Developer",
+    company: { pt: "Linx", en: "Linx" },
+    // Título oficial do cargo não confirmado: descrição da atuação.
+    role: { pt: "Desenvolvimento e suporte", en: "Development and support" },
+    short: { org: { pt: "Linx", en: "Linx" }, role: { pt: "Desenvolvimento e suporte", en: "Development and support" } },
     kind: "development",
     start: "2025-09",
     end: "2025-11",
@@ -56,21 +72,10 @@ export const experience: Experience[] = [
       en: "September 2025 — November 2025",
     },
     summary: {
-      pt: "Desenvolvimento de soluções web para clínicas odontológicas, envolvendo agendamento, procedimentos e registros clínicos.",
-      en: "Built web solutions for dental clinics, covering scheduling, procedures and clinical records.",
+      pt: "Experiência inicial em desenvolvimento de software, utilizando JavaScript, atendimento de chamados e apoio às demandas de software.",
+      en: "Early software development experience using JavaScript, handling support tickets and helping with software requests.",
     },
-    highlights: {
-      pt: [
-        "Funcionalidades web para clínicas odontológicas: agendamento, procedimentos e registros clínicos.",
-        "Interfaces em React com dados em SQL Server.",
-        "Integrações e automação de fluxos com n8n.",
-      ],
-      en: [
-        "Web features for dental clinics: scheduling, procedures and clinical records.",
-        "React interfaces backed by SQL Server.",
-        "Integrations and workflow automation with n8n.",
-      ],
-    },
-    tags: ["Java","Spring","NodeJS", "Typescript", "SQL Server", "n8n"],
+    highlights: { pt: [], en: [] },
+    tags: ["JavaScript"],
   },
 ];

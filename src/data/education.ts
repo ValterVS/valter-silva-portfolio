@@ -4,10 +4,13 @@ export type Education = {
   institution: string;
   shortName: string;
   course: Localized;
+  // Nome curto do curso, para a síntese da apresentação
+  courseShort: Localized;
   status: Localized;
   location: Localized;
-  // Preencha só quando a data estiver confirmada (ex.: "2026"). Sem valor, não aparece.
+  // Ano de conclusão confirmado.
   conclusion?: string;
+  note?: Localized;
 };
 
 export type Course = {
@@ -20,15 +23,19 @@ export const education: Education[] = [
   {
     institution: "Unilins — Centro Universitário de Lins",
     shortName: "Unilins",
-    course: { pt: "Engenharia de Software", en: "Software Engineering" },
-    status: {
-      pt: "10º semestre · fase final da graduação",
-      en: "10th semester · final stage of the degree",
+    course: { pt: "Bacharelado em Engenharia de Software", en: "Bachelor's degree in Software Engineering" },
+    courseShort: { pt: "Engenharia de Software", en: "Software Engineering" },
+    status: { pt: "Concluída em 2026", en: "Completed in 2026" },
+    location: { pt: "Lins, São Paulo", en: "Lins, São Paulo, Brazil" },
+    conclusion: "2026",
+    note: {
+      pt: "Trabalho de conclusão: Jurimetria IA, desenvolvido em dupla com Marcelo Cruz Caceraghi.",
+      en: "Capstone project: Jurimetria IA, built as a pair with Marcelo Cruz Caceraghi.",
     },
-    location: { pt: "Lins, São Paulo, Brasil", en: "Lins, São Paulo, Brazil" },
   },
 ];
 
+// Usados só na versão antiga (/v1).
 export const courses: Course[] = [
   {
     title: "Full-Stack Web Development Bootcamp",

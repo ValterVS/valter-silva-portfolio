@@ -1,53 +1,89 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useState, type KeyboardEvent } from "react";
+import { cx } from "@/lib/styles";
 
-type GalleryLabels = { gallery: string; previous: string; next: string };
+type GalleryLabels = { gallery: string; showImage: string; enlarge: string };
 
-type GalleryImage = { src: string; alt: string };
+type GalleryImage = { src: string; alt: string; width: number; height: number };
 
-// Galeria de capturas reais (declaradas em src/data/projects.ts). Sem imagens, não renderiza nada:
-// o projeto aparece só com texto, sem imagem provisória.
+// Retrato (captura de celular) quando é claramente mais alta que larga.
+const isPortrait = (image: GalleryImage) => image.height > image.width * 1.1;
+
+/*
+ * Galeria de capturas reais (declaradas em src/data/projects). Sem imagens, não renderiza nada.
+ * - Paisagem (desktop): ocupa a largura disponível, na proporção original.
+ * - Retrato (celular): centralizada, com altura limitada, sem esticar.
+ * - Várias imagens: imagem principal e miniaturas; setas do teclado trocam a imagem. Sem rotação automática.
+ * - Nunca corta nem distorce a imagem principal: largura e altura reais vêm dos dados.
+ */
 export function ProjectGallery({ images, labels }: { images: GalleryImage[]; labels: GalleryLabels }) {
   const [index, setIndex] = useState(0);
   const total = images.length;
   if (total === 0) return null;
 
-  const step = (delta: number) => setIndex((current) => (current + delta + total) % total);
+  const current = images[Math.min(index, total - 1)];
+  const portrait = isPortrait(current);
+
   function onKeyDown(event: KeyboardEvent) {
     if (total < 2) return;
-    if (event.key === "ArrowRight") step(1);
-    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") setIndex((value) => (value + 1) % total);
+    if (event.key === "ArrowLeft") setIndex((value) => (value - 1 + total) % total);
   }
 
-  const control =
-    "grid size-11 place-items-center rounded-control border border-border-strong bg-background text-foreground transition-colors hover:border-foreground";
-
   return (
-    <div role="group" aria-roledescription="carousel" aria-label={labels.gallery} onKeyDown={onKeyDown}>
-      <div className="relative aspect-video overflow-hidden border border-border bg-background-subtle">
-        <Image
-          src={images[index].src}
-          alt={images[index].alt}
-          fill
-          sizes="(min-width: 1024px) 50rem, 100vw"
-          className="object-contain"
-        />
-      </div>
-      {total > 1 && (
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <button type="button" onClick={() => step(-1)} aria-label={labels.previous} className={control}>
-            <ChevronLeft size={18} aria-hidden="true" />
-          </button>
-          <p aria-live="polite" className="text-small text-foreground-muted tabular-nums">
-            {index + 1} / {total}
-          </p>
-          <button type="button" onClick={() => step(1)} aria-label={labels.next} className={control}>
-            <ChevronRight size={18} aria-hidden="true" />
-          </button>
+    <div role="group" aria-label={labels.gallery} onKeyDown={onKeyDown}>
+      <figure className="m-0">
+        <div
+          className={cx(
+            "flex justify-center overflow-hidden rounded-media border border-border bg-background-subtle",
+            portrait && "px-4 py-6",
+          )}
+        >
+          <Image
+            key={current.src}
+            src={current.src}
+            alt={current.alt}
+            width={current.width}
+            height={current.height}
+            sizes={portrait ? "24rem" : "(min-width: 1024px) 58rem, 100vw"}
+            className={portrait ? "h-auto max-h-[min(70vh,40rem)] w-auto" : "h-auto w-full"}
+          />
         </div>
+        <figcaption className="mt-2 flex justify-end">
+          <a
+            href={current.src}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex min-h-11 items-center gap-1 text-small text-foreground-muted transition-colors hover:text-primary"
+          >
+            {labels.enlarge}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </figcaption>
+      </figure>
+
+      {total > 1 && (
+        <ul className="mt-1 flex gap-3 overflow-x-auto pb-1">
+          {images.map((image, position) => (
+            <li key={image.src} className="shrink-0">
+              <button
+                type="button"
+                onClick={() => setIndex(position)}
+                aria-current={position === index ? "true" : undefined}
+                aria-label={`${labels.showImage} ${position + 1}: ${image.alt}`}
+                className={cx(
+                  "grid h-16 w-24 place-items-center overflow-hidden rounded-control border-2 bg-background-subtle transition-colors",
+                  position === index ? "border-primary" : "border-border hover:border-border-strong",
+                )}
+              >
+                <Image src={image.src} alt="" width={image.width} height={image.height} sizes="6rem" className="h-full w-full object-contain" />
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

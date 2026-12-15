@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <main id="content" className="mx-auto flex min-h-svh max-w-content flex-col justify-center px-gutter py-section">
       <p className="text-small text-foreground-muted">404</p>
-      <h1 className="mt-3 font-display text-title font-medium">
+      <h1 className="mt-3 text-title font-semibold">
         Página não encontrada
         <span className="mt-1 block text-heading font-normal text-foreground-muted" lang="en">
           Page not found
