@@ -5,7 +5,7 @@ const pt = {
   meta: {
     title: "Valter Silva | Desenvolvedor de Software",
     description:
-      "Valter Silva, desenvolvedor de software graduado em Engenharia de Software. Aplicações web, APIs, sistemas de gestão e soluções com IA, com Java e o ecossistema JavaScript.",
+      "Valter Silva, desenvolvedor de software formado em Engenharia de Software. Desenvolvimento backend e full-stack com Java e JavaScript, IA aplicada, projetos e experiência profissional.",
   },
   nav: {
     home: "Início",
@@ -152,7 +152,7 @@ const en: Dictionary = {
   meta: {
     title: "Valter Silva | Software Developer",
     description:
-      "Valter Silva, software developer with a degree in Software Engineering. Web applications, APIs, management systems and AI-powered solutions, with Java and the JavaScript ecosystem.",
+      "Valter Silva, software developer with a degree in Software Engineering. Backend and full-stack development with Java and JavaScript, applied AI, projects and work experience.",
   },
   nav: {
     home: "Home",

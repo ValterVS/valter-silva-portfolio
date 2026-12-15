@@ -19,8 +19,9 @@ export function siteJsonLd(locale: Locale) {
       addressRegion: "SP",
       addressCountry: "BR",
     },
-    affiliation: education.map((item) => ({ "@type": "CollegeOrUniversity", name: item.institution })),
-    knowsAbout: ["Java", "Spring Boot", "JavaScript", "Node.js", "React", "Next.js", "PostgreSQL", "REST APIs", "Software Engineering"],
+    alumniOf: education.map((item) => ({ "@type": "CollegeOrUniversity", name: item.institution })),
+    knowsAbout: ["Software Engineering", "Java", "Spring Boot", "JavaScript", "Node.js", "React", "Next.js", "PostgreSQL", "Backend development", "Full-stack development", "Applied AI"],
+    knowsLanguage: ["pt-BR", "en"],
     sameAs: [profile.links.github, profile.links.linkedin],
     description: profile.intro[locale].join(" "),
   };
