@@ -76,6 +76,7 @@ Os campos estão descritos em [docs/content.md](docs/content.md).
 ## Imagens e currículos
 
 Capturas de tela, imagens de clientes e PDFs dos currículos: veja [docs/assets.md](docs/assets.md).
+O que ainda falta para publicar está em [docs/publishing.md](docs/publishing.md).
 As imagens são otimizadas com:
 
 ```bash
