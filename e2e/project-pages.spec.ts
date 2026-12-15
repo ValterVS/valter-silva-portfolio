@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { openDialog, selectedProjects } from "./helpers";
+import { draftProjects, openDialog, openMenuIfCompact, otherProjects, selectedProjects } from "./helpers";
 
-for (const project of selectedProjects) {
+for (const project of [...selectedProjects, ...otherProjects]) {
   for (const locale of ["pt", "en"] as const) {
     const prefix = locale === "pt" ? "" : "/en";
     const path = `${prefix}/projects/${project.slug}`;
@@ -36,14 +36,29 @@ test("painel e página mostram o mesmo conteúdo", async ({ page }) => {
 
 test("menu da página do projeto leva às seções da home", async ({ page }) => {
   await page.goto("/projects/orca-ai");
+  await openMenuIfCompact(page);
   await page.locator('header nav a[href="/#experience"]').click();
   await expect(page).toHaveURL(/\/#experience$/);
   await expect(page.locator("#experience h2")).toBeInViewport();
 });
 
-test("projeto inexistente ou sem página responde 404", async ({ page }) => {
-  for (const path of ["/projects/nao-existe", "/projects/forest-of-the-fallen"]) {
+test("projeto inexistente, sem página ou em rascunho responde 404", async ({ page }) => {
+  const drafts = draftProjects.flatMap((draft) => [`/projects/${draft.slug}`, `/en/projects/${draft.slug}`]);
+  for (const path of ["/projects/nao-existe", "/projects/forest-of-the-fallen", ...drafts]) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
   }
+});
+
+test("páginas antigas válidas continuam no ar", async ({ page }) => {
+  for (const path of ["/projects/ta-barato", "/en/projects/central-de-curriculos"]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+  }
+});
+
+test("sitemap lista as páginas públicas e nenhum rascunho", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  for (const project of [...selectedProjects, ...otherProjects]) expect(xml).toContain(`/projects/${project.slug}<`);
+  for (const draft of draftProjects) expect(xml).not.toContain(`/projects/${draft.slug}`);
 });

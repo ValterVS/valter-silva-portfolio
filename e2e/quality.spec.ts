@@ -3,13 +3,13 @@ import { expect, test } from "@playwright/test";
 import { projects } from "../src/data/projects";
 import { openDialog } from "./helpers";
 
-const pages = ["/", "/en", "/projects/orca-ai", "/en/projects/jurimetria-ia"];
+const pages = ["/", "/en", "/projects/orca-ai", "/en/projects/jurimetria-ia", "/projects/eifreela"];
 
 test.describe("layout responsivo", () => {
   // As larguras são definidas aqui; basta rodar em um perfil.
   test.skip(({ isMobile }) => isMobile, "Larguras testadas no perfil desktop.");
 
-  for (const width of [360, 390, 768, 1440]) {
+  for (const width of [360, 390, 768, 1024, 1440]) {
     test(`sem rolagem horizontal em ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       for (const path of pages) {
@@ -34,6 +34,25 @@ test.describe("acessibilidade (axe, WCAG 2.1 A/AA)", () => {
       expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
     });
   }
+
+  for (const path of ["/", "/projects/eifreela"]) {
+    test(`sem violações no tema escuro em ${path}`, async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+      await page.goto(path);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      const results = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+    });
+  }
+
+  test("sem violações com o menu do celular aberto", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "Só no perfil de celular.");
+    await page.goto("/");
+    await page.locator("[data-menu-button]").click();
+    await expect(page.locator("#site-menu")).toBeVisible();
+    const results = await new AxeBuilder({ page }).include("header").withTags(tags).analyze();
+    expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+  });
 
   test("sem violações com o painel aberto", async ({ page }) => {
     await page.goto("/?project=orca-ai");

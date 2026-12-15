@@ -111,3 +111,25 @@ test("no celular o painel ocupa a largura toda", async ({ page, isMobile }) => {
   const box = await openDialog(page).boundingBox();
   expect(box?.width).toBe(page.viewportSize()?.width);
 });
+
+test("sem capturas, o painel não mostra galeria nem imagem provisória", async ({ page }) => {
+  await openFromList(page, "eifreela");
+  await expect(openDialog(page).getByRole("group", { name: "Capturas de tela" })).toHaveCount(0);
+  await expect(openDialog(page).locator("img")).toHaveCount(0);
+  // Conteúdo do painel: funcionalidades, participação, decisões, tecnologias, status e limitações
+  for (const section of ["Funcionalidades implementadas", "Minha participação", "Decisões técnicas", "Tecnologias", "Status", "Limitações atuais"]) {
+    await expect(openDialog(page).getByRole("heading", { level: 3, name: section })).toBeVisible();
+  }
+});
+
+test("no desktop o painel fica centralizado, com cerca de 1000px", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Só no perfil de desktop.");
+  await openFromList(page);
+  const box = await openDialog(page).boundingBox();
+  const viewport = page.viewportSize();
+  expect(box && viewport).toBeTruthy();
+  if (!box || !viewport) return;
+  expect(box.width).toBeLessThanOrEqual(1000);
+  expect(box.width).toBeGreaterThan(900);
+  expect(Math.abs(box.x + box.width / 2 - viewport.width / 2)).toBeLessThan(2);
+});
