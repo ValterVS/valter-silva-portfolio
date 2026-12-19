@@ -62,7 +62,12 @@ test.describe(`galeria de capturas: ${project.slug}`, () => {
   });
 
   test("sem violações de acessibilidade no tema escuro", async ({ page }) => {
-    await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+    // A troca de tema dispara transições de cor (e a entrada do painel pode estar em andamento):
+    // sem esperar o fim delas, o axe mede cores intermediárias e acusa contraste falso.
+    await openDialog(page).evaluate((dialog) => {
+      document.documentElement.setAttribute("data-theme", "dark");
+      return Promise.all(dialog.getAnimations({ subtree: true }).map((animation) => animation.finished));
+    });
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(results.violations).toEqual([]);
   });
