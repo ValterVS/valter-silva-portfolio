@@ -6,16 +6,22 @@ import { openDialog, projectTitleLink } from "./helpers";
 // Os testes usam as capturas reais declaradas em src/data/projects. Sem capturas aprovadas, não há
 // galeria para testar e eles são pulados (o caso sem galeria é coberto em project-dialog.spec.ts).
 const onHome = [...featuredProjects, ...listedProjects].filter((project) => project.details);
-const withGallery = onHome.find((project) => (project.screenshots?.length ?? 0) >= 2);
-const withCover = featuredProjects.find((project) => projectCover(project));
+const withGallery = onHome.filter((project) => (project.screenshots?.length ?? 0) >= 2);
+const withCover = featuredProjects.filter((project) => projectCover(project));
 
-test.describe("galeria de capturas", () => {
-  test.skip(!withGallery, "Nenhum projeto publicado tem duas ou mais capturas.");
-  const shots = withGallery?.screenshots ?? [];
+test("há galerias e capas para testar", () => {
+  test.skip(withGallery.length === 0, "Nenhum projeto publicado tem duas ou mais capturas.");
+  // Toda a vitrine com capa: uma capa ao lado de um item só de texto desalinharia as colunas.
+  expect(withCover.map((project) => project.slug)).toEqual(featuredProjects.map((project) => project.slug));
+});
+
+for (const project of withGallery) {
+test.describe(`galeria de capturas: ${project.slug}`, () => {
+  const shots = project.screenshots ?? [];
 
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    await projectTitleLink(page, withGallery!.slug).click();
+    await projectTitleLink(page, project.slug).click();
     await expect(openDialog(page)).toBeVisible();
   });
 
@@ -60,14 +66,18 @@ test.describe("galeria de capturas", () => {
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(results.violations).toEqual([]);
   });
+
+  test("contexto das capturas visível abaixo da galeria", async ({ page }) => {
+    test.skip(!project.galleryNote, "Sem nota de contexto.");
+    await expect(openDialog(page)).toContainText(project.galleryNote!.pt);
+  });
 });
+}
 
-test.describe("capa na vitrine", () => {
-  test.skip(!withCover, "Nenhum projeto da vitrine tem capa.");
-
-  test("a capa não distorce a imagem e não desloca o layout", async ({ page }) => {
+for (const project of withCover) {
+  test(`capa na vitrine sem distorção nem deslocamento: ${project.slug}`, async ({ page }) => {
     await page.goto("/");
-    const item = page.locator("#projects article").filter({ has: page.locator(`#project-${withCover!.slug}`) });
+    const item = page.locator("#projects article").filter({ has: page.locator(`#project-${project.slug}`) });
     const img = item.locator("img").first();
     await img.scrollIntoViewIfNeeded();
     await expect(img).toHaveJSProperty("complete", true);
@@ -90,4 +100,4 @@ test.describe("capa na vitrine", () => {
     );
     expect(cls).toBeLessThan(0.05);
   });
-});
+}

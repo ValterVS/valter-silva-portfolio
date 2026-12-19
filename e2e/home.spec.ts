@@ -23,7 +23,7 @@ for (const locale of locales) {
     await page.goto(locale.path);
     await expect(page.locator("html")).toHaveAttribute("lang", locale.lang);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Valter Silva");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Valter da Silva");
     await expect(page.locator("#intro-title + p")).toHaveText(locale.role);
     await expect(page.locator("header nav a")).toHaveText(locale.nav);
     await expect(page.locator("#projects h3")).toHaveText(selectedProjects.map((project) => project.title));

@@ -113,7 +113,8 @@ test("no celular o painel ocupa a largura toda", async ({ page, isMobile }) => {
 });
 
 test("sem capturas, o painel não mostra galeria nem imagem provisória", async ({ page }) => {
-  await openFromList(page, "eifreela");
+  // EiAudit ainda aguarda as capturas definitivas.
+  await openFromList(page, "eiaudit");
   await expect(openDialog(page).getByRole("group", { name: "Capturas de tela" })).toHaveCount(0);
   await expect(openDialog(page).locator("img")).toHaveCount(0);
 });
@@ -130,9 +131,12 @@ test("o painel segue a ordem de leitura e separa o que foi validado do que falta
   await expect(state).toContainText("Validado localmente");
   await expect(state).toContainText("Validação");
   await expect(state).toContainText("Ainda pendente");
-  await expect(state).toContainText("validadas apenas offline");
-  // Repositório com etapas ainda em PRs de rascunho: sem link até a main representar o projeto.
-  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveCount(0);
+  // Integrações pendentes não aparecem como concluídas.
+  await expect(state).toContainText("Telegram aguardando homologação");
+  await expect(state).toContainText("não é um serviço público");
+  // Repositório público autorizado pelo autor; sem link de demonstração (uso local).
+  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/ValterVS/EiFreela");
+  await expect(dialog.getByRole("link", { name: /Ver (projeto|demonstração)/ })).toHaveCount(0);
 });
 
 test("projeto em dupla e publicado mostra a autoria e o link da demonstração", async ({ page }) => {
@@ -140,7 +144,9 @@ test("projeto em dupla e publicado mostra a autoria e o link da demonstração",
   const dialog = openDialog(page);
   await expect(dialog.getByRole("region", { name: "Minha contribuição" })).toContainText("Desenvolvido em dupla");
   await expect(dialog.getByRole("region", { name: "Estado atual" })).toContainText("Publicado");
-  await expect(dialog.getByRole("link", { name: /Ver projeto/ })).toHaveAttribute("href", "https://jurimetria-ia.onrender.com");
+  await expect(dialog.getByRole("link", { name: /Ver demonstração/ })).toHaveAttribute("href", "https://jurimetria-ia.onrender.com");
+  // Estatísticas históricas, nunca apresentadas como previsão.
+  await expect(dialog).toContainText("não previsões");
   await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/ValterVS/jurimetria-ia");
 });
 
@@ -154,4 +160,37 @@ test("no desktop o painel fica centralizado, com cerca de 1000px", async ({ page
   expect(box.width).toBeLessThanOrEqual(1000);
   expect(box.width).toBeGreaterThan(900);
   expect(Math.abs(box.x + box.width / 2 - viewport.width / 2)).toBeLessThan(2);
+});
+
+for (const [slug, version] of [
+  ["eiflow", "Versão 1.0.0"],
+  ["eipulse", "Versão 0.3.0"],
+]) {
+  test(`${slug}: aplicativo desktop com versão e sem link de download ou repositório`, async ({ page }) => {
+    await openFromList(page, slug);
+    const dialog = openDialog(page);
+    await expect(dialog.locator("header")).toContainText("Desktop Windows");
+    await expect(dialog.locator("header")).toContainText(version);
+    await expect(dialog.locator('a[href^="http"]')).toHaveCount(0);
+    await expect(dialog.locator('a[href$=".exe"], a[href$=".msi"]')).toHaveCount(0);
+  });
+}
+
+test("EiPulse diferencia integrações reais das experimentais e identifica a capa composta", async ({ page }) => {
+  await openFromList(page, "eipulse");
+  const dialog = openDialog(page);
+  const state = dialog.getByRole("region", { name: "Estado atual" });
+  await expect(state).toContainText("observados em uso real");
+  await expect(state).toContainText("Experimental");
+  await expect(dialog.locator("figcaption")).toContainText("Composição de duas capturas reais");
+  await expect(dialog).toContainText("modo de demonstração");
+});
+
+test("EiSena aparece como demonstração, sem promessa de ganho", async ({ page }) => {
+  await openFromList(page, "eisena");
+  const dialog = openDialog(page);
+  await expect(dialog.getByRole("region", { name: "Estado atual" })).toContainText("Demonstração on-line");
+  await expect(dialog.getByRole("link", { name: /Ver demonstração/ })).toHaveAttribute("href", "https://ei-sena.vercel.app");
+  await expect(dialog).toContainText("nenhuma escolha altera as probabilidades");
+  await expect(dialog).not.toContainText(/aumente suas chances|garant/i);
 });

@@ -5,8 +5,8 @@ import { profile } from "../src/data/profile";
 const resumeExists = (locale: "pt" | "en") => existsSync(`public${profile.resume[locale]}`);
 
 for (const { locale, path, title, description } of [
-  { locale: "pt" as const, path: "/", title: "Valter Silva | Desenvolvedor de Software", description: /Engenharia de Software.*Java/ },
-  { locale: "en" as const, path: "/en", title: "Valter Silva | Software Developer", description: /Software Engineering.*Java/ },
+  { locale: "pt" as const, path: "/", title: "Valter da Silva | Desenvolvedor de Software", description: /Engenharia de Software.*Java/ },
+  { locale: "en" as const, path: "/en", title: "Valter da Silva | Software Developer", description: /Software Engineering.*Java/ },
 ]) {
   test(`metadados profissionais em ${path}`, async ({ page }) => {
     await page.goto(path);
@@ -55,10 +55,11 @@ test("competências mostram onde foram aplicadas, sem níveis", async ({ page })
   await page.goto("/");
   const skills = page.locator("#about li");
   await expect(skills).toHaveCount(7);
-  // Uso profissional só onde foi confirmado (Linx), marcado e antes dos projetos.
-  await expect(skills.filter({ hasText: "JavaScript e Node.js" })).toContainText("Linx (profissional) e Jurimetria IA");
+  // Uso em trabalhos para clientes só onde foi confirmado (React, Node.js, Java, PostgreSQL, Docker), antes dos projetos.
+  await expect(skills.filter({ hasText: "JavaScript e Node.js" })).toContainText("Trabalhos para clientes e Jurimetria IA");
   await expect(skills.filter({ hasText: "Java e Spring Boot" })).toContainText("EiFreela");
-  await expect(skills.filter({ hasText: "Java e Spring Boot" })).not.toContainText("profissional");
+  await expect(skills.filter({ hasText: "TypeScript" })).not.toContainText("Trabalhos para clientes");
+  await expect(skills.filter({ hasText: "Integração de IA" })).not.toContainText("Trabalhos para clientes");
   await expect(page.locator("#about")).not.toContainText(/%|avançado|especialista|expert/i);
 });
 
@@ -89,5 +90,44 @@ for (const { path, canonical, title } of [
     await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveCount(1);
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  });
+}
+
+test("experiência confirmada, da mais recente para a mais antiga, sem a Linx", async ({ page }) => {
+  await page.goto("/");
+  const experience = page.locator("#experience");
+  await expect(experience.locator("h3")).toHaveText([
+    "Desenvolvedor de Software Freelancer",
+    "Customer Support Analyst II",
+    "Estagiário de TI",
+    "Bacharelado em Engenharia de Software",
+  ]);
+  await expect(experience).toContainText("Prefeitura Municipal de Lins");
+  await expect(experience).toContainText("84 unidades");
+  await expect(experience.locator('time[datetime="2024-01"]')).toHaveCount(1);
+  await expect(experience.locator('time[datetime="2022-01"]')).toHaveCount(1);
+  await expect(page.locator("main")).not.toContainText("Linx");
+  // Nome antigo do EiPulse.
+  await expect(page.locator("main")).not.toContainText("AiPulse");
+  await page.goto("/en");
+  await expect(page.locator("#experience h3")).toHaveText(["Freelance Software Developer", "Customer Support Analyst II", "IT Intern", "Bachelor's degree in Software Engineering"]);
+});
+
+for (const { locale, path, label, file } of [
+  { locale: "pt" as const, path: "/", label: "Baixar currículo (PDF)", file: "curriculo-valter-silva-pt.pdf" },
+  { locale: "en" as const, path: "/en", label: "Download résumé (PDF)", file: "resume-valter-silva-en.pdf" },
+]) {
+  test(`o currículo de ${path} baixa direto o PDF do idioma`, async ({ page, request }) => {
+    test.skip(!resumeExists(locale), "PDF ainda não adicionado.");
+    await page.goto(path);
+    const button = page.locator("#content").getByRole("link", { name: label }).first();
+    await expect(button).toHaveAttribute("download", "");
+    const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
+    expect(download.suggestedFilename()).toBe(file);
+    // Só o currículo geral: os especializados não são publicados.
+    await expect(page.locator('a[href*="/resume/"]')).toHaveCount(3);
+    const response = await request.get(profile.resume[locale]);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
   });
 }

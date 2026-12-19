@@ -44,7 +44,7 @@ test("menu da página do projeto leva às seções da home", async ({ page }) =>
 
 test("projeto inexistente, sem página ou em rascunho responde 404", async ({ page }) => {
   const drafts = draftProjects.flatMap((draft) => [`/projects/${draft.slug}`, `/en/projects/${draft.slug}`]);
-  for (const path of ["/projects/nao-existe", "/projects/forest-of-the-fallen", ...drafts]) {
+  for (const path of ["/projects/nao-existe", "/projects/forest-of-the-fallen", "/projects/aipulse", ...drafts]) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
   }
