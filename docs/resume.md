@@ -8,7 +8,7 @@ Para manter o currículo coerente com o portfólio, use as mesmas informações 
 
 | Item | Português | Inglês |
 |---|---|---|
-| Nome | Valter Silva | Valter Silva |
+| Nome | Valter da Silva | Valter da Silva |
 | Título | Desenvolvedor de Software | Software Developer |
 | Localização | Lins, São Paulo, Brasil | Lins, São Paulo, Brazil |
 | Contato | E-mail, LinkedIn e GitHub de `src/data/profile.ts`, com o portfólio | idem |
@@ -19,28 +19,30 @@ e produtos digitais, com foco em Java, ecossistema JavaScript e integração de 
 
 **Experiência** (`src/data/experience.ts`), da mais recente para a mais antiga:
 
-1. Desenvolvedor freelancer, atual, sem data de início até confirmação. Mini ERP para um mercado
-   local, configuração e ajustes de lojas Shopify, landing pages e outros trabalhos sob demanda. Sem
-   nomes de clientes nem tecnologias que não estejam confirmados.
-2. Solutis, projeto Sabesp: Analista de Suporte Técnico N2, jan. 2026 a jun. 2026. 84 unidades,
-   atendimento presencial e remoto em um raio aproximado de 200 km, diagnóstico e resolução de
-   problemas, manutenção e configuração, chamados e incidentes. Sem atividades de desenvolvimento.
-3. Linx, set. 2025 a nov. 2025: JavaScript, atendimento de chamados e apoio às demandas de software.
-   Use o título oficial do cargo somente depois de confirmado.
+1. Desenvolvedor de Software Freelancer, jan. 2024 a atual. Landing pages, configuração e
+   personalização de lojas Shopify, mini ERP local para um estabelecimento comercial e desenvolvimento
+   sob demanda. React, Node.js, Java, PostgreSQL e Docker nos trabalhos de desenvolvimento. Sem nomes de
+   clientes nem resultados.
+2. Solutis Tecnologias, projeto Sabesp: Customer Support Analyst II, jan. 2026 a jun. 2026. Suporte N2
+   presencial e remoto a 84 unidades, em raio aproximado de 200 km.
+3. Prefeitura Municipal de Lins: Estagiário de TI, fev. 2025 a ago. 2025. Suporte a usuários,
+   manutenção de equipamentos, infraestrutura de redes, permissões de acesso, operações em bancos de
+   dados, formulários e automações com n8n.
 
-**Formação**: Bacharelado em Engenharia de Software, Unilins, concluído em 2026. TCC: Jurimetria IA,
-em dupla com Marcelo Cruz Caceraghi.
+A experiência na Linx saiu dos currículos e do portfólio (decisão do autor, 18/12/2026).
+
+**Formação**: Bacharelado em Engenharia de Software, Unilins, jan. 2022 a dez. 2026. TCC: Jurimetria IA,
+em dupla com Marcelo Cruz Caceraghi, com o autor responsável pelo desenvolvimento técnico.
 
 **Competências** (`src/data/skills.ts`): Java e Spring Boot; JavaScript e Node.js; React e Next.js;
 TypeScript (em aprofundamento); SQL e PostgreSQL; Git, Docker e testes automatizados; integração de IA
-em aplicações. Indique como experiência profissional apenas o que foi usado no trabalho (hoje:
-JavaScript na Linx); o restante vem dos projetos.
+em aplicações. Uso em trabalhos para clientes só onde foi confirmado (React, Node.js, Java, PostgreSQL e
+Docker); o restante vem dos projetos.
 
-**Projetos**: os quatro da vitrine (EiFreela, Jurimetria IA, EiAudit, EiFounder), com o estado real de
-cada um, sem apresentar validação offline como homologação.
+**Idiomas**: português (nativo); inglês (básico a intermediário). Sem níveis CEFR sem certificado.
 
-**Idiomas**: português (nativo); inglês (básico a intermediário, autoavaliação). Sem níveis CEFR sem
-certificado.
+## Arquivos publicados
 
-Pendentes de confirmação antes de fechar os PDFs: título do cargo na Linx, data de início como
-freelancer e se o currículo em inglês mantém o mesmo conteúdo ou uma versão resumida.
+Só os dois currículos gerais ficam em `public/resume` (PDF de uma página, texto selecionável). As versões
+especializadas não são publicadas. Os PDFs atuais incluem o telefone pessoal no cabeçalho, publicação
+autorizada pelo autor em 18/12/2026.

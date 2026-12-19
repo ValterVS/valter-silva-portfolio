@@ -10,42 +10,36 @@ abertos, o portfólio não está finalizado.
 - [x] Acessibilidade WCAG 2.1 A/AA verificada com axe nos dois temas, no painel e no menu do celular.
 - [x] Canonical com `https://www.valtersilva.dev.br`, hreflang PT/EN, sitemap, robots, Open Graph, Twitter
       Card e JSON-LD (Person, WebSite e projetos).
-- [x] Rascunhos (EiTrade, AiPulse, PLN COVID-19) fora da home, sem página e fora do sitemap.
+- [x] Rascunhos (EiTrade, PLN COVID-19) fora da home, sem página e fora do sitemap.
 - [x] Redirecionamentos permanentes: `/v1`, `/en/v1`, `/v2`, `/en/v2` e `/pt/...`.
 - [x] Interface antiga (V1, cena 3D) e dependências exclusivas dela removidas.
 - [x] `npm audit` sem vulnerabilidades.
-- [x] Lighthouse 100 nas quatro categorias (home e página de projeto, celular e desktop), ainda sem as
-      imagens definitivas.
+- [x] Lighthouse medido com as imagens reais (Etapa 05B).
 
-## Materiais essenciais (pendentes)
+## Materiais essenciais
 
-- [ ] Currículo em português: `public/resume/curriculo-valter-silva-pt.pdf` (conteúdo em `docs/resume.md`).
-- [ ] Currículo em inglês: `public/resume/resume-valter-silva-en.pdf`.
-- [ ] Capturas reais das quatro capas da vitrine (EiFreela, Jurimetria IA, EiAudit, EiFounder), publicadas
-      juntas (veja `docs/assets.md`).
+- [x] Currículo em português: `public/resume/curriculo-valter-silva-pt.pdf` (inclui telefone, autorizado).
+- [x] Currículo em inglês: `public/resume/resume-valter-silva-en.pdf`.
+- [x] Capturas reais das quatro capas da vitrine (EiFreela, Jurimetria IA, EiFlow, EiPulse) e galeria do EiSena.
+- [ ] Capturas de EiAudit e EiFounder (hoje na lista de outros projetos, só com texto).
 
 ## Conteúdo pendente de confirmação
 
-- [ ] Título oficial do cargo na Linx (hoje: "Desenvolvimento e suporte").
-- [ ] Título oficial na Solutis (hoje: "Analista de Suporte Técnico N2") e a frase sobre autonomia no
-      atendimento.
-- [ ] Data de início como freelancer (hoje: só "Atual").
+- [ ] A frase sobre autonomia no atendimento da Solutis (mantida da Etapa 04C).
 - [ ] Revisão dos textos em inglês pelo autor.
 
-## Links a regularizar
+## Links
 
-- [ ] EiFreela: concluir os PRs #4 e #5.
-- [ ] EiAudit, EiFounder e EiRadar: levar a implementação para a main.
-
-Depois, mova a URL de `pendingLinks.github` para `github` (veja `docs/content.md`).
+- [ ] EiAudit, EiFounder e EiRadar: levar a implementação para a main antes de exibir o repositório.
+- [ ] EiFreela: o repositório é exibido, mas a main ainda não tem o Kanban e os indicadores das capturas
+      (PRs #4 e #5).
 
 ## Projetos internos (não bloqueiam a publicação)
 
-- EiTrade e AiPulse: só entram com as informações listadas em `docs/content.md`.
+- EiTrade: só entra com o pacote de materiais descrito em `docs/content.md`.
 - PLN COVID-19: participação individual, período e autorização da equipe.
 
 ## Antes de publicar
 
-- [ ] Integrar as imagens com `npm run image`, rodar os testes e repetir o Lighthouse.
 - [ ] Revisar as capturas da home nos dois temas e no celular.
 - [ ] Aprovação do autor para homologação, merge e deploy (feitos manualmente pelo autor).
