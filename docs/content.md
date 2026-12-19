@@ -8,7 +8,7 @@ Todo o conteúdo profissional fica em `src/data`. Os textos de interface ficam e
 | `experience.ts` | Experiências profissionais, da mais recente para a mais antiga |
 | `education.ts` | Formação |
 | `clients.ts` | Trabalhos para clientes (separados dos projetos próprios) |
-| `skills.ts` | Competências principais da home (sem níveis de domínio) |
+| `skills.ts` | Competências técnicas agrupadas por área (sem níveis e sem indicar onde foram usadas) |
 | `projects/<slug>.ts` | Um arquivo por projeto; a lista e a ordem ficam em `projects/index.ts` |
 
 ## Projetos
@@ -28,6 +28,7 @@ slugs. Um slug inexistente ou de rascunho interrompe o build.
 | `technologies` | Só as tecnologias relevantes, não a lista de bibliotecas |
 | `state` | `stage` (`implemented`, `validated-offline`, `validated-locally`, `online-demo`, `published`), `validation` e `pending` |
 | `github`, `live`, `liveKind` | Só links públicos que representam o projeto; `liveKind: "demo"` rotula o link como demonstração |
+| `githubBranch` | Branch com a versão apresentada quando a main ainda não a contém: o link abre a branch e o painel explica o motivo. Remova quando a main for atualizada |
 | `version` | Versão documentada (aplicativos desktop), exibida no cabeçalho do projeto |
 | `pendingLinks` | Registro interno de links que ainda não podem ser publicados; nunca é exibido |
 | `cover`, `screenshots` | Capa da vitrine (sem valor, usa a primeira captura; aponte para uma captura da galeria em vez de duplicar o arquivo) e galeria (veja `docs/assets.md`) |
@@ -45,9 +46,9 @@ homologação real: use `validated-offline` e descreva o que falta em `pending`.
 
 | Projeto | Situação |
 |---|---|
-| EiFreela | Repositório exibido por decisão do autor (18/12/2026). As capturas vêm da branch `fix/release-readiness` (PR #5, rascunho); a main tem os PRs #1 a #3 |
+| EiFreela | Link aberto na branch `fix/release-readiness` (PR #5, rascunho), que contém o Kanban, os indicadores e a IA das capturas; a main (PRs #1 a #3) não os tem. Mesmo link dos dois currículos. Ao atualizar a main, remova `githubBranch` |
 | Jurimetria IA | Repositório e demonstração publicados (Render) |
-| EiSena | Repositório e demonstração na Vercel, rotulada como demonstração: o lançamento oficial ainda não aconteceu |
+| EiSena | Repositório e demonstração na Vercel, rotulada como demonstração: o lançamento oficial ainda não aconteceu. A main (ef7bc3b) é a versão descrita; há branches posteriores ainda não integradas |
 | EiFlow, EiPulse | Sem repositório, demonstração ou download públicos confirmados; nenhum instalador é publicado |
 | EiAudit, EiFounder, EiRadar | Main só com o commit inicial; a implementação está em PRs de rascunho. Depois de levá-la para a main, mova a URL de `pendingLinks.github` para `github` |
 
