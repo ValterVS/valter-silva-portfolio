@@ -42,7 +42,7 @@ test("cada seção cumpre uma função, sem repetir a apresentação", async ({ 
   // Contato e Sobre não repetem a apresentação nem a frase de disponibilidade.
   await expect(page.locator("#contact")).not.toContainText(profile.availability.pt);
   await expect(page.locator("#about")).not.toContainText(intro.slice(0, 40));
-  await expect(page.locator("#about dl")).not.toContainText("Formação");
+  await expect(page.locator("#about dl").first()).not.toContainText("Formação");
   // A experiência freelancer leva aos trabalhos para clientes, que ficam detalhados só lá.
   await page.locator("#experience").getByRole("link", { name: "Ver trabalhos para clientes" }).click();
   await expect(page).toHaveURL(/#clients$/);
@@ -51,16 +51,38 @@ test("cada seção cumpre uma função, sem repetir a apresentação", async ({ 
   await expect(page.locator("#clients")).not.toContainText(/preservad|confidencia/i);
 });
 
-test("competências mostram onde foram aplicadas, sem níveis", async ({ page }) => {
+test("competências agrupadas por área, sem níveis nem atribuição a clientes", async ({ page }) => {
   await page.goto("/");
-  const skills = page.locator("#about li");
-  await expect(skills).toHaveCount(7);
-  // Uso em trabalhos para clientes só onde foi confirmado (React, Node.js, Java, PostgreSQL, Docker), antes dos projetos.
-  await expect(skills.filter({ hasText: "JavaScript e Node.js" })).toContainText("Trabalhos para clientes e Jurimetria IA");
-  await expect(skills.filter({ hasText: "Java e Spring Boot" })).toContainText("EiFreela");
-  await expect(skills.filter({ hasText: "TypeScript" })).not.toContainText("Trabalhos para clientes");
-  await expect(skills.filter({ hasText: "Integração de IA" })).not.toContainText("Trabalhos para clientes");
+  const groups = page.locator("#about dl").last();
+  await expect(groups.locator("dt")).toHaveText(["Backend", "Frontend", "Dados", "Ferramentas e qualidade", "IA aplicada"]);
+  await expect(groups.locator("dd")).toHaveText([
+    "Java, Spring Boot e Node.js",
+    "JavaScript, React, Next.js e TypeScript",
+    "SQL e PostgreSQL",
+    "Git, Docker e testes automatizados",
+    "Integração de modelos de IA em aplicações",
+  ]);
+  // O uso em trabalhos para clientes aparece só na experiência, com as tecnologias confirmadas.
+  await expect(groups).not.toContainText("Trabalhos para clientes");
+  await expect(page.locator("#experience")).toContainText("React, Node.js, Java, PostgreSQL e Docker");
   await expect(page.locator("#about")).not.toContainText(/%|avançado|especialista|expert/i);
+
+  await page.goto("/en");
+  await expect(page.locator("#about dl").last().locator("dd")).toHaveText([
+    "Java, Spring Boot, and Node.js",
+    "JavaScript, React, Next.js, and TypeScript",
+    "SQL and PostgreSQL",
+    "Git, Docker, and automated testing",
+    "Integrating AI models into applications",
+  ]);
+});
+
+test("experiência na Solutis sem autonomia não confirmada", async ({ page }) => {
+  for (const path of ["/", "/en"]) {
+    await page.goto(path);
+    await expect(page.locator("#experience")).toContainText(/84/);
+    await expect(page.locator("#experience")).not.toContainText(/autonomia|independent/i);
+  }
 });
 
 test("sem clichês nem senioridade acima da real", async ({ page }) => {

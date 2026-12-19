@@ -28,15 +28,14 @@ export function About({ content, ui }: { content: HomeContent; ui: HomeDictionar
       </div>
       <div>
         <h3 className={eyebrow}>{ui.about.skills}</h3>
-        <p className="mt-1 text-small text-foreground-muted">{ui.about.skillsNote}</p>
-        <ul className="mt-5 grid gap-4">
+        <dl className="mt-5 grid gap-4">
           {content.skills.map((skill) => (
-            <li key={skill.name} className="border-l-2 border-border pl-4">
-              <p className="font-medium text-heading">{skill.name}</p>
-              <p className="mt-0.5 text-small text-foreground-muted">{skill.usedIn}</p>
-            </li>
+            <div key={skill.area} className="border-l-2 border-border pl-4">
+              <dt className="font-medium text-heading">{skill.area}</dt>
+              <dd className="mt-0.5 text-small text-foreground-muted">{skill.items}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
     </div>
   );

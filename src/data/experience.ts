@@ -52,18 +52,19 @@ export const experience: Experience[] = [
       pt: "Janeiro de 2026 — Junho de 2026",
       en: "January 2026 — June 2026",
     },
+    // Sem "autonomia" como responsabilidade até aprovação do autor.
     summary: {
-      pt: "Suporte N2 às unidades da Sabesp atendidas pela Solutis, em campo e a distância, com autonomia para diagnosticar e resolver problemas no próprio local.",
-      en: "Tier 2 support for the Sabesp sites served by Solutis, on site and remotely, working independently to diagnose and solve problems on the spot.",
+      pt: "Suporte técnico N2 às unidades da Sabesp atendidas pela Solutis.",
+      en: "Tier 2 technical support for the Sabesp sites served by Solutis.",
     },
     highlights: {
       pt: [
-        "Atendimento presencial e remoto a 84 unidades, em um raio aproximado de 200 km.",
+        "Atendimento presencial e remoto a 84 unidades da Sabesp, em um raio aproximado de 200 km.",
         "Diagnóstico e resolução de incidentes em computadores, sistemas e infraestrutura de TI.",
         "Manutenção, configuração e ajustes de equipamentos e software.",
       ],
       en: [
-        "On-site and remote support for 84 sites, within a radius of roughly 200 km.",
+        "On-site and remote support for 84 Sabesp sites within a radius of about 200 km.",
         "Diagnosing and resolving incidents in computers, systems and IT infrastructure.",
         "Maintaining, configuring and adjusting equipment and software.",
       ],

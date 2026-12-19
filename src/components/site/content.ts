@@ -6,7 +6,7 @@ import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { featuredProjects, listedProjects, projectCover, type Project, type ProjectScreenshot } from "@/data/projects";
-import { coreSkills } from "@/data/skills";
+import { skillGroups } from "@/data/skills";
 
 function formatMonth(value: string, locale: Locale) {
   const [year, month] = value.split("-").map(Number);
@@ -135,13 +135,10 @@ export function buildHomeContent(locale: Locale) {
       link: work.link ? { href: work.link, label: getHomeDictionary(locale).clients.link } : null,
       image: work.image ? { src: work.image.src, alt: work.image.alt[locale], width: work.image.width, height: work.image.height } : null,
     })),
-    // Onde cada competência foi aplicada, em uma frase curta: trabalhos para clientes primeiro e depois os projetos.
-    skills: coreSkills.map((skill) => ({
-      name: skill.name[locale],
-      usedIn: new Intl.ListFormat(htmlLang[locale], { type: "conjunction" }).format([
-        ...(skill.clientWork ? [getHomeDictionary(locale).about.clientWork] : []),
-        ...skill.projects,
-      ]),
+    // Competências por área, em uma frase curta ("Java, Spring Boot e Node.js").
+    skills: skillGroups.map((group) => ({
+      area: group.area[locale],
+      items: new Intl.ListFormat(htmlLang[locale], { type: "conjunction" }).format(group.items[locale]),
     })),
   };
 }

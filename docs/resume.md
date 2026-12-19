@@ -34,10 +34,12 @@ A experiência na Linx saiu dos currículos e do portfólio (decisão do autor, 
 **Formação**: Bacharelado em Engenharia de Software, Unilins, jan. 2022 a dez. 2026. TCC: Jurimetria IA,
 em dupla com Marcelo Cruz Caceraghi, com o autor responsável pelo desenvolvimento técnico.
 
-**Competências** (`src/data/skills.ts`): Java e Spring Boot; JavaScript e Node.js; React e Next.js;
-TypeScript (em aprofundamento); SQL e PostgreSQL; Git, Docker e testes automatizados; integração de IA
-em aplicações. Uso em trabalhos para clientes só onde foi confirmado (React, Node.js, Java, PostgreSQL e
-Docker); o restante vem dos projetos.
+**Competências** (`src/data/skills.ts`), por área e sem níveis: Backend (Java, Spring Boot e Node.js);
+Frontend (JavaScript, React, Next.js e TypeScript); Dados (SQL e PostgreSQL); Ferramentas e qualidade
+(Git, Docker e testes automatizados); IA aplicada (integração de modelos de IA em aplicações). A lista não
+indica onde cada uma foi usada. Uso em trabalhos para clientes confirmado só para Java, React, Node.js,
+PostgreSQL e Docker, citado na experiência freelancer; Spring Boot, Next.js, Git e testes automatizados
+não são atribuídos a trabalhos remunerados.
 
 **Idiomas**: português (nativo); inglês (básico a intermediário). Sem níveis CEFR sem certificado.
 

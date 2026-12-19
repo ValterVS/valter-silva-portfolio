@@ -53,9 +53,7 @@ const pt = {
   },
   about: {
     title: "Sobre",
-    skills: "Competências principais",
-    skillsNote: "Cada uma com o trabalho ou os projetos em que foi aplicada.",
-    clientWork: "Trabalhos para clientes",
+    skills: "Competências técnicas",
     languages: "Idiomas",
     languagesValue: "Português (nativo) · inglês (básico a intermediário)",
     location: "Base",
@@ -160,9 +158,7 @@ const en: HomeDictionary = {
   },
   about: {
     title: "About",
-    skills: "Core skills",
-    skillsNote: "Each one with the work or projects where it was applied.",
-    clientWork: "Client work",
+    skills: "Technical skills",
     languages: "Languages",
     languagesValue: "Portuguese (native) · English (basic to intermediate)",
     location: "Based in",
