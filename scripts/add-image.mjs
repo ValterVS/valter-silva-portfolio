@@ -32,7 +32,12 @@ const file = path.join(dir, `${path.basename(target)}.${best.ext}`);
 await writeFile(file, best.data);
 
 const kb = (bytes) => `${Math.round(bytes / 1024)} KB`;
-console.log(`${file}  ${best.info.width}×${best.info.height}  ${kb((await stat(input)).size)} → ${kb(best.data.length)}`);
+const original = (await stat(input)).size;
+console.log(`${file}  ${best.info.width}×${best.info.height}  ${kb(original)} → ${kb(best.data.length)}`);
+// PNGs já otimizados (paleta indexada, por exemplo) podem ficar maiores ao serem recodificados.
+if (best.data.length > original && meta.width <= MAX_WIDTH) {
+  console.warn(`Atenção: o resultado ficou maior que o original (${kb(original)}). Se o original não tiver metadados nem dados pessoais, prefira usá-lo.`);
+}
 console.log(`
 {
   src: "/${target}.${best.ext}",
