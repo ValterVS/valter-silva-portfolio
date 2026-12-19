@@ -4,7 +4,6 @@ export const eitanol: Project = {
   slug: "eitanol",
   kind: "personal",
   visibility: "public",
-  home: "list",
   authorship: "solo",
   category: { pt: "Backend · Dados geográficos", en: "Backend · Geospatial data" },
   keyTechnologies: ["Java 25", "Spring Boot 4", "PostgreSQL", "PostGIS"],

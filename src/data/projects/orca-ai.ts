@@ -4,7 +4,6 @@ export const orcaAi: Project = {
   slug: "orca-ai",
   kind: "personal",
   visibility: "public",
-  home: "list",
   authorship: "solo",
   category: { pt: "Backend · SaaS multiempresa", en: "Backend · Multi-tenant SaaS" },
   keyTechnologies: ["Java 25", "Spring Boot 4", "PostgreSQL", "Next.js"],

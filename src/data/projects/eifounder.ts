@@ -4,8 +4,6 @@ export const eifounder: Project = {
   slug: "eifounder",
   kind: "personal",
   visibility: "public",
-  home: "featured",
-  order: 4,
   authorship: "solo",
   category: { pt: "Produto · Negócios", en: "Product · Business" },
   keyTechnologies: ["Python", "FastAPI", "PostgreSQL", "Next.js"],

@@ -1,41 +1,139 @@
-import type { Project } from "./types";
+import type { Project, ProjectScreenshot } from "./types";
+
+// Capturas do site publicado, na conta de testes do projeto (publicação autorizada pelos autores).
+// Só estatísticas agregadas: telas com números de processo ou nomes de julgadores ficaram de fora.
+const screenshots: ProjectScreenshot[] = [
+  {
+    src: "/projects/jurimetria-ia/01-jurimetria-resumo.webp",
+    width: 1280,
+    height: 810,
+    alt: {
+      pt: "Tela de resumo com quatro indicadores (pedidos julgados, procedência, improcedência e reforma em 2º grau), gráfico de rosca dos resultados e barra com a taxa de reforma dos acórdãos.",
+      en: "Summary screen with four indicators (claims decided, grant rate, denial rate and appellate reversal rate), a donut chart of outcomes and a bar with the reversal rate of appellate rulings.",
+    },
+    caption: {
+      pt: "Visão geral dos resultados e da taxa de reforma das sentenças em 2º grau, com filtros por tribunal, comarca, vara, juiz, pedido e período.",
+      en: "Overview of outcomes and the reversal rate of first-instance rulings on appeal, with filters by court, district, judge, claim and period.",
+    },
+  },
+  {
+    src: "/projects/jurimetria-ia/02-jurimetria-por-pedido.webp",
+    width: 1280,
+    height: 810,
+    alt: {
+      pt: "Painel de jurimetria com barras que mostram, para cada tipo de pedido trabalhista, o percentual histórico de procedente, improcedente e parcialmente procedente.",
+      en: "Jurimetrics dashboard with bars showing, for each type of labor claim, the historical share of granted, denied and partially granted outcomes.",
+    },
+    caption: {
+      pt: "Resultados históricos por tipo de pedido (horas extras, insalubridade, danos morais e outros), calculados a partir das decisões analisadas.",
+      en: "Historical outcomes by type of claim (overtime, hazard pay, moral damages and others), computed from the analyzed rulings.",
+    },
+  },
+  {
+    src: "/projects/jurimetria-ia/03-jurimetria-por-tribunal.webp",
+    width: 1280,
+    height: 810,
+    alt: {
+      pt: "Aba Por Tribunal com barras de resultado para três Tribunais Regionais do Trabalho, selo de amostra pequena e tabela com julgados, procedentes, improcedentes e parciais.",
+      en: "By Court tab with outcome bars for three Regional Labor Courts, a small-sample badge and a table with decided, granted, denied and partial counts.",
+    },
+    caption: {
+      pt: "Comparação de resultados entre tribunais, sinalizando quando a amostra é pequena para não induzir conclusões.",
+      en: "Outcome comparison across courts, flagging small samples to avoid misleading conclusions.",
+    },
+  },
+  {
+    src: "/projects/jurimetria-ia/04-mobile-dashboard.webp",
+    width: 422,
+    height: 843,
+    alt: {
+      pt: "Dashboard em tela de celular com cartões de processos cadastrados, valor das causas, condenação e benefícios, e aviso sobre processos aguardando o valor da condenação.",
+      en: "Mobile dashboard with cards for registered cases, claim value, award and benefits, and a notice about cases awaiting the award amount.",
+    },
+    caption: {
+      pt: "Dashboard responsivo: indicadores financeiros e alerta para o usuário informar valores que a IA não identificou.",
+      en: "Responsive dashboard: financial indicators and an alert for the user to enter amounts the AI could not identify.",
+    },
+  },
+  {
+    src: "/projects/jurimetria-ia/05-mobile-menu.webp",
+    width: 422,
+    height: 843,
+    alt: {
+      pt: "Menu lateral aberto em tela de celular com Dashboard, Processos, Jurimetria e cadastros auxiliares.",
+      en: "Side menu open on a phone screen with Dashboard, Cases, Jurimetrics and supporting records.",
+    },
+    caption: {
+      pt: "Navegação completa no celular por meio de um menu em gaveta.",
+      en: "Full navigation on mobile through a slide-in drawer menu.",
+    },
+  },
+  {
+    src: "/projects/jurimetria-ia/06-mobile-jurimetria-por-pedido.webp",
+    width: 422,
+    height: 843,
+    alt: {
+      pt: "Lista de pedidos trabalhistas em tela de celular, cada um com uma barra colorida de procedente, improcedente e parcialmente procedente.",
+      en: "List of labor claims on a phone screen, each with a colored bar for granted, denied and partially granted outcomes.",
+    },
+    caption: {
+      pt: "As estatísticas por pedido legíveis no celular, com a mesma informação da versão desktop.",
+      en: "Per-claim statistics readable on mobile, with the same information as the desktop version.",
+    },
+  },
+];
 
 export const jurimetriaIa: Project = {
   slug: "jurimetria-ia",
   kind: "academic",
   visibility: "public",
-  home: "featured",
-  order: 2,
   authorship: "pair",
   category: { pt: "IA aplicada · Full-stack", en: "Applied AI · Full stack" },
   keyTechnologies: ["Node.js", "React", "PostgreSQL", "Anthropic API"],
   title: "Jurimetria IA",
   description: {
-    pt: "Trabalho de conclusão de curso: acompanha processos judiciais, usa IA para ler as decisões e mostra estatísticas por tribunal, julgador e tipo de pedido.",
-    en: "Capstone project: tracks court cases, uses AI to read the rulings and shows statistics by court, judge and type of claim.",
+    pt: "Trabalho de conclusão de curso: lê decisões trabalhistas com IA e transforma o histórico do escritório em estatísticas por tribunal, julgador e tipo de pedido.",
+    en: "Capstone project: reads labor-court rulings with AI and turns a firm's history into statistics by court, judge and type of claim.",
   },
   state: {
     stage: "published",
     validation: {
-      pt: ["Demonstração publicada no Render", "Testes automatizados com node:test, sem chamar a API real"],
-      en: ["Demo published on Render", "Automated tests with node:test that never call the real API"],
+      pt: [
+        "Site publicado no Render, com cadastro aberto e verificação por e-mail.",
+        "Cerca de 145 testes automatizados no backend com node:test, sem chamar a API real.",
+      ],
+      en: [
+        "Site published on Render, with open sign-up and email verification.",
+        "About 145 automated backend tests with node:test that never call the real API.",
+      ],
     },
     pending: {
       pt: [
-        "A demonstração usa um plano gratuito e pode levar alguns segundos para responder no primeiro acesso.",
-        "As estatísticas dependem do volume de decisões cadastradas na base.",
+        "Os percentuais são estatísticas históricas descritivas, não previsões de resultado.",
+        "A qualidade das estatísticas depende do volume de decisões cadastradas; foco em causas trabalhistas.",
+        "Sem testes automatizados no frontend.",
+        "A demonstração usa um plano gratuito e pode levar até um minuto para responder no primeiro acesso.",
       ],
       en: [
-        "The demo runs on a free plan and may take a few seconds to respond on the first visit.",
-        "The statistics depend on how many rulings have been registered.",
+        "Percentages are descriptive historical statistics, not outcome predictions.",
+        "Statistics depend on how many rulings are registered; the focus is labor law.",
+        "No automated frontend tests.",
+        "The demo runs on a free plan and may take up to a minute to respond on the first visit.",
       ],
     },
   },
   year: "2026",
   authors: "Valter Silva, Marcelo Cruz Caceraghi",
-  technologies: ["Node.js", "Express", "PostgreSQL", "React", "Vite", "Tailwind CSS", "Zod", "Anthropic API", "Recharts"],
+  technologies: ["Node.js", "Express", "PostgreSQL (Supabase)", "React", "Vite", "Tailwind CSS", "Recharts", "Zod", "Anthropic API", "Render"],
   github: "https://github.com/ValterVS/jurimetria-ia",
   live: "https://jurimetria-ia.onrender.com",
+  liveKind: "demo",
+  screenshots,
+  cover: screenshots[1],
+  galleryNote: {
+    pt: "Capturas do site publicado, em uma conta de testes do projeto. As telas mostram só estatísticas agregadas, sem números de processo, partes ou nomes de julgadores.",
+    en: "Captured on the published site, in the project's test account. The screens show aggregated statistics only, with no case numbers, parties or judges' names.",
+  },
   details: {
     overview: {
       pt: "O Jurimetria IA organiza processos judiciais e usa inteligência artificial para ler o texto das decisões. A partir disso, mostra quanto cada tipo de pedido costuma ser aceito por tribunal, comarca ou julgador, para apoiar a estratégia de escritórios e departamentos jurídicos.",
@@ -67,14 +165,20 @@ export const jurimetriaIa: Project = {
       pt: [
         "CRUD de processos, partes, pedidos, sentenças e acórdãos, além de catálogos auxiliares (tribunais, comarcas, varas, julgadores).",
         "Upload de decisões em PDF e DOCX com extração de texto.",
-        "Anonimização (LGPD) de CPF, CNPJ, e-mail, telefone, CEP, RG e dados bancários antes de qualquer envio à IA.",
-        "Painel de jurimetria por julgador, por pedido e por tribunal.",
+        "Análise estruturada das decisões por IA: pedidos, resultado de cada um, julgador, valores e se o acórdão reformou a sentença.",
+        "Mascaramento de identificadores pessoais, como CPF, CNPJ e e-mail, antes de qualquer envio à IA.",
+        "Correção manual de cada resultado extraído, com as estatísticas passando a usar o valor corrigido.",
+        "Dashboard com indicadores e jurimetria por pedido, julgador e tribunal, com aviso de amostra pequena.",
+        "Contas por empresa, com dados isolados entre escritórios.",
       ],
       en: [
         "CRUD for cases, parties, claims, rulings and appellate decisions, plus supporting catalogs (courts, districts, judges).",
         "PDF and DOCX ruling upload with text extraction.",
-        "Anonymization (LGPD) of CPF, CNPJ, email, phone, postal code, ID and banking data before anything is sent to the AI.",
-        "Jurimetrics dashboard by judge, by claim and by court.",
+        "Structured AI analysis of rulings: claims, the outcome of each one, judge, amounts and whether the appeal reversed the ruling.",
+        "Masking of personal identifiers, such as CPF, CNPJ and email, before anything is sent to the AI.",
+        "Manual correction of every extracted outcome, with statistics using the corrected value.",
+        "Dashboard with indicators and jurimetrics by claim, judge and court, with a small-sample warning.",
+        "Company accounts, with data isolated between firms.",
       ],
     },
     challenges: {
@@ -90,8 +194,14 @@ export const jurimetriaIa: Project = {
       ],
     },
     role: {
-      pt: ["Trabalho de conclusão de curso desenvolvido em dupla com Marcelo Cruz Caceraghi."],
-      en: ["Capstone project built as a pair with Marcelo Cruz Caceraghi."],
+      pt: [
+        "Trabalho de conclusão de curso desenvolvido em dupla com Marcelo Cruz Caceraghi.",
+        "Responsável pelo desenvolvimento técnico do sistema, com apoio de ferramentas de programação assistida por IA.",
+      ],
+      en: [
+        "Capstone project built as a pair with Marcelo Cruz Caceraghi.",
+        "Responsible for the system's technical development, supported by AI-assisted programming tools.",
+      ],
     },
   },
 };

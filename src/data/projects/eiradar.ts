@@ -4,7 +4,6 @@ export const eiradar: Project = {
   slug: "eiradar",
   kind: "personal",
   visibility: "public",
-  home: "list",
   authorship: "solo",
   category: { pt: "Dados · Mercado", en: "Data · Market" },
   keyTechnologies: ["Python", "FastAPI", "Next.js"],

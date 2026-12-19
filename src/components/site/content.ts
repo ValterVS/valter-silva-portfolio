@@ -48,6 +48,9 @@ export function buildProjectView(project: Project, locale: Locale) {
     plannedTechnologies: project.plannedTechnologies ?? [],
     github: project.github ?? null,
     live: project.live ?? null,
+    liveLabel: project.liveKind === "demo" ? labels.demo : labels.live,
+    version: project.version ? `${labels.version} ${project.version}` : null,
+    galleryNote: project.galleryNote?.[locale] ?? null,
     href: details ? localePath(locale, `/projects/${project.slug}`) : null,
     // Só capturas reais declaradas em src/data/projects.
     cover: cover ? screenshot(cover) : null,

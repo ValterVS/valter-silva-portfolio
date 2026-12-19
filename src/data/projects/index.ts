@@ -18,20 +18,17 @@ export type * from "./types";
 export const projectCover = (project: Project) => project.cover ?? project.screenshots?.[0];
 
 /*
- * Um arquivo por projeto. Para adicionar um projeto: crie <slug>.ts, importe aqui, inclua na lista
- * e defina visibility, home e order.
- * Os componentes da home não precisam mudar. Sem order, vale a posição nesta lista.
+ * Um arquivo por projeto. Para adicionar um projeto: crie <slug>.ts, importe aqui e inclua em
+ * allProjects. Para exibi-lo na home, inclua o slug em homeLayout.
  */
 export const allProjects: Project[] = [
-  // Vitrine
-  jurimetriaIa,
   eifreela,
+  jurimetriaIa,
   eiaudit,
   eifounder,
-  // Outros projetos
+  eisena,
   orcaAi,
   eifala,
-  eisena,
   eiradar,
   eitanol,
   // Só página própria (projetos acadêmicos antigos)
@@ -41,18 +38,29 @@ export const allProjects: Project[] = [
   ...draftProjects,
 ];
 
+/*
+ * Seleção e ordem da home, em um só lugar: para trocar a vitrine ou reordenar, mova os slugs.
+ * featured: vitrine principal (duas colunas, com capa) · list: outros projetos.
+ * Projetos públicos fora daqui continuam com a página própria, se tiverem details.
+ */
+export const homeLayout = {
+  featured: ["eifreela", "jurimetria-ia"],
+  list: ["eiaudit", "eifounder", "eisena", "orca-ai", "eifala", "eiradar", "eitanol"],
+};
+
 // Tudo o que pode ser publicado. Rascunhos nunca saem daqui.
 export const projects: Project[] = allProjects.filter((project) => project.visibility === "public");
 
-// Ordem: campo order (menor primeiro); sem order, vale a posição em allProjects.
-const byOrder = (list: Project[]) =>
-  list
-    .map((project, index) => ({ project, rank: project.order ?? Number.MAX_SAFE_INTEGER, index }))
-    .sort((a, b) => a.rank - b.rank || a.index - b.index)
-    .map(({ project }) => project);
+// Slug inexistente ou de rascunho na home quebra o build, em vez de sumir em silêncio.
+const resolve = (slugs: string[]) =>
+  slugs.map((slug) => {
+    const project = projects.find((item) => item.slug === slug);
+    if (!project) throw new Error(`homeLayout: "${slug}" não existe ou não é público.`);
+    return project;
+  });
 
-export const featuredProjects = byOrder(projects.filter((project) => project.home === "featured"));
-export const listedProjects = byOrder(projects.filter((project) => project.home === "list"));
+export const featuredProjects = resolve(homeLayout.featured);
+export const listedProjects = resolve(homeLayout.list);
 
 // Projetos com página /projects/<slug> (e painel na home).
 export const projectsWithPages = projects.filter((project) => project.details);

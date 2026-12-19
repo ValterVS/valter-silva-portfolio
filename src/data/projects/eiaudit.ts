@@ -4,8 +4,6 @@ export const eiaudit: Project = {
   slug: "eiaudit",
   kind: "personal",
   visibility: "public",
-  home: "featured",
-  order: 3,
   authorship: "solo",
   category: { pt: "Full-stack · Qualidade web", en: "Full stack · Web quality" },
   keyTechnologies: ["TypeScript", "Next.js", "PostgreSQL", "Playwright"],

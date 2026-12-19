@@ -5,9 +5,10 @@ import type { Localized } from "@/i18n/config";
  * implemented        código implementado e testado, ainda sem validação ponta a ponta
  * validated-offline  fluxos validados com dados de teste e serviços externos simulados
  * validated-locally  aplicação executada e testada localmente com banco de dados real
+ * online-demo        demonstração acessível on-line, ainda sem lançamento oficial
  * published          publicado e acessível on-line
  */
-export type ProjectStage = "implemented" | "validated-offline" | "validated-locally" | "published";
+export type ProjectStage = "implemented" | "validated-offline" | "validated-locally" | "online-demo" | "published";
 
 export type ProjectState = {
   stage: ProjectStage;
@@ -28,10 +29,6 @@ export type ProjectKind = "personal" | "academic" | "team";
 // draft: conteúdo interno, ainda sem evidências aprovadas. Não aparece na home, não ganha página
 // nem entra no sitemap. Mude para "public" só depois de revisar o texto e as evidências.
 export type ProjectVisibility = "public" | "draft";
-
-// Onde o projeto aparece na home: vitrine principal (duas colunas) ou lista de outros projetos.
-// Sem valor, o projeto não aparece na home (mas mantém a página, se tiver details).
-export type HomePlacement = "featured" | "list";
 
 export type ProjectDetails = {
   // Visão geral em linguagem simples, para quem não é da área.
@@ -67,9 +64,6 @@ export type Project = {
   slug: string;
   kind: ProjectKind;
   visibility: ProjectVisibility;
-  home?: HomePlacement;
-  // Ordem dentro da vitrine ou da lista (menor primeiro). Sem valor, vale a ordem de index.ts.
-  order?: number;
   authorship?: Authorship;
   title: string | Localized;
   description: Localized;
@@ -79,6 +73,10 @@ export type Project = {
   // Links públicos. Só os que representam o projeto apresentado (veja pendingLinks).
   github?: string;
   live?: string;
+  // "demo": o link on-line é uma demonstração (rótulo "Ver demonstração"), não o produto oficial.
+  liveKind?: "demo";
+  // Versão documentada (aplicativos desktop), exibida no cabeçalho do projeto.
+  version?: string;
   // Registro interno de links que ainda não podem ser publicados (main vazia, PRs em rascunho,
   // repositório privado). Nunca é exibido.
   pendingLinks?: { github?: string; reason: string };
@@ -86,6 +84,8 @@ export type Project = {
   cover?: ProjectScreenshot;
   // Galeria: só capturas reais, já revisadas (sem dados pessoais). Sem capturas, não há galeria.
   screenshots?: ProjectScreenshot[];
+  // Contexto das capturas (dados fictícios, integrações desligadas), exibido abaixo da galeria.
+  galleryNote?: Localized;
   // Linha de categoria e tecnologias principais da home (subconjunto de technologies).
   category?: Localized;
   keyTechnologies?: string[];

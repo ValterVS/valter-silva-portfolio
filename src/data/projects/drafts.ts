@@ -14,8 +14,6 @@ export const draftProjects: Project[] = [
     slug: "eitrade",
     kind: "personal",
     visibility: "draft",
-    home: "featured",
-    order: 5,
     authorship: "solo",
     title: "EiTrade",
     description: {
@@ -28,8 +26,6 @@ export const draftProjects: Project[] = [
     slug: "aipulse",
     kind: "personal",
     visibility: "draft",
-    home: "featured",
-    order: 6,
     authorship: "solo",
     title: "AiPulse",
     description: {
@@ -43,7 +39,6 @@ export const draftProjects: Project[] = [
     kind: "team",
     visibility: "draft",
     authorship: "team",
-    home: "list",
     title: "PLN COVID-19",
     description: {
       pt: "Plataforma acadêmica de mineração de texto sobre a pandemia, desenvolvida em equipe.",

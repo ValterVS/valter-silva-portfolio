@@ -18,8 +18,9 @@ const isPortrait = (image: GalleryImage) => image.height > image.width * 1.1;
  * - Retrato (celular): centralizada, com altura limitada, sem esticar.
  * - Várias imagens: imagem principal e miniaturas; setas do teclado trocam a imagem. Sem rotação automática.
  * - Nunca corta nem distorce a imagem principal: largura e altura reais vêm dos dados.
+ * - preload: na página completa a primeira captura fica acima da dobra (é o LCP) e carrega com prioridade.
  */
-export function ProjectGallery({ images, labels }: { images: GalleryImage[]; labels: GalleryLabels }) {
+export function ProjectGallery({ images, labels, preload = false }: { images: GalleryImage[]; labels: GalleryLabels; preload?: boolean }) {
   const [index, setIndex] = useState(0);
   const total = images.length;
   if (total === 0) return null;
@@ -49,6 +50,7 @@ export function ProjectGallery({ images, labels }: { images: GalleryImage[]; lab
             width={current.width}
             height={current.height}
             sizes={portrait ? "24rem" : "(min-width: 1024px) 58rem, 100vw"}
+            preload={preload && index === 0}
             className={portrait ? "h-auto max-h-[min(70vh,40rem)] w-auto" : "h-auto w-full"}
           />
         </div>

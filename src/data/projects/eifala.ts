@@ -4,7 +4,6 @@ export const eifala: Project = {
   slug: "eifala",
   kind: "personal",
   visibility: "public",
-  home: "list",
   authorship: "solo",
   category: { pt: "Full-stack · Atendimento", en: "Full stack · Customer service" },
   keyTechnologies: ["Java 21", "Spring Boot", "Next.js"],

@@ -40,7 +40,7 @@ export function ProjectDetail({ project, labels, variant, titleId }: ProjectDeta
   const page = variant === "page";
   const Title = page ? "h1" : "h2";
   const Heading = page ? "h2" : "h3";
-  const meta = [project.category, project.stage, project.academic, project.year].filter(Boolean).join(" · ");
+  const meta = [project.category, project.stage, project.academic, project.version, project.year].filter(Boolean).join(" · ");
 
   // Coluna principal, na ordem de leitura: visão geral, problema e solução, contribuição,
   // funcionalidades e engenharia. Próximos passos, desafios e aprendizados só na página completa.
@@ -93,7 +93,7 @@ export function ProjectDetail({ project, labels, variant, titleId }: ProjectDeta
   ];
 
   const links = [
-    project.live && { href: project.live, label: labels.live, primary: true },
+    project.live && { href: project.live, label: project.liveLabel, primary: true },
     project.github && { href: project.github, label: labels.code, primary: !project.live },
   ].filter((link): link is { href: string; label: string; primary: boolean } => Boolean(link));
 
@@ -133,7 +133,8 @@ export function ProjectDetail({ project, labels, variant, titleId }: ProjectDeta
 
       {project.gallery.length > 0 && (
         <div className="mt-8">
-          <ProjectGallery images={project.gallery} labels={labels} />
+          <ProjectGallery images={project.gallery} labels={labels} preload={page} />
+          {project.galleryNote && <p className="mt-2 max-w-measure text-caption text-pretty text-foreground-muted">{project.galleryNote}</p>}
         </div>
       )}
 
