@@ -2,8 +2,10 @@ import { centralDeCurriculos } from "./central-de-curriculos";
 import { draftProjects } from "./drafts";
 import { eiaudit } from "./eiaudit";
 import { eifala } from "./eifala";
+import { eiflow } from "./eiflow";
 import { eifounder } from "./eifounder";
 import { eifreela } from "./eifreela";
+import { eipulse } from "./eipulse";
 import { eiradar } from "./eiradar";
 import { eisena } from "./eisena";
 import { eitanol } from "./eitanol";
@@ -24,6 +26,8 @@ export const projectCover = (project: Project) => project.cover ?? project.scree
 export const allProjects: Project[] = [
   eifreela,
   jurimetriaIa,
+  eiflow,
+  eipulse,
   eiaudit,
   eifounder,
   eisena,
@@ -44,7 +48,7 @@ export const allProjects: Project[] = [
  * Projetos públicos fora daqui continuam com a página própria, se tiverem details.
  */
 export const homeLayout = {
-  featured: ["eifreela", "jurimetria-ia"],
+  featured: ["eifreela", "jurimetria-ia", "eiflow", "eipulse"],
   list: ["eiaudit", "eifounder", "eisena", "orca-ai", "eifala", "eiradar", "eitanol"],
 };
 

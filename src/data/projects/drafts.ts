@@ -4,8 +4,8 @@ import type { Project } from "./types";
  * Conteúdo interno, pendente de aprovação (visibility: "draft"). Nada daqui é publicado:
  * não aparece na home, não gera página e não entra no sitemap.
  *
- * - EiTrade e AiPulse: repositórios privados ainda não revisados. A falta de acesso não indica
- *   menor maturidade; o conteúdo entra quando as evidências forem revisadas.
+ * - EiTrade: repositório privado ainda não revisado. A falta de acesso não indica menor
+ *   maturidade; o conteúdo entra quando os materiais forem fornecidos e revisados.
  * - PLN COVID-19: projeto acadêmico em equipe; a participação individual ainda precisa ser descrita.
  * O que falta para publicar cada um está em docs/content.md.
  */
@@ -19,18 +19,6 @@ export const draftProjects: Project[] = [
     description: {
       pt: "Plataforma de inteligência financeira com indicadores, fundamentos, notícias e grafos.",
       en: "Financial intelligence platform with indicators, fundamentals, news and graphs.",
-    },
-    technologies: [],
-  },
-  {
-    slug: "aipulse",
-    kind: "personal",
-    visibility: "draft",
-    authorship: "solo",
-    title: "AiPulse",
-    description: {
-      pt: "Aplicação desktop para Windows que monitora ferramentas de IA, com widget e integrações locais.",
-      en: "Windows desktop app that monitors AI tools, with a widget and local integrations.",
     },
     technologies: [],
   },
