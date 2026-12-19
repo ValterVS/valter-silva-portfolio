@@ -29,7 +29,7 @@ export const education: Education[] = [
     end: "2026-12",
     note: {
       pt: "Trabalho de conclusão: Jurimetria IA, desenvolvido em dupla com Marcelo Cruz Caceraghi.",
-      en: "Capstone project: Jurimetria IA, built as a pair with Marcelo Cruz Caceraghi.",
+      en: "Capstone project: Jurimetria IA, developed with Marcelo Cruz Caceraghi.",
     },
   },
 ];

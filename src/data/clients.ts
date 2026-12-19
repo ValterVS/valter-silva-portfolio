@@ -26,7 +26,7 @@ export const clientWork: ClientWork[] = [
     title: { pt: "ERP para comércio local", en: "ERP for a local business" },
     description: {
       pt: "Mini ERP desenvolvido sob medida para a operação de um mercado.",
-      en: "A small ERP built to order for the day-to-day operation of a grocery store.",
+      en: "A custom mini ERP for the day-to-day operations of a grocery store.",
     },
   },
   {
@@ -34,7 +34,7 @@ export const clientWork: ClientWork[] = [
     title: { pt: "E-commerce Shopify", en: "Shopify e-commerce" },
     description: {
       pt: "Configuração e ajustes de lojas virtuais na plataforma Shopify.",
-      en: "Setup and adjustments of online stores on Shopify.",
+      en: "Setting up and customizing online stores on Shopify.",
     },
   },
   {

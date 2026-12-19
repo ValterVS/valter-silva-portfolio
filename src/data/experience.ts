@@ -31,11 +31,11 @@ export const experience: Experience[] = [
     // Sem nomes de clientes nem resultados. O detalhe dos trabalhos fica em "Trabalhos para clientes" (src/data/clients.ts).
     summary: {
       pt: "Desenvolvimento sob demanda para clientes, com trabalhos remunerados já entregues: landing pages, configuração e personalização de lojas Shopify e um mini ERP local para um estabelecimento comercial, entre outros.",
-      en: "On-demand development for paying clients, with work already delivered: landing pages, Shopify store setup and customization, and a local mini ERP for a retail business, among others.",
+      en: "On-demand development for paying clients, with work already delivered: landing pages, Shopify store setup and customization, and a mini ERP for a local retail business, among others.",
     },
     highlights: {
       pt: ["Nos trabalhos de desenvolvimento, uso React, Node.js, Java, PostgreSQL e Docker."],
-      en: ["Development work with React, Node.js, Java, PostgreSQL and Docker."],
+      en: ["In development work, I use React, Node.js, Java, PostgreSQL and Docker."],
     },
     seeClients: true,
   },

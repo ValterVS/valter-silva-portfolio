@@ -12,7 +12,7 @@ const screenshots: ProjectScreenshot[] = [
     },
     caption: {
       pt: "Montagem de 6 a 20 dezenas com custo combinatório calculado em tempo real, em centavos inteiros.",
-      en: "Build 6 to 20-number combinations with the combinatorial cost calculated in real time, in integer cents.",
+      en: "Build combinations of 6 to 20 numbers with the combinatorial cost calculated in real time, in integer cents.",
     },
   },
   {

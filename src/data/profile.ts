@@ -50,7 +50,7 @@ export const profile = {
       "Cada projeto é também uma oportunidade de aprender, e os produtos próprios são onde coloco em prática o que estudo.",
     ],
     en: [
-      "Before writing code, I try to understand the problem: who will use it, what has to work from day one and what can wait. That part of software engineering changed the way I build software more than anything else.",
+      "Before writing code, I try to understand the problem: who will use it, what has to work from day one and what can wait. No other part of software engineering has changed the way I develop as much.",
       "I like building complete systems and products, from the database to the interface, and leaving them organized for whoever maintains them next. Tests, documentation and recorded decisions are part of the work, not a final step.",
       "Every project is also a chance to learn, and my own products are where I put what I study into practice.",
     ],

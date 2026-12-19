@@ -199,7 +199,7 @@ export const jurimetriaIa: Project = {
         "Responsável pelo desenvolvimento técnico do sistema, com apoio de ferramentas de programação assistida por IA.",
       ],
       en: [
-        "Capstone project built as a pair with Marcelo Cruz Caceraghi.",
+        "Capstone project developed with Marcelo Cruz Caceraghi.",
         "Responsible for the system's technical development, supported by AI-assisted programming tools.",
       ],
     },
