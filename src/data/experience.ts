@@ -23,23 +23,27 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: { pt: "Autônomo", en: "Self-employed" },
-    role: { pt: "Desenvolvedor freelancer", en: "Freelance developer" },
+    role: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
     short: { org: { pt: "Freelancer", en: "Freelancer" }, role: { pt: "Desenvolvimento de Software", en: "Software development" } },
     kind: "development",
-    period: { pt: "Atual", en: "Current" },
-    // Sem data de início, clientes, resultados ou tecnologias específicas: não confirmados.
-    // O detalhe dos trabalhos fica na seção "Trabalhos para clientes" (src/data/clients.ts).
+    start: "2024-01",
+    period: { pt: "Janeiro de 2024 — Atual", en: "January 2024 — Present" },
+    // Sem nomes de clientes nem resultados. O detalhe dos trabalhos fica em "Trabalhos para clientes" (src/data/clients.ts).
     summary: {
-      pt: "Desenvolvimento sob demanda para clientes, com trabalhos remunerados já entregues: um mini ERP para um mercado local, configuração e ajustes de lojas Shopify e landing pages, entre outros.",
-      en: "On-demand development for paying clients, with work already delivered: a small ERP for a local grocery store, Shopify store setup and adjustments, and landing pages, among others.",
+      pt: "Desenvolvimento sob demanda para clientes, com trabalhos remunerados já entregues: landing pages, configuração e personalização de lojas Shopify e um mini ERP local para um estabelecimento comercial, entre outros.",
+      en: "On-demand development for paying clients, with work already delivered: landing pages, Shopify store setup and customization, and a local mini ERP for a retail business, among others.",
     },
-    highlights: { pt: [], en: [] },
+    highlights: {
+      pt: ["Nos trabalhos de desenvolvimento, uso React, Node.js, Java, PostgreSQL e Docker."],
+      en: ["Development work with React, Node.js, Java, PostgreSQL and Docker."],
+    },
     seeClients: true,
   },
   {
-    company: { pt: "Solutis", en: "Solutis" },
-    role: { pt: "Analista de Suporte Técnico N2", en: "Technical Support Analyst (Level 2)" },
-    short: { org: { pt: "Solutis · Sabesp", en: "Solutis · Sabesp" }, role: { pt: "Suporte Técnico N2", en: "Level 2 technical support" } },
+    company: { pt: "Solutis Tecnologias", en: "Solutis Tecnologias" },
+    // Título oficial, igual nos dois idiomas.
+    role: { pt: "Customer Support Analyst II", en: "Customer Support Analyst II" },
+    short: { org: { pt: "Solutis · Sabesp", en: "Solutis · Sabesp" }, role: { pt: "Customer Support Analyst II", en: "Customer Support Analyst II" } },
     kind: "support",
     client: "Sabesp",
     start: "2026-01",
@@ -49,40 +53,50 @@ export const experience: Experience[] = [
       en: "January 2026 — June 2026",
     },
     summary: {
-      pt: "Suporte técnico de nível 2 às unidades da Sabesp atendidas pela Solutis, em campo e a distância, com autonomia para diagnosticar e resolver problemas no próprio local.",
-      en: "Level 2 technical support for the Sabesp sites served by Solutis, on site and remotely, working independently to diagnose and solve problems on the spot.",
+      pt: "Suporte N2 às unidades da Sabesp atendidas pela Solutis, em campo e a distância, com autonomia para diagnosticar e resolver problemas no próprio local.",
+      en: "Tier 2 support for the Sabesp sites served by Solutis, on site and remotely, working independently to diagnose and solve problems on the spot.",
     },
     highlights: {
       pt: [
-        "Atendimento presencial e remoto a 84 unidades, com deslocamentos em um raio aproximado de 200 km da sede.",
-        "Diagnóstico e resolução de problemas em computadores e sistemas.",
+        "Atendimento presencial e remoto a 84 unidades, em um raio aproximado de 200 km.",
+        "Diagnóstico e resolução de incidentes em computadores, sistemas e infraestrutura de TI.",
         "Manutenção, configuração e ajustes de equipamentos e software.",
-        "Atendimento de chamados e resolução de incidentes.",
       ],
       en: [
-        "On-site and remote support for 84 sites, traveling within a radius of roughly 200 km from the base.",
-        "Diagnosing and solving problems in computers and systems.",
+        "On-site and remote support for 84 sites, within a radius of roughly 200 km.",
+        "Diagnosing and resolving incidents in computers, systems and IT infrastructure.",
         "Maintaining, configuring and adjusting equipment and software.",
-        "Handling support tickets and resolving incidents.",
       ],
     },
   },
   {
-    company: { pt: "Linx", en: "Linx" },
-    // Título oficial do cargo não confirmado: descrição da atuação.
-    role: { pt: "Desenvolvimento e suporte", en: "Development and support" },
-    short: { org: { pt: "Linx", en: "Linx" }, role: { pt: "Desenvolvimento e suporte", en: "Development and support" } },
-    kind: "development",
-    start: "2025-09",
-    end: "2025-11",
+    company: { pt: "Prefeitura Municipal de Lins", en: "City of Lins" },
+    role: { pt: "Estagiário de TI", en: "IT Intern" },
+    short: { org: { pt: "Prefeitura de Lins", en: "City of Lins" }, role: { pt: "Estágio em TI", en: "IT internship" } },
+    kind: "support",
+    start: "2025-02",
+    end: "2025-08",
     period: {
-      pt: "Setembro de 2025 — Novembro de 2025",
-      en: "September 2025 — November 2025",
+      pt: "Fevereiro de 2025 — Agosto de 2025",
+      en: "February 2025 — August 2025",
     },
     summary: {
-      pt: "Primeira experiência em uma empresa de software, trabalhando com JavaScript, no atendimento de chamados e no apoio às demandas de software.",
-      en: "First experience at a software company, working with JavaScript, handling support tickets and helping with software requests.",
+      pt: "Estágio na equipe de TI da prefeitura, entre o suporte aos usuários e a infraestrutura.",
+      en: "Internship on the city's IT team, covering user support and infrastructure.",
     },
-    highlights: { pt: [], en: [] },
+    highlights: {
+      pt: [
+        "Suporte a usuários e manutenção de equipamentos.",
+        "Infraestrutura de redes e permissões de acesso.",
+        "Operações em bancos de dados.",
+        "Criação de formulários e automações com n8n.",
+      ],
+      en: [
+        "User support and equipment maintenance.",
+        "Network infrastructure and access permissions.",
+        "Database operations.",
+        "Forms and workflow automations built with n8n.",
+      ],
+    },
   },
 ];

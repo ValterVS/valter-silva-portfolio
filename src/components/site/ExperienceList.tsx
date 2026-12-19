@@ -52,7 +52,17 @@ export function ExperienceList({ content, ui }: { content: HomeContent; ui: Home
       ))}
       {content.education.map((item) => (
         <li key={item.course} className={`${row} last:border-b-0 last:pb-0`}>
-          <p className="text-small text-foreground-muted sm:pt-1">{item.status}</p>
+          <p className="text-small text-foreground-muted tabular-nums sm:pt-1">
+            {item.start && item.end ? (
+              <>
+                <time dateTime={item.start.iso}>{item.start.label}</time>
+                {" – "}
+                <time dateTime={item.end.iso}>{item.end.label}</time>
+              </>
+            ) : (
+              item.status
+            )}
+          </p>
           <div>
             <h3 className="text-heading font-semibold">{item.course}</h3>
             <p className="mt-0.5 text-small font-medium text-primary">

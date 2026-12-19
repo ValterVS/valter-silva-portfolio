@@ -5,7 +5,9 @@ export const siteUrl = "https://www.valtersilva.dev.br";
 // Dados pessoais e links exibidos no site. Substitua aqui se algo mudar.
 export const profile = {
   name: "Valter da Silva",
-  brand: "Valter Silva",
+  // Nome exibido no site (igual ao dos currículos). alias: forma curta, só para buscadores (JSON-LD).
+  brand: "Valter da Silva",
+  alias: "Valter Silva",
   role: "Software Developer",
   email: "contato@valtersilva.dev.br",
   location: {
