@@ -112,6 +112,10 @@ for (const { path, canonical, title } of [
     await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveCount(1);
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+    // Imagem de compartilhamento em formato aceito pelas prévias de link (sem WebP).
+    for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      await expect(page.locator(selector).first()).not.toHaveAttribute("content", /\.webp$/);
+    }
   });
 }
 

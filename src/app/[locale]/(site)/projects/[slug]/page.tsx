@@ -33,8 +33,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = text(project.title, locale);
   const description = project.description[locale];
   const path = `/projects/${project.slug}`;
+  // A capa só vira imagem de compartilhamento em PNG ou JPEG: o LinkedIn e outras prévias de link não
+  // exibem WebP de forma confiável. Nos demais casos, usa a imagem padrão do site (PNG 1200×630).
   const cover = projectCover(project);
-  const image = cover ? { url: cover.src, alt: cover.alt[locale] } : { url: `/og/${locale}`, width: 1200, height: 630, alt: title };
+  const shareable = cover && /\.(png|jpe?g)$/i.test(cover.src);
+  const image = shareable
+    ? { url: cover.src, width: cover.width, height: cover.height, alt: cover.alt[locale] }
+    : { url: `/og/${locale}`, width: 1200, height: 630, alt: title };
 
   return {
     title,
