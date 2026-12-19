@@ -134,8 +134,10 @@ test("o painel segue a ordem de leitura e separa o que foi validado do que falta
   // Integrações pendentes não aparecem como concluídas.
   await expect(state).toContainText("Telegram aguardando homologação");
   await expect(state).toContainText("não é um serviço público");
-  // Repositório público autorizado pelo autor; sem link de demonstração (uso local).
-  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/ValterVS/EiFreela");
+  // Repositório público autorizado pelo autor, aberto na branch da versão apresentada (a main ainda
+  // não a inclui), com o motivo visível; sem link de demonstração (uso local).
+  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/ValterVS/EiFreela/tree/fix/release-readiness");
+  await expect(dialog.locator("header")).toContainText("branch fix/release-readiness; a main ainda não a inclui");
   await expect(dialog.getByRole("link", { name: /Ver (projeto|demonstração)/ })).toHaveCount(0);
 });
 

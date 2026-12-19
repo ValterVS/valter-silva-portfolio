@@ -129,6 +129,7 @@ export function ProjectDetail({ project, labels, variant, titleId }: ProjectDeta
             ))}
           </ul>
         )}
+        {project.githubNote && <p className="mt-3 max-w-measure text-caption text-pretty text-foreground-muted">{project.githubNote}</p>}
       </header>
 
       {project.gallery.length > 0 && (

@@ -73,6 +73,8 @@ const pt = {
     page: "Página completa",
     close: "Fechar",
     code: "Código no GitHub",
+    // {branch} é substituído pelo nome da branch (texto simples: o dicionário também vai para componentes cliente).
+    branchNote: "O código da versão apresentada está na branch {branch}; a main ainda não a inclui.",
     live: "Ver projeto",
     demo: "Ver demonstração",
     version: "Versão",
@@ -178,6 +180,7 @@ const en: HomeDictionary = {
     page: "Full page",
     close: "Close",
     code: "Code on GitHub",
+    branchNote: "The code for the version shown is on the {branch} branch; main does not include it yet.",
     live: "View project",
     demo: "View demo",
     version: "Version",
@@ -196,7 +199,7 @@ const en: HomeDictionary = {
     validation: "Validation",
     pending: "Pending",
     authors: "Authors",
-    authorship: { solo: "Solo project", pair: "Built as a pair", team: "Built as a team" },
+    authorship: { solo: "Solo project", pair: "Pair project", team: "Team project" },
     stage: {
       implemented: "In development",
       "validated-offline": "Validated offline",

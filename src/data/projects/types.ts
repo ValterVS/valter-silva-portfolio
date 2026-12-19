@@ -72,6 +72,9 @@ export type Project = {
   plannedTechnologies?: string[];
   // Links públicos. Só os que representam o projeto apresentado (veja pendingLinks).
   github?: string;
+  // Branch com a versão apresentada, quando a main ainda não a contém. O link passa a abrir a branch
+  // e o painel informa o motivo. Remova quando a main for atualizada.
+  githubBranch?: string;
   live?: string;
   // "demo": o link on-line é uma demonstração (rótulo "Ver demonstração"), não o produto oficial.
   liveKind?: "demo";

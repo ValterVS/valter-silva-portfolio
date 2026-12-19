@@ -140,6 +140,8 @@ export const eifreela: Project = {
   },
   technologies: ["Java 21", "Spring Boot", "Maven", "PostgreSQL 17", "Flyway", "Testcontainers", "Next.js", "React", "TypeScript", "Docker Compose"],
   github: "https://github.com/ValterVS/EiFreela",
+  // A main (PRs #1 a #3) ainda não tem o Kanban, os indicadores e a IA das capturas.
+  githubBranch: "fix/release-readiness",
   screenshots,
   galleryNote: {
     pt: "Capturas de uma instância local isolada. Oportunidades, perfil, propostas e eventos comerciais são fictícios; os cálculos e as telas são reais. OpenAI e Telegram ficaram desabilitados.",
