@@ -135,7 +135,7 @@ const en: HomeDictionary = {
     contact: "Get in touch",
     path: "Career",
     fullExperience: "See full experience",
-    current: "Current",
+    current: "Present",
   },
   projects: {
     title: "Selected projects",

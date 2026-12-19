@@ -23,6 +23,23 @@ test.describe("layout responsivo", () => {
       }
     });
   }
+
+  test("cabeçalho estável em 360px: nome em uma linha, com o menu fechado ou aberto", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/");
+    const brand = page.locator("header a").first();
+    const button = page.locator("[data-menu-button]");
+    const oneLine = async () => (await brand.evaluate((el) => el.getBoundingClientRect().height)) <= 44;
+    expect(await oneLine()).toBe(true);
+    const closed = await button.boundingBox();
+    await button.click();
+    await expect(button).toHaveAccessibleName("Fechar menu");
+    expect(await oneLine()).toBe(true);
+    // O botão não muda de tamanho ao abrir (antes, "Fechar menu" quebrava a linha).
+    expect((await button.boundingBox())?.height).toBe(closed?.height);
+    await page.keyboard.press("Escape");
+    await expect(button).toHaveAccessibleName("Menu");
+  });
 });
 
 test.describe("acessibilidade (axe, WCAG 2.1 A/AA)", () => {

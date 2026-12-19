@@ -74,11 +74,14 @@ export function HeaderMenu({ labels, children, trailing }: HeaderMenuProps) {
         data-menu-button
         aria-expanded={open}
         aria-controls={panelId}
+        // O texto visível não muda (só o ícone): "Fechar menu" quebrava a linha e deslocava o cabeçalho.
+        // O nome acessível informa a ação e contém o texto visível.
+        aria-label={open ? labels.closeMenu : labels.menu}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-10 items-center gap-2 rounded-control border border-border-strong px-3 text-small font-medium text-heading transition-colors hover:border-heading lg:hidden"
+        className="inline-flex h-10 shrink-0 items-center gap-2 rounded-control border border-border-strong px-3 text-small font-medium whitespace-nowrap text-heading transition-colors hover:border-heading lg:hidden"
       >
         {open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
-        {open ? labels.closeMenu : labels.menu}
+        {labels.menu}
       </button>
     </>
   );

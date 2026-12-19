@@ -29,8 +29,9 @@ export function SiteHeader({ locale, ui, resumeUrl, paths, anchorBase = "" }: He
 
   return (
     <header id="top" className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="relative mx-auto flex h-16 max-w-content items-center gap-3 px-gutter lg:gap-10">
-        <a href={localePath(locale)} className="mr-auto inline-flex min-h-11 items-center text-[1.0625rem] font-bold tracking-[-0.01em] text-heading lg:mr-0">
+      {/* Abaixo de 400px o espaçamento é menor para o nome caber em uma linha ao lado dos botões (360px). */}
+      <div className="relative mx-auto flex h-16 max-w-content items-center gap-2 px-gutter min-[400px]:gap-3 lg:gap-10">
+        <a href={localePath(locale)} className="mr-auto inline-flex min-h-11 items-center text-[1.0625rem] font-bold tracking-[-0.01em] whitespace-nowrap text-heading lg:mr-0">
           {profile.brand}
         </a>
 
@@ -38,7 +39,7 @@ export function SiteHeader({ locale, ui, resumeUrl, paths, anchorBase = "" }: He
           labels={{ menu: ui.nav.menu, closeMenu: ui.nav.closeMenu }}
           trailing={
             resumeUrl && (
-              <a href={resumeUrl} download type="application/pdf" className={`${action.primary} h-10 px-4`}>
+              <a href={resumeUrl} download type="application/pdf" className={`${action.primary} h-10 px-3 min-[400px]:px-4`}>
                 {ui.nav.resume}
                 <span className="sr-only"> (PDF)</span>
               </a>
