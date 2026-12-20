@@ -1,8 +1,18 @@
 node_modules
 .next
+.next-e2e
 out
 .vercel
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
 .DS_Store
+
+# Playwright (relatórios, traces, screenshots e vídeos de falhas)
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Capturas e saídas locais de ferramentas
+/Claude outputs/

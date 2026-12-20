@@ -7,27 +7,29 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "image": "node scripts/add-image.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.6",
-    "@react-three/fiber": "^9.3.0",
     "lucide-react": "^0.548.0",
-    "motion": "^12.23.24",
     "next": "16.4.6",
     "react": "~19.2.1",
-    "react-dom": "~19.2.1",
-    "three": "^0.180.0"
+    "react-dom": "~19.2.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24",
     "@types/react": "~19.2.0",
     "@types/react-dom": "~19.2.0",
-    "@types/three": "^0.180.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5.9"
+  },
+  "overrides": {
+    "playwright-core": "1.64.1"
   }
 }

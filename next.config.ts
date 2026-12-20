@@ -1,25 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Os testes de ponta a ponta usam um diretório próprio (E2E_DIST_DIR, em playwright.config.ts):
+  // um `npm run build` em paralelo reescreveria o .next do servidor de testes e causaria erros 500.
+  // Sem a variável (Vercel, build e start manuais), continua o padrão .next.
+  distDir: process.env.E2E_DIST_DIR || ".next",
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // Arquivos de public/models (retrato da hero) mudam raramente: cache de 1 dia no navegador e na CDN,
-  // revalidando em segundo plano. Sem isso a Vercel serve com max-age=0 e cada visita revalida.
-  async headers() {
-    return [
-      {
-        source: "/models/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
-      },
-    ];
-  },
-  // A versão imersiva ficou em /v2 enquanto era experimental; agora ela é a home.
+  // Endereços de versões anteriores do site, mantidos para links e buscadores antigos.
   async redirects() {
     return [
+      // /v2: versão imersiva enquanto era experimental, depois promovida à home.
       { source: "/v2", destination: "/", permanent: true },
       { source: "/en/v2", destination: "/en", permanent: true },
+      // /v1: primeira versão do site, removida.
+      { source: "/v1", destination: "/", permanent: true },
+      { source: "/en/v1", destination: "/en", permanent: true },
     ];
   },
 };

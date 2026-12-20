@@ -1,17 +1,17 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
-import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { ArrowRight, X } from "lucide-react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import type { HomeDictionary } from "@/i18n/home";
 import { cx } from "@/lib/styles";
 import type { ProjectView } from "./content";
+import { ProjectDetail } from "./ProjectDetail";
 import { textLink } from "./ui";
 
-type Labels = HomeDictionary["dialog"];
+type Labels = HomeDictionary["project"];
 
 // O projeto aberto fica na URL (?project=slug): o link pode ser compartilhado e o "voltar" do navegador fecha o painel.
-// Lógica herdada do painel anterior (ProjectShowcase); o refinamento completo fica para a Etapa 3.
+// Sem JS, os links da home levam à página completa /projects/<slug>, com o mesmo conteúdo (ProjectDetail).
 const changeEvent = "projectchange";
 
 function subscribe(callback: () => void) {
@@ -43,141 +43,34 @@ function closeProject() {
   window.dispatchEvent(new Event(changeEvent));
 }
 
-function Gallery({ project, labels }: { project: ProjectView; labels: Labels }) {
-  const [index, setIndex] = useState(0);
-  const images = project.gallery;
-  const total = images.length;
-  const step = (delta: number) => setIndex((current) => (current + delta + total) % total);
-
-  function onKeyDown(event: KeyboardEvent) {
-    if (total < 2) return;
-    if (event.key === "ArrowRight") step(1);
-    if (event.key === "ArrowLeft") step(-1);
-  }
-
-  // Sem captura real, não há galeria (nada de imagem provisória).
-  if (total === 0) return null;
-
-  const control =
-    "grid size-11 place-items-center rounded-control border border-border-strong bg-background text-foreground transition-colors hover:border-foreground";
-
-  return (
-    <div role="group" aria-roledescription="carousel" aria-label={labels.gallery} onKeyDown={onKeyDown} className="mt-8">
-      <div className="relative aspect-video overflow-hidden border border-border bg-background-subtle">
-        <Image
-          src={images[index]}
-          alt={`${project.title} — ${index + 1}/${total}`}
-          fill
-          sizes="(min-width: 768px) 44rem, 100vw"
-          className="object-cover"
-        />
-      </div>
-      {total > 1 && (
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <button type="button" onClick={() => step(-1)} aria-label={labels.previous} className={control}>
-            <ChevronLeft size={18} aria-hidden="true" />
-          </button>
-          <p aria-live="polite" className="text-small text-foreground-muted tabular-nums">
-            {index + 1} / {total}
-          </p>
-          <button type="button" onClick={() => step(1)} aria-label={labels.next} className={control}>
-            <ChevronRight size={18} aria-hidden="true" />
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function Block({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="border-t border-border pt-5">
-      <h3 className="text-small font-semibold">{title}</h3>
-      <div className="mt-2">{children}</div>
-    </section>
-  );
-}
-
+// Barra fixa do painel: link para a página completa e botão de fechar (recebe o foco ao abrir).
 function ProjectPanel({ project, labels }: { project: ProjectView; labels: Labels }) {
-  const meta = [project.category, project.status, project.academic, project.year].filter(Boolean).join(" · ");
-
   return (
-    <div className="px-gutter pb-12">
-      <div className="sticky top-0 z-10 -mx-gutter flex items-center justify-between gap-4 border-b border-border bg-background px-gutter py-2">
-        <p className="text-caption text-foreground-muted">{meta}</p>
+    <>
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-border bg-background px-5 py-2.5 sm:px-8">
+        {project.href ? (
+          <a href={project.href} className={`${textLink} inline-flex min-h-11 items-center gap-1.5 text-small`}>
+            {labels.page}
+            <span className="sr-only">: {project.title}</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </a>
+        ) : (
+          <span />
+        )}
         <button
           type="button"
-          autoFocus
+          data-dialog-close
           onClick={closeProject}
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-control border border-border-strong px-3 text-small transition-colors hover:border-foreground"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-control border border-border-strong px-4 text-small font-semibold text-heading transition-colors hover:border-heading"
         >
           <X size={16} aria-hidden="true" />
           {labels.close}
         </button>
       </div>
-
-      <h2 id="project-title" className="mt-8 font-display text-title font-medium">
-        {project.title}
-      </h2>
-      <p className="mt-4 text-lead text-pretty text-foreground-muted">{project.description}</p>
-
-      <Gallery project={project} labels={labels} />
-
-      <div className="mt-10 space-y-8">
-        {project.problem && (
-          <Block title={labels.problem}>
-            <p className="text-pretty">{project.problem}</p>
-          </Block>
-        )}
-        {project.solution && (
-          <Block title={labels.solution}>
-            <p className="text-pretty">{project.solution}</p>
-          </Block>
-        )}
-        {project.role.length > 0 && (
-          <Block title={labels.role}>
-            <ul className="space-y-1.5">
-              {project.role.map((item) => (
-                <li key={item} className="grid grid-cols-[1rem_minmax(0,1fr)] text-pretty">
-                  <span aria-hidden="true" className="text-foreground-muted">
-                    –
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Block>
-        )}
-        {project.technologies.length > 0 && (
-          <Block title={labels.stack}>
-            <p>{project.technologies.join(" · ")}</p>
-          </Block>
-        )}
+      <div className="px-5 pt-7 pb-12 sm:px-8">
+        <ProjectDetail project={project} labels={labels} variant="dialog" titleId="project-title" />
       </div>
-
-      {(project.github || project.live || project.href) && (
-        <div className="mt-10 flex flex-wrap gap-x-6 border-t border-border pt-3 text-small">
-          {project.github && (
-            <a href={project.github} target="_blank" rel="noreferrer" className={`${textLink} inline-flex min-h-11 items-center gap-1.5`}>
-              GitHub
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          )}
-          {project.live && (
-            <a href={project.live} target="_blank" rel="noreferrer" className={`${textLink} inline-flex min-h-11 items-center gap-1.5`}>
-              {labels.live}
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          )}
-          {project.href && (
-            <a href={project.href} className={`${textLink} inline-flex min-h-11 items-center gap-1.5`}>
-              {labels.page}
-              <ArrowRight size={14} aria-hidden="true" />
-            </a>
-          )}
-        </div>
-      )}
-    </div>
+    </>
   );
 }
 
@@ -189,16 +82,26 @@ export function ProjectDialog({ projects, labels }: { projects: ProjectView[]; l
   // Quem abriu o painel (link da lista) e qual projeto estava aberto, para devolver o foco ao fechar.
   const opener = useRef<HTMLElement | null>(null);
   const shownSlug = useRef<string | null>(null);
+  // O evento "close" chega depois, numa tarefa separada. Marcamos quando o fechamento partiu daqui
+  // (URL já sem ?project=) para não confundi-lo com um Escape e voltar o histórico uma vez a mais.
+  const closingFromUrl = useRef(false);
 
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
     if (open) {
       shownSlug.current = open.slug;
-      if (!element.open) element.showModal();
+      if (!element.open) {
+        element.showModal();
+        // Foco inicial no botão Fechar (o navegador focaria o primeiro link do painel).
+        element.querySelector<HTMLElement>("[data-dialog-close]")?.focus();
+      }
       return;
     }
-    if (element.open) element.close();
+    if (element.open) {
+      closingFromUrl.current = true;
+      element.close();
+    }
     if (!shownSlug.current) return;
     // Vale para todas as formas de fechar (Escape, botão, Voltar, clique fora). Aberto pela URL
     // direta, não há quem o tenha aberto: o foco vai para o título do projeto na lista.
@@ -230,11 +133,20 @@ export function ProjectDialog({ projects, labels }: { projects: ProjectView[]; l
     <dialog
       ref={dialog}
       aria-labelledby="project-title"
-      onClose={() => currentSlug() && closeProject()}
+      onClose={() => {
+        if (closingFromUrl.current) {
+          closingFromUrl.current = false;
+          return;
+        }
+        // Fechado pelo navegador (Escape): sincroniza a URL.
+        if (currentSlug()) closeProject();
+      }}
       onClick={(event) => event.target === event.currentTarget && closeProject()}
       className={cx(
-        "m-0 ml-auto h-dvh max-h-dvh w-full max-w-[min(48rem,100vw)] overflow-y-auto overscroll-contain border-l border-border bg-background p-0 text-foreground",
-        "open:animate-[drawer-in_0.25s_ease-out] backdrop:bg-foreground/40",
+        // Celular: tela cheia. A partir de 640px: centralizado, até 1000px de largura, com rolagem interna.
+        "m-auto h-dvh max-h-dvh w-full max-w-full overflow-y-auto overscroll-contain bg-background p-0 text-foreground",
+        "sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:w-[min(62.5rem,calc(100vw-3rem))] sm:rounded-media sm:border sm:border-border",
+        "open:animate-[dialog-in_0.18s_ease-out] backdrop:bg-overlay",
       )}
     >
       {open && <ProjectPanel key={open.slug} project={open} labels={labels} />}

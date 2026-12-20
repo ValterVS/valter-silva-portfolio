@@ -1,38 +1,12 @@
 @import "tailwindcss";
-/* Design system do redesign editorial (ainda não aplicado às seções atuais) */
+/* Design system do portfólio: cores, tipografia e espaçamento semânticos, nos temas claro e escuro */
 @import "./design-tokens.css";
-
-@theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-}
-
-/* Paleta do site */
-@theme {
-  --color-bg: #06080c;
-  --color-surface: #0b0f15;
-  --color-surface-2: #111720;
-  --color-line: rgb(148 163 184 / 0.12);
-  --color-line-strong: rgb(148 163 184 / 0.22);
-  --color-fg: #e7edf4;
-  --color-muted: #94a0b2;
-  --color-faint: #748094;
-  --color-accent: #38bdf8;
-  --color-accent-soft: #7dd3fc;
-  --color-accent-2: #22d3ee;
-
-  /* Versão imersiva (/v2) */
-  --color-ink: #080b11;
-  --color-gold: #d6a640;
-  --color-gold-soft: #ecc97a;
-  --color-electric: #4f7cff;
-}
 
 @layer base {
   html {
-    color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 1.5rem;
+    /* Altura do cabeçalho fixo, para as âncoras não ficarem escondidas atrás dele */
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -48,6 +22,22 @@
     overflow-x: clip;
   }
 
+  /* Troca de tema discreta (desligada por prefers-reduced-motion, abaixo) */
+  html.theme-transition,
+  html.theme-transition * {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--heading);
+  }
+
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
@@ -57,31 +47,6 @@
     outline: 2px solid var(--ring);
     outline-offset: 3px;
     border-radius: 2px;
-  }
-
-  /* Páginas ainda no visual antigo (projetos e /v1): reaplica a paleta escura só dentro delas */
-  html:has(.legacy-theme) {
-    color-scheme: dark;
-    scroll-padding-top: 5.5rem;
-    background: var(--color-bg);
-  }
-
-  .legacy-theme {
-    min-height: 100svh;
-    background: var(--color-bg);
-    color: var(--color-fg);
-    font-family: var(--font-sans);
-    line-height: 1.5;
-  }
-
-  .legacy-theme ::selection {
-    background: rgb(56 189 248 / 0.3);
-    color: #fff;
-  }
-
-  .legacy-theme :focus-visible {
-    outline-color: var(--color-accent);
-    border-radius: 6px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -99,111 +64,26 @@
   }
 }
 
-@layer components {
-  .container-page {
-    width: 100%;
-    max-width: 76rem;
-    margin-inline: auto;
-    padding-inline: 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .container-page {
-      padding-inline: 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .container-page {
-      padding-inline: 2rem;
-    }
-  }
-
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(148 163 184 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(148 163 184 / 0.06) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-
-  .card {
-    border: 1px solid var(--color-line);
-    background: linear-gradient(180deg, rgb(17 23 32 / 0.72), rgb(11 15 21 / 0.72));
-    border-radius: 1rem;
-  }
-
-  /* Última linha incompleta da grade ocupa o espaço restante */
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .grid-fill > :last-child:nth-child(2n + 1) {
-      grid-column: span 2;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .grid-fill > :last-child:nth-child(3n + 1) {
-      grid-column: span 3;
-    }
-
-    .grid-fill > :last-child:nth-child(3n + 2) {
-      grid-column: span 2;
-    }
-  }
-
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px currentColor;
-  }
-}
-
-@keyframes scroll-cue {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
-  }
-}
-
-@keyframes rise-in {
+/* Entrada do painel de projeto: só opacidade e um deslocamento curto */
+@keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(40%);
+    transform: translateY(8px);
   }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-@keyframes drawer-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Dissolve as bordas do retrato da hero no fundo do site */
-.portrait-mask {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 6%, black 20%, black 80%, transparent 94%),
-    linear-gradient(to bottom, transparent 2%, black 8%, black 80%, transparent 98%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 6%, black 20%, black 80%, transparent 94%),
-    linear-gradient(to bottom, transparent 2%, black 8%, black 80%, transparent 98%);
-  mask-composite: intersect;
 }
 
 /* Página parada enquanto o painel de projeto está aberto */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* Menu do celular sem JS: o painel fica sempre visível e o botão some (HeaderMenu) */
+@media (max-width: 63.99rem) {
+  html:not(.js) [data-menu-panel] {
+    display: block;
+  }
+
+  html:not(.js) [data-menu-button] {
+    display: none;
+  }
 }

@@ -8,12 +8,14 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
+const role = { pt: "Desenvolvedor de Software", en: "Software Developer" };
 const subtitle = {
-  pt: "Desenvolvimento backend · Java · Spring Boot · APIs",
-  en: "Backend development · Java · Spring Boot · APIs",
+  pt: "Aplicações web · APIs · Sistemas de gestão · IA aplicada",
+  en: "Web applications · APIs · Management systems · Applied AI",
 };
 
-// Imagem de compartilhamento (Open Graph) gerada no build
+// Imagem de compartilhamento (Open Graph) gerada no build, na identidade do site:
+// azul-marinho chapado, sem gradientes. Cores iguais às da faixa de contato (design-tokens.css).
 export async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale: requested } = await params;
   const locale = isLocale(requested) ? requested : defaultLocale;
@@ -28,37 +30,18 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "radial-gradient(circle at 85% 20%, rgba(56,189,248,0.22), transparent 55%), #06080c",
-          color: "#e7edf4",
+          background: "#0f172a",
+          color: "#f8fafc",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 64,
-              height: 64,
-              borderRadius: 16,
-              border: "2px solid rgba(56,189,248,0.5)",
-              background: "rgba(56,189,248,0.1)",
-              color: "#38bdf8",
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            {profile.initials}
-          </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#94a0b2" }}>valtersilva.dev.br</div>
-        </div>
+        <div style={{ display: "flex", fontSize: 26, color: "#94a3b8" }}>valtersilva.dev.br</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 30, color: "#38bdf8" }}>{profile.role}</div>
-          <div style={{ display: "flex", marginTop: 12, fontSize: 92, fontWeight: 700, letterSpacing: -3 }}>
-            {profile.name}
+          <div style={{ display: "flex", fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>{profile.brand}</div>
+          <div style={{ display: "flex", marginTop: 12, fontSize: 36, color: "#a5b8ff" }}>{role[locale]}</div>
+          <div style={{ display: "flex", marginTop: 28, paddingTop: 28, borderTop: "2px solid #253249", fontSize: 28, color: "#cbd5e1" }}>
+            {subtitle[locale]}
           </div>
-          <div style={{ display: "flex", marginTop: 20, fontSize: 30, color: "#94a0b2" }}>{subtitle[locale]}</div>
         </div>
       </div>
     ),

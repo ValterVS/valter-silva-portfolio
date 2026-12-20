@@ -5,13 +5,11 @@ export const siteUrl = "https://www.valtersilva.dev.br";
 // Dados pessoais e links exibidos no site. Substitua aqui se algo mudar.
 export const profile = {
   name: "Valter da Silva",
-  brand: "Valter Silva",
-  initials: "VS",
+  // Nome exibido no site (igual ao dos currículos). alias: forma curta, só para buscadores (JSON-LD).
+  brand: "Valter da Silva",
+  alias: "Valter Silva",
   role: "Software Developer",
   email: "contato@valtersilva.dev.br",
-  // Telefone opcional. Preencha (ex.: "+55 14 99999-9999") e ative showPhone para exibir no contato.
-  phone: null as string | null,
-  showPhone: false,
   location: {
     pt: "Lins, São Paulo, Brasil",
     en: "Lins, São Paulo, Brazil",
@@ -21,36 +19,40 @@ export const profile = {
     repositories: "https://github.com/ValterVS?tab=repositories",
     linkedin: "https://www.linkedin.com/in/valter-silva-eng/",
   },
-  // Coloque os PDFs em public/resume com estes nomes. Se um faltar, o site usa o outro.
+  // PDFs em public/resume com estes nomes (veja docs/assets.md). Sem o arquivo do idioma, o link não aparece.
   resume: {
     pt: "/resume/curriculo-valter-silva-pt.pdf",
     en: "/resume/resume-valter-silva-en.pdf",
   } satisfies Localized,
 
-  // Apresentação da home (abaixo do "Olá, eu sou o Valter."). Também usada na descrição do JSON-LD.
-  headline: {
-    pt: "Trabalho com desenvolvimento backend, principalmente Java e Spring Boot. Também desenvolvo aplicações web com React e exploro integrações de inteligência artificial em projetos.",
-    en: "I work on backend development, mainly with Java and Spring Boot. I also build web applications with React and explore AI integrations in my projects.",
-  } satisfies Localized,
-
-  statement: {
-    pt: "Gosto de entender o problema a fundo e transformar requisitos em software simples e confiável.",
-    en: "I like to understand problems in depth and turn requirements into simple, reliable software.",
-  } satisfies Localized,
-
-  focus: {
-    pt: "Backend com Java e Spring Boot",
-    en: "Backend with Java and Spring Boot",
-  } satisfies Localized,
-
-  about: {
+  // Apresentação da home, em dois parágrafos. O primeiro também é a descrição do JSON-LD.
+  intro: {
     pt: [
-      "Estou na reta final de Engenharia de Software na Unilins. O que mais me prende na área é investigar: entender por que um sistema se comporta de determinado jeito, seguir o código e os logs até encontrar a causa e só então mudar alguma coisa.",
-      "No suporte L2 da Solutis, isso era rotina: incidentes, causa raiz, estabilidade. No desenvolvimento, é o que me faz gostar de backend: regras de negócio, modelagem de dados e APIs que precisam continuar funcionando depois do deploy.",
+      "Sou formado em Engenharia de Software pela Unilins e atuo como desenvolvedor freelancer, criando aplicações web, sistemas de gestão e produtos digitais.",
+      "Meu foco está em Java, no ecossistema JavaScript e na integração de inteligência artificial em aplicações.",
     ],
     en: [
-      "I'm in the final stretch of a Software Engineering degree at Unilins. What keeps me hooked is investigating: figuring out why a system behaves the way it does, following the code and the logs until the cause turns up, and only then changing something.",
-      "In L2 support at Solutis that was the daily routine — incidents, root causes, stability. In development, it's what draws me to backend work: business rules, data modeling and APIs that have to keep working after the deploy.",
+      "I hold a degree in Software Engineering from Unilins and work as a freelance developer, building web applications, management systems and digital products.",
+      "My focus is on Java, the JavaScript ecosystem and integrating artificial intelligence into applications.",
+    ],
+  } satisfies Localized<string[]>,
+
+  availability: {
+    pt: "Disponível para oportunidades em backend, full-stack e IA aplicada, no Brasil e no exterior, além de projetos freelance.",
+    en: "Open to backend, full-stack and applied AI opportunities, in Brazil and abroad, as well as freelance projects.",
+  } satisfies Localized,
+
+  // Maneira de trabalhar. Não repete apresentação, formação nem experiências.
+  about: {
+    pt: [
+      "Antes de escrever código, procuro entender o problema: quem vai usar, o que precisa funcionar desde o início e o que pode esperar. Foi essa parte da engenharia de software que mais mudou a forma como eu desenvolvo.",
+      "Gosto de construir sistemas e produtos completos, do banco de dados à interface, e de deixá-los organizados para quem for mantê-los depois. Testes, documentação e decisões registradas fazem parte do trabalho, não de uma etapa final.",
+      "Cada projeto é também uma oportunidade de aprender, e os produtos próprios são onde coloco em prática o que estudo.",
+    ],
+    en: [
+      "Before writing code, I try to understand the problem: who will use it, what has to work from day one and what can wait. No other part of software engineering has changed the way I develop as much.",
+      "I like building complete systems and products, from the database to the interface, and leaving them organized for whoever maintains them next. Tests, documentation and recorded decisions are part of the work, not a final step.",
+      "Every project is also a chance to learn, and my own products are where I put what I study into practice.",
     ],
   } satisfies Localized<string[]>,
 };

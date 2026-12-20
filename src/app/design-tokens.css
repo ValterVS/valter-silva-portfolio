@@ -1,98 +1,147 @@
 /*
- * Design system editorial (redesign).
+ * Design system do portfólio.
  *
- * Valores brutos ficam em :root e são expostos ao Tailwind por @theme inline,
- * então trocar o tema é só trocar as variáveis — as classes continuam as mesmas.
+ * Valores brutos ficam em :root e são expostos ao Tailwind por @theme inline: trocar o tema é
+ * só trocar as variáveis, as classes continuam as mesmas. Componentes usam apenas os nomes
+ * semânticos abaixo (bg-background, text-heading, border-border…), nunca cores literais.
  *
- * Por enquanto nada na interface atual usa estes tokens: eles convivem com a
- * paleta antiga (bg, fg, accent, gold…) em globals.css até a reconstrução das
- * seções. Os nomes foram escolhidos para não colidir com ela.
+ * O tema é escolhido em <html data-theme="light|dark"> por um script em app/[locale]/layout.tsx,
+ * antes da primeira pintura. Claro é o padrão.
  *
- * Contraste (WCAG 2.2) medido sobre --background:
- *   foreground 13.4:1 · foreground-muted 5.8:1 · primary 5.6:1 (AA texto normal)
- *   border-strong 3.5:1 (contorno de controles) · border 1.3:1 (só divisórias decorativas)
+ * Contraste (WCAG 2.2), tema claro, sobre #FFFFFF:
+ *   heading 17.9:1 · foreground 14.6:1 · foreground-muted 4.8:1 · primary 5.5:1
+ *   border-strong 3.5:1 (contorno de controles) · border 1.2:1 (só divisórias)
+ *   Sobre surface (#F5F7FA) o cinza #64748B cai para 4.4:1: em .surface-band ele vira #5F6F84 (4.8:1).
+ * Faixa inversa (contato e rodapé, #0F172A): inverse-heading 17.1:1 · inverse-foreground 12.0:1
+ *   inverse-muted 7.0:1 · inverse-primary 9.3:1
  */
 
 :root {
-  /* Cores — tema claro (ativo) */
-  --background: #f6f5f0;
-  --background-subtle: #edece5;
-  --foreground: #252a26;
-  --foreground-muted: #5b625c;
-  --primary: #526758;
-  --primary-foreground: #f6f5f0;
-  --border: #dbddd5;
-  --border-strong: #7f857c;
-  --ring: #526758;
+  color-scheme: light;
+
+  --background: #ffffff;
+  --background-subtle: #f5f7fa; /* surface */
+  --heading: #0f172a;
+  --foreground: #1e293b;
+  --foreground-muted: #64748b;
+  --primary: #3a5fd9;
+  --primary-hover: #2d4dbf;
+  --primary-foreground: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #7c8ba1;
+  --ring: #3a5fd9;
+  --overlay: rgb(15 23 42 / 0.6);
+
+  /* Faixa inversa: contato e rodapé */
+  --inverse: #0f172a;
+  --inverse-heading: #f8fafc;
+  --inverse-foreground: #cbd5e1;
+  --inverse-muted: #94a3b8;
+  --inverse-primary: #a5b8ff;
+  --inverse-border: #253249;
+
+  /* Ponto de disponibilidade (verde discreto; não carrega informação sozinho) */
+  --available: #16a34a;
 }
 
 /*
- * Tema escuro — preparado, mas INATIVO: nada no site define data-theme="dark"
- * e não há media query prefers-color-scheme. Ativar exige decisão explícita.
- * Contraste sobre #171a18: foreground 14.0:1 · muted 7.3:1 · primary 8.0:1 · border-strong 3.7:1
+ * Tema escuro. Fundo azul-marinho, nunca preto. Contraste sobre #0B1120:
+ *   heading 18.4:1 · foreground 12.7:1 · foreground-muted 7.3:1 · primary 7.2:1 · border-strong 4.0:1
+ * Sobre surface (#111B2E): foreground-muted 6.7:1 · primary 6.6:1
+ * Faixa inversa (#131F35): inverse-heading 15.7:1 · inverse-foreground 11.1:1 · inverse-muted 6.4:1 · inverse-primary 6.3:1
  */
 :root[data-theme="dark"] {
-  --background: #171a18;
-  --background-subtle: #1f2320;
-  --foreground: #e7e6df;
-  --foreground-muted: #a3a9a2;
-  --primary: #9db5a3;
-  --primary-foreground: #171a18;
-  --border: #2f3530;
-  --border-strong: #6e756d;
-  --ring: #9db5a3;
+  color-scheme: dark;
+
+  --background: #0b1120;
+  --background-subtle: #111b2e;
+  --heading: #f8fafc;
+  --foreground: #cbd5e1;
+  --foreground-muted: #94a3b8;
+  --primary: #7c9bff;
+  --primary-hover: #9db2ff;
+  --primary-foreground: #0b1120;
+  --border: #253249;
+  --border-strong: #64748b;
+  --ring: #7c9bff;
+  --overlay: rgb(2 6 23 / 0.72);
+
+  --inverse: #131f35;
+  --inverse-heading: #f8fafc;
+  --inverse-foreground: #cbd5e1;
+  --inverse-muted: #94a3b8;
+  --inverse-primary: #7c9bff;
+  --inverse-border: #2c3a55;
+
+  --available: #4ade80;
+}
+
+/* Faixas em surface: corrige o cinza do texto secundário para manter AA */
+:root:not([data-theme="dark"]) .surface-band {
+  --foreground-muted: #5f6f84;
 }
 
 @theme inline {
-  /* Cores: bg-background, text-foreground, text-foreground-muted, text-primary, border-border… */
   --color-background: var(--background);
   --color-background-subtle: var(--background-subtle);
+  --color-heading: var(--heading);
   --color-foreground: var(--foreground);
   --color-foreground-muted: var(--foreground-muted);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-inverse: var(--inverse);
+  --color-inverse-heading: var(--inverse-heading);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-inverse-border: var(--inverse-border);
+  --color-available: var(--available);
 
-  /* Fontes (carregadas em app/[locale]/layout.tsx): font-display = Newsreader, font-text = Inter */
-  --font-display: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
-  --font-text: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* DM Sans em toda a interface (carregada em app/[locale]/layout.tsx) */
+  --font-display: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @theme {
-  /* Escala tipográfica fluida: text-display, text-title, text-heading, text-lead, text-body, text-small, text-caption */
-  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-title: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  --text-title--line-height: 1.15;
-  --text-title--letter-spacing: -0.015em;
-  /* Subtítulo: posicionamento na apresentação e títulos de itens (projetos, experiência) */
-  --text-subtitle: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  /* Escala tipográfica fluida: text-display, text-title, text-subtitle, text-heading, text-lead, text-body, text-small, text-caption */
+  --text-display: clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.875rem, 1.55rem + 1.1vw, 2.375rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.025em;
+  /* Subtítulo: cargo na apresentação e títulos de projetos */
+  --text-subtitle: clamp(1.3125rem, 1.2rem + 0.45vw, 1.5rem);
   --text-subtitle--line-height: 1.25;
+  --text-subtitle--letter-spacing: -0.015em;
   --text-heading: 1.25rem;
   --text-heading--line-height: 1.35;
-  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-lead--line-height: 1.6;
   --text-body: 1rem;
-  --text-body--line-height: 1.65;
-  --text-small: 0.875rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
   --text-small--line-height: 1.55;
   --text-caption: 0.8125rem;
   --text-caption--line-height: 1.45;
   --text-caption--letter-spacing: 0.01em;
 
   /* Espaçamento semântico: px-gutter, py-section, mt-block, gap-stack… */
-  --spacing-gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
-  --spacing-section: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
-  --spacing-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --spacing-gutter: clamp(1.25rem, 0.7rem + 2.2vw, 2.5rem);
+  --spacing-section: clamp(3.5rem, 2.6rem + 2.6vw, 4.5rem);
+  --spacing-block: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
   --spacing-stack: 1rem;
 
   /* Larguras: max-w-content (página), max-w-measure (linha de leitura) */
-  --container-content: 67.5rem; /* ~1080px */
-  --container-measure: 66ch;
+  --container-content: 72.5rem; /* 1160px */
+  --container-measure: 64ch;
 
-  /* Raio discreto, para controles; seções não usam cantos arredondados */
-  --radius-control: 0.25rem;
+  /* Raios discretos: controles e mídia */
+  --radius-control: 0.375rem;
+  --radius-media: 0.625rem;
 }
