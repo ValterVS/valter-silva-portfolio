@@ -89,7 +89,7 @@ Obrigatória para todas as capturas, especialmente as do Jurimetria IA (dados de
 | Projeto | Resultado |
 |---|---|
 | EiFreela, EiFlow, EiPulse, EiSena | Aprovados: dados fictícios ou de demonstração, sem dados pessoais, caminhos de usuário ou credenciais; arquivos sem EXIF/XMP |
-| Jurimetria IA | **Bloqueio editorial**: só estatísticas agregadas (sem números de processo, partes ou julgadores), mas de 41 processos reais de TRTs, de origem não registrada, e com o e-mail da conta visível. Veja `docs/publishing.md` |
+| Jurimetria IA | Aprovado em 19/12/2026: processos públicos usados no TCC, divulgação autorizada pelos autores, e-mail institucional autorizado. Só estatísticas agregadas, sem partes, documentos ou números de processo. Veja `docs/publishing.md` |
 
 Peso: todas as WebP publicadas ficam de 30% a 45% abaixo de um PNG sem perdas com os mesmos pixels;
 nenhuma reconversão foi necessária. Os PNGs originais da 05B não estão no repositório; o script
