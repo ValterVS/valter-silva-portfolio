@@ -132,7 +132,7 @@ test("o painel segue a ordem de leitura e separa o que foi validado do que falta
   await expect(state).toContainText("Validação");
   await expect(state).toContainText("Ainda pendente");
   // Integrações pendentes não aparecem como concluídas.
-  await expect(state).toContainText("Telegram aguardando homologação");
+  await expect(state).toContainText("Telegram ainda não testadas em uso real");
   await expect(state).toContainText("não é um serviço público");
   // Repositório público autorizado pelo autor, aberto na branch da versão apresentada (a main ainda
   // não a inclui), com o motivo visível; sem link de demonstração (uso local).

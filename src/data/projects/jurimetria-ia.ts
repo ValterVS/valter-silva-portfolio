@@ -1,6 +1,7 @@
 import type { Project, ProjectScreenshot } from "./types";
 
-// Capturas do site publicado, na conta de testes do projeto (publicação autorizada pelos autores).
+// Capturas do site publicado, com processos públicos usados no TCC. Divulgação das telas, dos dados e do
+// e-mail institucional autorizada pelos autores (confirmação de 19/12/2026, veja docs/publishing.md).
 // Só estatísticas agregadas: telas com números de processo ou nomes de julgadores ficaram de fora.
 const screenshots: ProjectScreenshot[] = [
   {
@@ -131,8 +132,8 @@ export const jurimetriaIa: Project = {
   screenshots,
   cover: screenshots[1],
   galleryNote: {
-    pt: "Capturas do site publicado, em uma conta de testes do projeto. As telas mostram só estatísticas agregadas, sem números de processo, partes ou nomes de julgadores.",
-    en: "Captured on the published site, in the project's test account. The screens show aggregated statistics only, with no case numbers, parties or judges' names.",
+    pt: "Capturas do site publicado, com processos públicos usados no desenvolvimento do TCC. As telas mostram só estatísticas agregadas, sem números de processo, partes ou nomes de julgadores.",
+    en: "Captured on the published site, using public court cases from the capstone project. The screens show aggregated statistics only, with no case numbers, parties or judges' names.",
   },
   details: {
     overview: {

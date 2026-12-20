@@ -19,7 +19,7 @@ export const eifounder: Project = {
       en: ["18 automated test files", "Continuous integration on GitHub Actions", "Operations guide"],
     },
     pending: {
-      pt: ["Integração com a OpenAI ainda não homologada.", "Pesquisa externa e recursos de voz desativados."],
+      pt: ["Integração com a OpenAI ainda não validada.", "Pesquisa externa e recursos de voz desativados."],
       en: ["OpenAI integration not validated yet.", "External research and voice features are disabled."],
     },
   },
@@ -61,7 +61,7 @@ export const eifounder: Project = {
     architecture: {
       pt: [
         "Backend em FastAPI com migrações Alembic, separado do frontend em Next.js.",
-        "Integrações externas desativadas por padrão até serem homologadas, para o produto nunca depender de um serviço não validado.",
+        "Integrações externas desativadas por padrão até serem validadas, para o produto nunca depender de um serviço não validado.",
         "Exportação com manifesto e checksums, que permite conferir a integridade do pacote.",
       ],
       en: [
