@@ -157,3 +157,13 @@ for (const { locale, path, label, file } of [
     expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
   });
 }
+
+test("favicon: /favicon.ico e o ícone SVG respondem e estão declarados", async ({ page, request }) => {
+  const ico = await request.get("/favicon.ico");
+  expect(ico.status()).toBe(200);
+  expect(ico.headers()["content-type"]).toContain("image/x-icon");
+  expect((await request.get("/icon.svg")).status()).toBe(200);
+  await page.goto("/en");
+  await expect(page.locator('link[rel="icon"][href^="/favicon.ico"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="icon"][href^="/icon.svg"]')).toHaveCount(1);
+});
